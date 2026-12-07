@@ -1,0 +1,209 @@
+"""Deterministic alert rules.
+
+Design decision: rules DECIDE whether an alert fires; the LLM only EXPLAINS it afterwards
+(see `explain.py`). A probabilistic model should never be the thing that silently drops a
+perimeter-breach alert, and every alert here can be traced to a threshold in `config.py`.
+
+Each rule is a small function `(ctx) -> list[Alert]`. Adding a rule = adding a function to RULES.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from typing import Callable
+
+from . import config
+from .entities import EntityMemory, Resolution
+from .schema import Alert, FrameEvent
+
+
+def is_after_hours(ts: datetime) -> bool:
+    h = ts.hour
+    return h >= config.AFTER_HOURS_START or h < config.AFTER_HOURS_END
+
+
+def hhmm(ts: datetime) -> str:
+    return ts.strftime("%H:%M")
+
+
+@dataclass
+class RuleContext:
+    frame: FrameEvent
+    resolutions: list[Resolution]
+    memory: EntityMemory
+
+    @property
+    def zone(self) -> str:
+        return self.frame.telemetry.zone
+
+    @property
+    def ts(self) -> datetime:
+        return self.frame.ts
+
+
+def _alert(ctx: RuleContext, rule_id: str, category: str, severity: str, message: str,
+           entity_id: str | None = None, **evidence) -> Alert:
+    return Alert(rule_id=rule_id, category=category, severity=severity, ts=ctx.ts,
+                 zone=ctx.zone, entity_id=entity_id, frame_id=ctx.frame.frame_id,
+                 message=message, evidence=evidence)
+
+
+# ---------------------------------------------------------------- security rules
+def rule_loitering(ctx: RuleContext) -> list[Alert]:
+    out = []
+    for r in ctx.resolutions:
+        e = r.entity
+        if e.obj_type != "person":
+            continue
+        dwell = e.dwell_minutes(ctx.ts)
+        if dwell >= config.LOITER_MINUTES:
+            sev = "high" if is_after_hours(ctx.ts) or config.ZONES[ctx.zone]["restricted"] else "medium"
+            out.append(_alert(ctx, "LOITERING", "security", sev,
+                              f"Person loitering at {config.zone_label(ctx.zone)}, {hhmm(ctx.ts)} "
+                              f"({dwell:.0f} min).", e.entity_id, dwell_min=round(dwell, 1),
+                              after_hours=is_after_hours(ctx.ts)))
+    return out
+
+
+def rule_after_hours_person(ctx: RuleContext) -> list[Alert]:
+    if not is_after_hours(ctx.ts):
+        return []
+    out = []
+    for r in ctx.resolutions:
+        e = r.entity
+        if e.obj_type != "person" or not r.is_new_visit:
+            continue
+        restricted = config.ZONES[ctx.zone]["restricted"]
+        out.append(_alert(ctx, "AFTER_HOURS_PERSON", "security", "high" if restricted else "medium",
+                          f"{e.label[:1].upper() + e.label[1:]} detected at {config.zone_label(ctx.zone)} "
+                          f"after hours, {hhmm(ctx.ts)}.", e.entity_id, restricted_zone=restricted))
+    return out
+
+
+def rule_perimeter_breach(ctx: RuleContext) -> list[Alert]:
+    out = []
+    for r, det in zip(ctx.resolutions, ctx.frame.detections):
+        if det.obj_type != "person":
+            continue
+        if det.action in ("climbing", "tampering") or ctx.zone in config.PERIMETER_ZONES:
+            sev = "critical" if det.action in ("climbing", "tampering") else "high"
+            verb = {"climbing": "climbing the fence", "tampering": "tampering with an entry point"}.get(
+                det.action, "at the fence line")
+            out.append(_alert(ctx, "PERIMETER_BREACH", "security", sev,
+                              f"Person {verb} at {config.zone_label(ctx.zone)}, {hhmm(ctx.ts)}.",
+                              r.entity.entity_id, action=det.action))
+    return out
+
+
+def rule_after_hours_vehicle(ctx: RuleContext) -> list[Alert]:
+    if not is_after_hours(ctx.ts):
+        return []
+    return [_alert(ctx, "AFTER_HOURS_VEHICLE", "security", "medium",
+                   f"{r.entity.label} arrived at {config.zone_label(ctx.zone)} after hours, {hhmm(ctx.ts)}.",
+                   r.entity.entity_id)
+            for r in ctx.resolutions if r.entity.obj_type == "vehicle" and r.is_new_visit]
+
+
+def rule_repeat_vehicle(ctx: RuleContext) -> list[Alert]:
+    out = []
+    for r in ctx.resolutions:
+        e = r.entity
+        if e.obj_type != "vehicle" or not r.is_new_visit or r.is_new_entity:
+            continue
+        same_day = [v for v in e.visits if v.start.date() == ctx.ts.date()]
+        if len(same_day) >= 2:
+            times = ", ".join(hhmm(v.start) for v in same_day)
+            n = len(same_day)
+            word = {2: "twice", 3: "three times"}.get(n, f"{n} times")
+            out.append(_alert(ctx, "REPEAT_VEHICLE", "notice", "medium" if is_after_hours(ctx.ts) else "low",
+                              f"{e.label} entered {word} today ({times}).", e.entity_id, visits=n))
+    return out
+
+
+def rule_unattended_object(ctx: RuleContext) -> list[Alert]:
+    return [_alert(ctx, "UNATTENDED_OBJECT", "security", "medium",
+                   f"Unattended {det.subtype or 'object'} at {config.zone_label(ctx.zone)}, {hhmm(ctx.ts)}.",
+                   r.entity.entity_id)
+            for r, det in zip(ctx.resolutions, ctx.frame.detections)
+            if det.obj_type == "object" and det.action == "unattended"]
+
+
+def rule_group_after_hours(ctx: RuleContext) -> list[Alert]:
+    if not is_after_hours(ctx.ts):
+        return []
+    people = sum(d.count for d in ctx.frame.detections if d.obj_type == "person")
+    if people >= config.GROUP_SIZE:
+        return [_alert(ctx, "GROUP_AFTER_HOURS", "security", "high",
+                       f"Group of {people} people at {config.zone_label(ctx.zone)} after hours, {hhmm(ctx.ts)}.",
+                       None, people=people)]
+    return []
+
+
+# ---------------------------------------------------------------- drone safety rules
+def rule_battery(ctx: RuleContext) -> list[Alert]:
+    b = ctx.frame.telemetry.battery_pct
+    if b <= config.BATTERY_CRIT_PCT:
+        return [_alert(ctx, "BATTERY_CRITICAL", "safety", "critical",
+                       f"Drone battery critical ({b:.0f}%) at {config.zone_label(ctx.zone)}, {hhmm(ctx.ts)}.",
+                       battery_pct=b)]
+    if b <= config.BATTERY_WARN_PCT:
+        return [_alert(ctx, "BATTERY_LOW", "safety", "medium",
+                       f"Drone battery low ({b:.0f}%), {hhmm(ctx.ts)}.", battery_pct=b)]
+    return []
+
+
+def rule_wind(ctx: RuleContext) -> list[Alert]:
+    w = ctx.frame.telemetry.wind_mps
+    if w >= config.WIND_CRIT_MPS:
+        return [_alert(ctx, "WIND_CRITICAL", "safety", "critical",
+                       f"Wind {w:.0f} m/s exceeds safe flight limit, {hhmm(ctx.ts)}.", wind_mps=w)]
+    if w >= config.WIND_WARN_MPS:
+        return [_alert(ctx, "WIND_HIGH", "safety", "medium",
+                       f"High wind {w:.0f} m/s at {config.zone_label(ctx.zone)}, {hhmm(ctx.ts)}.", wind_mps=w)]
+    return []
+
+
+def rule_gps(ctx: RuleContext) -> list[Alert]:
+    if not ctx.frame.telemetry.gps_ok:
+        return [_alert(ctx, "GPS_LOSS", "safety", "critical",
+                       f"GPS signal lost near {config.zone_label(ctx.zone)}, {hhmm(ctx.ts)}.")]
+    return []
+
+
+def rule_altitude(ctx: RuleContext) -> list[Alert]:
+    a = ctx.frame.telemetry.alt_m
+    if a > config.MAX_ALT_M:
+        return [_alert(ctx, "ALTITUDE_LIMIT", "safety", "high",
+                       f"Drone altitude {a:.0f} m exceeds {config.MAX_ALT_M:.0f} m ceiling, {hhmm(ctx.ts)}.", alt_m=a)]
+    return []
+
+
+RULES: list[Callable[[RuleContext], list[Alert]]] = [
+    rule_perimeter_breach, rule_loitering, rule_after_hours_person, rule_group_after_hours,
+    rule_after_hours_vehicle, rule_repeat_vehicle, rule_unattended_object,
+    rule_battery, rule_wind, rule_gps, rule_altitude,
+]
+
+
+class RuleEngine:
+    """Runs all rules per frame and suppresses repeats (same rule + same subject within cooldown)."""
+
+    def __init__(self, cooldown_min: float = config.ALERT_COOLDOWN_MINUTES):
+        self.cooldown = timedelta(minutes=cooldown_min)
+        self._last_fired: dict[tuple[str, str], datetime] = {}
+
+    def evaluate(self, ctx: RuleContext) -> list[Alert]:
+        fired = []
+        for rule in RULES:
+            for alert in rule(ctx):
+                # safety alerts are keyed per drone, security per entity (or zone if no entity)
+                subject = "drone" if alert.category == "safety" else (alert.entity_id or alert.zone or "-")
+                key = (alert.rule_id, subject)
+                last = self._last_fired.get(key)
+                if last is not None and ctx.ts - last < self.cooldown:
+                    continue
+                self._last_fired[key] = ctx.ts
+                fired.append(alert)
+        # a breach already says "person at the fence"; don't also page for "person after hours"
+        breached = {a.entity_id for a in fired if a.rule_id == "PERIMETER_BREACH"}
+        return [a for a in fired if not (a.rule_id == "AFTER_HOURS_PERSON" and a.entity_id in breached)]
