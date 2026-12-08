@@ -21,7 +21,7 @@ async function init() {
   b.classList.toggle("on", health.llm);
   $("#zoneList").innerHTML = Object.keys(cfg.zones).map((z) => `<code>${z}</code>`).join(", ");
   const pick = $("#scenarioPick");
-  pick.innerHTML = `<option value="">— blank —</option>` + scen.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  pick.innerHTML = `<option value="">(blank)</option>` + scen.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
   pick.onchange = () => { const s = scen.find((x) => x.id === pick.value); $("#customScript").value = s ? s.script : ""; };
   $("#customScript").value = "00:01 | main_gate | Person in red jacket standing near the main gate\n00:02 | main_gate | Person in red jacket pacing at the gate\n00:04 | main_gate | Person in red jacket still at the main gate | battery_pct=22\n00:06 | perimeter_east | Person in red jacket climbing the east fence";
   await loadRuns();
@@ -82,7 +82,7 @@ function renderAlerts(alerts) {
       <div class="row"><span><span class="sev ${a.severity}">${a.severity}</span> · ${a.category} · ${a.rule_id}</span><span class="mono">${hm(a.ts)}</span></div>
       <div class="msg">${esc(a.message)}</div>
       <div class="rec">→ ${esc(a.recommendation)}<span class="src">${a.recommendation_source === "llm" ? "AI" : "playbook"}</span></div>
-    </div>`).join("") || `<div class="empty">No alerts — nothing crossed a rule threshold.</div>`;
+    </div>`).join("") || `<div class="empty">No alerts: nothing crossed a rule threshold.</div>`;
   document.querySelectorAll(".alert").forEach((el) => (el.onclick = () => jumpToFrame(+el.dataset.frame)));
 }
 
@@ -183,7 +183,7 @@ async function renderEval() {
 // ---------------------------------------------------------------- chat
 function renderChat() {
   const log = state.chat[state.runId] || [];
-  $("#chatLog").innerHTML = log.map(msgHTML).join("") || `<div class="empty">Ask about anything in this feed — the agent queries the index with tools.</div>`;
+  $("#chatLog").innerHTML = log.map(msgHTML).join("") || `<div class="empty">Ask about anything in this feed. The agent queries the index with tools.</div>`;
   $("#suggest").innerHTML = SUGGEST.default.map((s) => `<button type="button">${esc(s)}</button>`).join("");
   document.querySelectorAll("#suggest button").forEach((b) => (b.onclick = () => askAgent(b.textContent)));
   $("#chatLog").scrollTop = 1e9;

@@ -1,4 +1,4 @@
-"""Fill data/llm_cache.json with AI recommendations + summaries for every run (needs ANTHROPIC_API_KEY).
+"""Fill data/llm_cache.json with AI recommendations + summaries for every run (needs the provider's API key, OPENAI_API_KEY by default).
 
 Run once locally before deploying; the deployed app then serves these from cache with zero API calls:
   python scripts/precompute.py
@@ -13,7 +13,7 @@ from drone_agent.build import build_all  # noqa: E402
 from drone_agent.index import Index  # noqa: E402
 
 if not llm.available():
-    sys.exit("ANTHROPIC_API_KEY not set")
+    sys.exit(f"{llm.key_env_name()} not set (put it in .env at the repo root)")
 idx = Index(":memory:")
 runs = build_all(idx, live_llm=True)
 for r in idx.runs():
