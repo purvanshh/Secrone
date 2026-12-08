@@ -1,0 +1,75 @@
+===== v1
+f01 [arrival] Light blue sedan first seen at garage, 14:00 (already present when the video started).
+f03 [fixture] Fixture missing: black box not seen at garage / left garage doorway for 3 frame(s), 14:00:02.
+f04 [fixture] Fixture missing: planter not seen at garage / left garage doorway / right garage doorway for 3 frame(s), 14:00:03.
+f04 [fixture] Fixture missing: barrel not seen at garage for 3 frame(s), 14:00:03.
+f06 [arrival] Person spotted at garage, 14:00:05.
+f07 [arrival] Metallic object spotted at garage, 14:00:06, unattended.
+f10 [arrival] Person in dark clothing clothing spotted at garage, 14:00:09.
+f11 [return] Person in dark clothing seen again at garage, 14:00:10 (visit #2).
+f12 [arrival] Grey door spotted at garage, 14:00:11, unattended.
+f15 [return] Person in dark clothing clothing seen again at garage, 14:00:14 (visit #2).
+f16 [return] Person in dark clothing seen again at garage, 14:00:15 (visit #3).
+f20 [arrival] Person in dark top clothing spotted at garage, 14:00:19.
+f23 [fixture] Fixture back: planter at garage / left garage doorway / right garage doorway, 14:00:22.
+f23 [fixture] Fixture back: barrel at garage, 14:00:22.
+f24 [return] Person in dark top clothing seen again at garage, 14:00:23 (visit #2).
+f26 [fixture] Fixture missing: planter not seen at garage / left garage doorway / right garage doorway for 3 frame(s), 14:00:25.
+f26 [fixture] Fixture missing: barrel not seen at garage for 3 frame(s), 14:00:25.
+f29 [arrival] Black door spotted at left garage doorway, 14:00:28, unattended.
+f29 [arrival] Grey garage door spotted at left garage doorway, 14:00:28, unattended.
+f30 [arrival] Black doorway spotted at left garage doorway, 14:00:29, unattended.
+f32 [arrival] Black package spotted at left garage doorway, 14:00:31, unattended.
+f32 [arrival] Green bag spotted at left garage doorway, 14:00:31, unattended.
+f33 [arrival] Green object spotted at left garage doorway, 14:00:32, unattended.
+f34 [action] Light blue sedan entering the left garage, 14:00:33.
+f34 ALERT UNATTENDED_OBJECT (medium): Unattended package at left garage doorway, 14:00.
+entities: V1 Light blue sedan (present), P1 person in dark clothing (absent), P2 person in dark clothing clothing (absent), P3 person in dark top clothing (absent)
+
+===== v2
+f01 [arrival] Light blue sedan first seen at garage, 14:00 (already present when the video started).
+f01 [arrival] Black equipment first seen at garage, 14:00 (already present when the video started), unattended.
+f02 [door] Left garage door closed (first observed), 14:00.
+f02 [door] Right garage door closed (first observed), 14:00.
+f06 [arrival] Person spotted at garage, 14:00:05, getting out of a vehicle.
+f06 [fixture] Fixture missing: black box not seen at garage / left garage doorway for 3 frame(s), 14:00:05.
+f07 [fixture] Fixture missing: black equipment not seen at garage for 3 frame(s), 14:00:06.
+f09 [action] Person in black clothing getting out of a vehicle at garage, 14:00:08.
+f10 [arrival] Person in dark blue clothing spotted at garage, 14:00:09.
+f11 [return] Person in black clothing seen again at left garage doorway, 14:00:10 (visit #2).
+f12 [fixture] Fixture back: black box at garage / left garage doorway, 14:00:11.
+f14 [action] Person in black clothing opening a garage door at left garage doorway, 14:00:13.
+f14 [fixture] Fixture back: black equipment at garage, 14:00:13.
+f15 [fixture] Fixture missing: black box not seen at garage / left garage doorway for 3 frame(s), 14:00:14.
+f15 [door] Left garage door changed from closed to partially open, 14:00:13.
+f17 [zone_change] Person in black clothing moved to garage, 14:00:16.
+f17 [door] Left garage door changed from partially open to open, 14:00:15.
+f19 [fixture] Fixture back: black box at garage / left garage doorway, 14:00:18.
+f20 [arrival] Person in brown clothing spotted at garage, 14:00:19.
+f21 [fixture] Fixture missing: black equipment not seen at garage for 3 frame(s), 14:00:20.
+f23 [fixture] Fixture missing: black box not seen at garage / left garage doorway for 3 frame(s), 14:00:22.
+f24 [fixture] Fixture back: black equipment at garage, 14:00:23.
+f26 [action] Light blue sedan entering the left garage, 14:00:25.
+f28 [zone_change] Brown barrel moved to left garage doorway, 14:00:27.
+f28 [presumed] Light blue sedan out of view, presumed inside left garage (last seen 14:00:26 at left garage doorway); status inside_garage (presumed).
+f29 [zone_change] Black equipment moved to left garage doorway, 14:00:28.
+f32 [zone_change] Black equipment moved to left garage doorway, 14:00:31.
+entities: V1 Light blue sedan (inside_garage (presumed)), P1 person in black clothing (absent), P2 person in dark blue clothing (absent), P3 person in brown clothing (absent)
+
+===== v2_ctx
+f01 [arrival] Light blue sedan first seen at garage, 14:00 (already present when the video started).
+f01 [arrival] Black equipment first seen at garage, 14:00 (already present when the video started), unattended.
+f02 [door] Left garage door closed (first observed), 14:00.
+f02 [door] Right garage door closed (first observed), 14:00.
+f03 [fixture] Fixture missing: black box not seen at garage / left garage doorway for 3 frame(s), 14:00:02.
+f06 [arrival] Person spotted at garage, 14:00:05, getting out of a vehicle.
+f12 [zone_change] Person in black clothing moved to left garage doorway, 14:00:11.
+f15 [door] Left garage door changed from closed to partially open, 14:00:13.
+f17 [zone_change] Person in black clothing moved to garage, 14:00:16.
+f17 [door] Left garage door changed from partially open to open, 14:00:15.
+f19 [arrival] Person in grey clothing spotted at garage, 14:00:18.
+f26 [action] Light blue sedan entering the left garage, 14:00:25.
+f28 [zone_change] Black equipment moved to left garage doorway, 14:00:27.
+f28 [presumed] Light blue sedan out of view, presumed inside left garage (last seen 14:00:26 at left garage doorway); status inside_garage (presumed).
+f30 ALERT UNATTENDED_OBJECT (medium): Unattended equipment at left garage doorway, 14:00.
+entities: V1 Light blue sedan (inside_garage (presumed)), P1 person in black clothing (absent), P2 person in grey clothing (absent)

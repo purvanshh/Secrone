@@ -248,7 +248,12 @@ def process_video(video: Path, *, every_sec: float = 2.0, start_clock: datetime,
 
 
 def load_video_frames() -> tuple[dict, list[FrameEvent]] | None:
-    if not config.VIDEO_ANALYSIS_PATH.exists():
+    """The dashboard's real-video run: the frozen DASHBOARD_VIDEO_RUN, else the latest process_video output."""
+    path = config.DATA_DIR / "eval" / "runs" / config.DASHBOARD_VIDEO_RUN / "analysis.json"
+    if not path.exists():
+        path = config.VIDEO_ANALYSIS_PATH
+    if not path.exists():
         return None
-    data = json.loads(config.VIDEO_ANALYSIS_PATH.read_text())
+    data = json.loads(path.read_text())
+    data.setdefault("run_tag", config.DASHBOARD_VIDEO_RUN if path.parent.parent.name == "runs" else "latest")
     return data, [FrameEvent.model_validate(f) for f in data["frames"]]

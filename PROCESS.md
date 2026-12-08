@@ -156,3 +156,35 @@ those moments are listed here. My first prompt from that day is saved in
 - **Why it mattered:** A provenance claim like that would have made the fixture inventory look like
   independent ground truth when it was derived from the evaluation clip itself. That is exactly the
   bias entry 12 states.
+
+### 14. Person fragmentation: found by the eval, fixed with continuity tracking
+- **What happened:** The first real-clip eval showed one person split into 3 entities (v1, v2) or 2
+  (v2_ctx), because the VLM's clothing colour drifted (black, dark blue, brown, grey) and colour was a
+  hard match key. Claude flagged this in its report as a problem the table didn't measure. It also
+  found the remaining fixture false alarms: the small black box was called "package" or "equipment",
+  and a fixture learned in the wide shot stopped counting once the drone zoomed in.
+- **Decision:** Mine, with no prompt change. People are matched by continuity first: one person seen
+  within `PERSIST_SECONDS` plus one person detected now is the same person, whatever the colour, and
+  appearance only breaks ties. Fixtures learned in the patrol view stay valid in a zoom on part of it,
+  and box, package and equipment go through one normalisation table. Claude added one supporting rule:
+  an absence shorter than `PERSIST_SECONDS` is a missed frame, not a departure, so a one-frame miss no
+  longer logs "seen again (visit #2)".
+- **Result (same labels as before):** person entities 3/3/2 became 1/1/1, fixture false alarms 1/0/1
+  became 0/0/0, missing-fixture false logs 5/5/1 became 5/2/0. Accuracy fields were unchanged, and the
+  sim alert eval was unchanged (precision 0.933, recall 1.0).
+- **Why it mattered:** "Who was here and how many times" is the core question for a security agent. A
+  tracker that turns one visitor into three would make every count in the report wrong.
+
+### 15. Reporting before and after, not just the improved numbers
+- **What happened:** Before touching the code, the first eval was frozen as `eval_before_fixes`
+  (table, wrong-frame lists, logs and the labels used). After the fixes, Claude noticed the right-door
+  accuracy had changed, which the fixes couldn't cause, since door states come straight from the VLM.
+  I had edited the labels after the snapshot: on re-checking the frames, the right door stays shut in
+  every frame, so I changed frames 29 to 34 from `unknown` to `closed`. Claude left the labels alone and added a middle table: the fixed code scored on the
+  original labels, so the effect of the fixes and the effect of the label edit are shown separately.
+- **Decision:** Reporting before and after, and noting that the fixes were made after seeing the
+  first eval on the same clip, was mine. Catching the label change and separating its effect was
+  Claude's.
+- **Why it mattered:** Fixes tuned on the evaluation clip inflate the numbers. Showing the before
+  table, and which changes came from code and which from labels, lets a reader judge how much of the
+  improvement to trust.

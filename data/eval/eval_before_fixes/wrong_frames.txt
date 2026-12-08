@@ -1,0 +1,18 @@
+== v1
+  car_present: 34: no vs yes
+  car_location: n/a
+  person_present: 24: no vs yes
+  left_door_state: n/a
+  right_door_state: n/a
+== v2
+  car_present: all correct
+  car_location: all correct
+  person_present: 21: yes vs no
+  left_door_state: 12: partially_open vs closed; 13: partially_open vs closed; 15: open vs partially_open; 23: open vs closed; 26: open vs partially_open
+  right_door_state: 29: unknown vs closed; 30: unknown vs closed; 31: unknown vs closed; 32: unknown vs closed
+== v2_ctx
+  car_present: all correct
+  car_location: all correct
+  person_present: all correct
+  left_door_state: 12: partially_open vs closed; 13: partially_open vs closed; 15: open vs partially_open
+  right_door_state: 29: unknown vs closed; 30: unknown vs closed; 31: unknown vs closed; 32: unknown vs closed

@@ -21,7 +21,10 @@ except ImportError:  # deploy images may inject env vars directly
 DATA_DIR = Path(os.environ.get("DATA_DIR", ROOT / "data"))
 DB_PATH = Path(os.environ.get("DB_PATH", DATA_DIR / "index.sqlite"))
 LLM_CACHE_PATH = Path(os.environ.get("LLM_CACHE_PATH", DATA_DIR / "llm_cache.json"))
-VIDEO_ANALYSIS_PATH = Path(os.environ.get("VIDEO_ANALYSIS_PATH", DATA_DIR / "video" / "analysis.json"))
+VIDEO_ANALYSIS_PATH = Path(os.environ.get("VIDEO_ANALYSIS_PATH", DATA_DIR / "video" / "analysis.json"))  # process_video output
+# Which frozen real-video run the dashboard shows (data/eval/runs/<tag>/analysis.json). Chosen by the
+# developer after the eval: v2_ctx = prompt v2 + previous-frame context.
+DASHBOARD_VIDEO_RUN = os.environ.get("DASHBOARD_VIDEO_RUN", "v2_ctx")
 
 # --- Models -----------------------------------------------------------------
 # LLM_PROVIDER=openai (default) or anthropic. Override the model per role via env.

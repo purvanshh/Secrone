@@ -24,10 +24,15 @@ from datetime import datetime
 from . import config
 from .schema import Detection, FrameEvent, LogEvent
 
-# VLM and sim wording -> one family per kind of thing, so "potted plant" and "planter" are one fixture.
+# The ONE normalisation table: VLM and sim wording -> one family per kind of thing, so "potted plant"
+# and "planter" are one fixture, and the same small black box called "box", "package" or "equipment" in
+# different frames stays one object. Trade-off: a genuinely new package of the same colour as a box
+# fixture in view would be treated as that fixture.
 FAMILY = {"potted plant": "planter", "planter box": "planter", "plant": "planter", "pot": "planter",
-          "drum": "barrel", "keg": "barrel", "backpack": "bag", "suitcase": "bag", "parcel": "package",
-          "light": "light fixture", "lamp": "light fixture", "case": "box", "device": "box"}
+          "drum": "barrel", "keg": "barrel",
+          "backpack": "bag", "suitcase": "bag",
+          "package": "box", "parcel": "box", "equipment": "box", "case": "box", "device": "box",
+          "light": "light fixture", "lamp": "light fixture"}
 
 
 def family(d: Detection) -> str:
@@ -96,6 +101,17 @@ class SceneTracker:
             return frame.sample_interval_s
         return (frame.ts - self.prev_ts).total_seconds() if self.prev_ts else None
 
+    @staticmethod
+    def scene_zones(zone: str, in_view: set[str]) -> set[str]:
+        """Zones whose fixtures apply to this frame: the zones in view plus, when the drone is zoomed into
+        part of a patrol view (inspect mode), every zone of that enclosing patrol view. A fixture learned
+        from the wide shot is still a fixture in the close-up."""
+        zones = set(in_view)
+        for v_zone, v in config.CAMERA_VIEWS.items():
+            if v["camera_mode"] == "patrol" and zone in v["in_view"]:
+                zones |= {v_zone, *v["in_view"]}
+        return zones
+
     def is_fixture(self, kind: str, color: str | None, zones: set[str]) -> bool:
         return any(f.zone in zones and f.matches(kind, color) for f in self.fixtures)
 
@@ -121,8 +137,9 @@ class SceneTracker:
         for key in list(self.streaks):
             if key not in present_keys and key[1] in in_view:
                 self.streaks[key] = 0
+        fixture_zones = self.scene_zones(view, in_view) if tel.camera_mode == "inspect" else in_view
         for i, d, k, z in objs:
-            rep.fixture[i] = self.is_fixture(k, d.color, {z} | in_view)
+            rep.fixture[i] = self.is_fixture(k, d.color, {z} | fixture_zones)
             rep.streak[i] = self.streaks[(k, z)]
             rep.persisted[i] = rep.streak[i] >= need
 

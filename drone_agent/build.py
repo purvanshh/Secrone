@@ -26,7 +26,9 @@ def build_all(index: Index, live_llm: bool = False) -> list[str]:
         if v:
             meta, frames = v
             build_run(index, VIDEO_RUN_ID, f"Real video · {meta['video']}", "video",
-                      f"{len(frames)} frames sampled every {meta['every_sec']}s, captioned by {meta['vision_model']}.",
+                      f"{len(frames)} frames sampled every {meta['every_sec']}s, captioned by {meta['vision_model']} "
+                      f"(run {meta['run_tag']}: prompt {meta.get('prompt_version', 'v1')}, "
+                      f"previous-frame context {'on' if meta.get('prev_context') else 'off'}).",
                       frames)
             built.append(VIDEO_RUN_ID)
         for s in SCENARIOS:

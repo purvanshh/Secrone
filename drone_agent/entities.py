@@ -160,11 +160,16 @@ class EntityMemory:
         # most specific detections pick first so a bare "car" can't steal the "Blue Ford F150"
         order = sorted(range(len(dets)), key=lambda i: -sum(bool(getattr(dets[i], a)) for a in ATTRS))
         results: dict[int, Resolution] = {}
+        n_people = sum(1 for d in dets if d.obj_type == "person")
         for i in order:
             det = dets[i]
             zone = det.zone or frame_zone
-            scored = [(s, e) for e in self.entities.values()
-                      if e.entity_id not in claimed and (s := self._score(det, e, ts, zone)) is not None]
+            cont = self._person_continuity(det, ts, claimed, n_people)
+            if cont is not None:
+                scored = [cont]
+            else:
+                scored = [(s, e) for e in self.entities.values()
+                          if e.entity_id not in claimed and (s := self._score(det, e, ts, zone)) is not None]
             scored.sort(key=lambda x: -x[0])
             ambiguous = len(scored) > 1 and abs(scored[0][0] - scored[1][0]) < 0.25
             if scored:
@@ -177,6 +182,30 @@ class EntityMemory:
         for i in range(len(dets)):
             out.append(results[i])
         return out
+
+    def _person_continuity(self, det: Detection, ts: datetime, claimed: set[str],
+                           n_people: int) -> tuple[float, Entity] | None:
+        """People are tracked by continuity first. VLM clothing colour drifts frame to frame (black,
+        dark blue, brown for the same jacket), so colour must not split one person into several.
+        Exactly one person detected now + exactly one person entity seen within PERSIST_SECONDS ->
+        same person, whatever the colour. With several recent candidates, appearance breaks the tie
+        (colour agreement first, then recency). Returns None to fall back to normal matching."""
+        if det.obj_type != "person":
+            return None
+        window = timedelta(seconds=config.PERSIST_SECONDS)
+        recent = [e for e in self.entities.values() if e.obj_type == "person" and e.entity_id not in claimed
+                  and timedelta(0) < ts - e.last_seen <= window and e.attrs.get("count", 1) == det.count]
+        if not recent:
+            return None
+        if len(recent) == 1 and n_people == 1:
+            return (1.0, recent[0])
+        dc = _norm("color", det.color)
+
+        def tie_key(e: Entity):
+            same_color = dc is not None and dc == _norm("color", e.attrs.get("color"))
+            return (same_color, e.last_seen)
+        best = max(recent, key=tie_key)
+        return (1.0, best)
 
     # -- state updates ------------------------------------------------------------
     def _new_id(self, obj_type: str) -> str:
@@ -201,7 +230,9 @@ class EntityMemory:
         # evidence of leaving (a parked car seen at 09:00 and 13:00 is one visit). A new visit
         # needs departure evidence: it was seen exiting, or the drone re-checked its last zone
         # and it was gone, or it's seen entering again after a long gap.
-        departed = ent.last_action == "exiting" or ent.absent_since is not None
+        # an absence shorter than PERSIST_SECONDS is perception noise (one missed frame), not a departure
+        departed = ent.last_action == "exiting" or (
+            ent.absent_since is not None and gap > timedelta(seconds=config.PERSIST_SECONDS))
         new_visit = gap > timedelta(0) and (
             (departed and det.action != "exiting")
             or (gap > self.visit_gap and det.action == "entering"))
