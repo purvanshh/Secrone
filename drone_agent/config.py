@@ -5,20 +5,33 @@ and auditable (no thresholds hidden inside prompts).
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Load secrets (OPENAI_API_KEY, or ANTHROPIC_API_KEY for that provider) from a gitignored .env at the repo root. Real environment
+# variables win over .env (override=False). The key is never logged.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env", override=False)
+except ImportError:  # deploy images may inject env vars directly
+    pass
 DATA_DIR = Path(os.environ.get("DATA_DIR", ROOT / "data"))
 DB_PATH = Path(os.environ.get("DB_PATH", DATA_DIR / "index.sqlite"))
 LLM_CACHE_PATH = Path(os.environ.get("LLM_CACHE_PATH", DATA_DIR / "llm_cache.json"))
 VIDEO_ANALYSIS_PATH = Path(os.environ.get("VIDEO_ANALYSIS_PATH", DATA_DIR / "video" / "analysis.json"))
 
 # --- Models -----------------------------------------------------------------
-# Defaults to the current Opus; override per role via env (e.g. a cheaper model for the public demo).
-AGENT_MODEL = os.environ.get("AGENT_MODEL", "claude-opus-5-5")
-VISION_MODEL = os.environ.get("VISION_MODEL", "claude-opus-5-5")
-EXPLAIN_MODEL = os.environ.get("EXPLAIN_MODEL", "claude-opus-5-5")
+# LLM_PROVIDER=openai (default) or anthropic. Override the model per role via env.
+# The OpenAI default is the dated GPT-5.4 mini snapshot (verified against the models list endpoint
+# on 2026-12-08) so cached results stay tied to one fixed model.
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "openai").strip().lower()
+_DEFAULT_MODEL = {"openai": "gpt-5.4-mini-2026-03-17", "anthropic": "claude-opus-5-5"}.get(LLM_PROVIDER, "")
+AGENT_MODEL = os.environ.get("AGENT_MODEL", _DEFAULT_MODEL)
+VISION_MODEL = os.environ.get("VISION_MODEL", _DEFAULT_MODEL)
+EXPLAIN_MODEL = os.environ.get("EXPLAIN_MODEL", _DEFAULT_MODEL)
 # Set LLM_ENABLED=0 to force the deterministic fallbacks (useful for tests / no key).
 LLM_ENABLED = os.environ.get("LLM_ENABLED", "1") == "1"
 # Hard cap on live LLM calls per process per day (protects the public link's API spend).
@@ -35,7 +48,38 @@ ZONES: dict[str, dict] = {
     "warehouse":       {"label": "warehouse",        "lat": 18.51990, "lon": 73.85680, "restricted": True},
     "perimeter_north": {"label": "north perimeter fence", "lat": 18.52130, "lon": 73.85690, "restricted": True},
     "perimeter_east":  {"label": "east perimeter fence",  "lat": 18.52050, "lon": 73.85770, "restricted": True},
+    # Sub-zones of the garage block (the real clip). "garage" is the yard in front of the two roll-up doors.
+    "left_garage_doorway":  {"label": "left garage doorway",  "lat": 18.52018, "lon": 73.85716, "restricted": False},
+    "right_garage_doorway": {"label": "right garage doorway", "lat": 18.52018, "lon": 73.85724, "restricted": False},
+    "left_garage":          {"label": "inside left garage",   "lat": 18.52015, "lon": 73.85716, "restricted": False},
+    "right_garage":         {"label": "inside right garage",  "lat": 18.52015, "lon": 73.85724, "restricted": False},
 }
+
+# What the camera can see when the drone is at a zone. Absence ("it's gone") may only be inferred
+# for zones in view, so a close-up of one doorway can't mark the yard or a parked car as gone.
+# camera_mode/zoom are NOMINAL values for the clip (the video has no gimbal metadata).
+CAMERA_VIEWS: dict[str, dict] = {
+    "garage": {"in_view": ["garage", "left_garage_doorway", "right_garage_doorway"],
+               "camera_mode": "patrol", "zoom": 1.0},
+    "left_garage_doorway": {"in_view": ["left_garage_doorway"], "camera_mode": "inspect", "zoom": 2.5},
+}
+
+
+def camera_view(zone: str) -> dict:
+    return CAMERA_VIEWS.get(zone, {"in_view": [zone], "camera_mode": "patrol", "zoom": 1.0})
+
+
+# A vehicle that vanishes while its last zone was a doorway is presumed inside that garage.
+GARAGE_DOORWAYS = {"left_garage_doorway": "left_garage", "right_garage_doorway": "right_garage"}
+GARAGE_INTERIORS = {"left_garage", "right_garage"}
+
+# Site file: landmark descriptions for the VLM, landmark -> zone mapping and the fixture inventory.
+# The prompt template in video.py is generic; everything about this particular site lives here.
+SITE_FILE = Path(os.environ.get("SITE_FILE", ROOT / "drone_agent" / "sites" / "garage_yard.json"))
+SITE: dict = json.loads(SITE_FILE.read_text())
+SCENE_LOCATION_ZONES = {k: v["zone"] for k, v in SITE["scene_locations"].items() if v.get("zone")}
+SITE_FIXTURES: dict[str, list[dict]] = {z: f for z, f in SITE.get("fixtures", {}).items() if not z.startswith("_")}
+
 PATROL_ROUTE = ["dock", "main_gate", "parking", "garage", "warehouse",
                 "perimeter_east", "perimeter_north", "main_gate", "dock"]
 PERIMETER_ZONES = {"perimeter_north", "perimeter_east"}
@@ -59,3 +103,14 @@ BATTERY_CRIT_PCT = 15.0
 WIND_WARN_MPS = 10.0
 WIND_CRIT_MPS = 14.0
 MAX_ALT_M = 120.0               # regulatory ceiling
+
+# --- Real-video perception guards (deterministic, applied in code, not in the prompt) -------------
+MAKE_MODEL_MIN_CONFIDENCE = 0.8   # VLM make/model below this confidence is dropped, not guessed
+# Time-based persistence, the same rule for every feed. A frame stands for the interval since the
+# previous frame, so at 1 fps an object must be in 3 consecutive frames; a sparse feed (one frame per
+# patrol pass, minutes apart) needs 1. Used for unattended objects AND for missing fixtures.
+PERSIST_SECONDS = float(os.environ.get("PERSIST_SECONDS", "3"))
+SCENE_BASELINE_FRAMES = 3         # fixtures are also learned from the first N continuous patrol frames of a view
+DOOR_CONFIRM_FRAMES = 2           # a door state must hold N consecutive frames before it is logged
+# Optional: pass the previous frame's structured summary to the VLM (compare with/without in eval).
+VLM_PREV_CONTEXT = os.environ.get("VLM_PREV_CONTEXT", "0") == "1"

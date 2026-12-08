@@ -62,6 +62,8 @@ class TelemetrySimulator:
             gps_ok=True,
             mode="docked" if zone == "dock" else "patrol",
         )
+        view = config.camera_view(zone)
+        fields.update(camera_mode=view["camera_mode"], zoom=view["zoom"], zones_in_view=list(view["in_view"]))
         fields.update(overrides)
         if "battery_pct" in overrides:  # keep drain continuous after a scripted jump
             self.battery = float(overrides["battery_pct"])

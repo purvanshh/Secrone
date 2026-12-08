@@ -1,0 +1,108 @@
+{
+  "name": "garage yard (real clip site)",
+  "scene_description": "The camera looks down at a paved yard in front of a single-storey corrugated-metal industrial building. The building has exactly TWO grey roll-up garage doors. LEFT door: the one nearer the centre-left of the wide patrol view, with a window, red sign and planters to its left. RIGHT door: the one at the right of the wide view, with wooden barrels to its right. In close-up inspection views only part of the building may be visible: identify a door by these landmarks and report a door you cannot see as unknown.",
+  "doors": {
+    "left_door": "the LEFT roll-up garage door",
+    "right_door": "the RIGHT roll-up garage door"
+  },
+  "scene_locations": {
+    "yard": {
+      "description": "on the open paved yard",
+      "zone": "garage",
+      "vehicle_location": "yard"
+    },
+    "left_doorway": {
+      "description": "in or directly at the LEFT door opening",
+      "zone": "left_garage_doorway",
+      "vehicle_location": "entering_garage"
+    },
+    "right_doorway": {
+      "description": "in or directly at the RIGHT door opening",
+      "zone": "right_garage_doorway",
+      "vehicle_location": "entering_garage"
+    },
+    "inside_left_garage": {
+      "description": "inside the LEFT garage, seen through its opening",
+      "zone": "left_garage",
+      "vehicle_location": "inside_garage"
+    },
+    "inside_right_garage": {
+      "description": "inside the RIGHT garage, seen through its opening",
+      "zone": "right_garage",
+      "vehicle_location": "inside_garage"
+    },
+    "building_wall": {
+      "description": "against the building wall, not in a door opening",
+      "zone": null,
+      "vehicle_location": "yard"
+    },
+    "unknown": {
+      "description": "none of the above or unsure",
+      "zone": null,
+      "vehicle_location": "unknown"
+    }
+  },
+  "fixtures": {
+    "_comment": "Known site fixtures per zone. Source: the developer's list (planters, barrels, the small black box, wall fixtures), placed by viewing frames of the same clip (no physical site survey). kind = object family (see scene.FAMILY); color null matches any colour. Anything not listed here (and not learned from the first static frames of a camera view) can raise UNATTENDED_OBJECT. track_missing false = the prompt does not ask the VLM to list it (wall-mounted), so its absence from a frame is not evidence it is gone.",
+    "garage": [
+      {
+        "kind": "planter",
+        "color": null,
+        "note": "planter boxes and potted plants along the wall"
+      },
+      {
+        "kind": "barrel",
+        "color": null,
+        "note": "wooden barrels right of the right door"
+      },
+      {
+        "kind": "box",
+        "color": "black",
+        "note": "small black box on the ground right of the left door"
+      },
+      {
+        "kind": "sign",
+        "color": null,
+        "note": "wall signs",
+        "track_missing": false
+      },
+      {
+        "kind": "light fixture",
+        "color": null,
+        "note": "wall lights",
+        "track_missing": false
+      }
+    ],
+    "left_garage_doorway": [
+      {
+        "kind": "planter",
+        "color": null,
+        "note": "planters either side of the left door"
+      },
+      {
+        "kind": "box",
+        "color": "black",
+        "note": "small black box on the ground right of the left door"
+      },
+      {
+        "kind": "sign",
+        "color": null,
+        "note": "signs left of the left door",
+        "track_missing": false
+      },
+      {
+        "kind": "light fixture",
+        "color": null,
+        "note": "wall lights above the doors",
+        "track_missing": false
+      }
+    ],
+    "right_garage_doorway": [
+      {
+        "kind": "planter",
+        "color": null,
+        "note": "planter left of the right door"
+      }
+    ]
+  }
+}

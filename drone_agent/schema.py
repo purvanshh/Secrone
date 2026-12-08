@@ -24,6 +24,13 @@ class Telemetry(BaseModel):
     wind_mps: float = 3.0
     gps_ok: bool = True
     mode: Literal["docked", "patrol", "rtb", "hold"] = "patrol"
+    # camera state: "inspect" = drone zoomed/tilted onto one spot; zones_in_view drives absence checks
+    camera_mode: Literal["patrol", "inspect"] = "patrol"
+    zoom: float = 1.0
+    zones_in_view: list[str] = Field(default_factory=list)   # empty = just `zone`
+
+    def in_view(self) -> list[str]:
+        return self.zones_in_view or [self.zone]
 
 
 class Detection(BaseModel):
@@ -36,6 +43,10 @@ class Detection(BaseModel):
     carrying: Optional[str] = None     # bag, box, ...
     count: int = 1
     confidence: float = 1.0
+    location_in_frame: Optional[str] = None  # VLM's coarse position, e.g. "top-left, near the left door"
+    scene_location: Optional[str] = None     # site landmark enum from the VLM, e.g. "left_doorway"
+    zone: Optional[str] = None               # property zone of THIS object (from scene_location); None = frame zone
+    make_model_confidence: Optional[float] = None
     # filled in by entity memory
     entity_id: Optional[str] = None
 
@@ -51,6 +62,18 @@ class Detection(BaseModel):
         return txt[:1].upper() + txt[1:] if txt else self.obj_type
 
 
+DoorState = Literal["closed", "partially_open", "open", "unknown"]
+VehicleLocation = Literal["yard", "entering_garage", "inside_garage", "unknown"]
+
+
+class SceneState(BaseModel):
+    """Per-frame state of the site's fixed features, as observed in THIS frame (no memory).
+    Presumed state (e.g. a car inside a garage it was seen entering) lives in entity memory."""
+    left_door: DoorState = "unknown"
+    right_door: DoorState = "unknown"
+    vehicle_location: VehicleLocation = "unknown"
+
+
 class FrameEvent(BaseModel):
     frame_id: int
     ts: datetime
@@ -59,6 +82,8 @@ class FrameEvent(BaseModel):
     caption: str
     detections: list[Detection] = Field(default_factory=list)
     image_path: Optional[str] = None
+    scene: Optional[SceneState] = None
+    sample_interval_s: Optional[float] = None  # feed's sampling interval (video: 1.0); None = use gap to previous frame
 
 
 class Alert(BaseModel):
@@ -78,5 +103,5 @@ class LogEvent(BaseModel):
     ts: datetime
     frame_id: int
     entity_id: Optional[str]
-    kind: Literal["arrival", "return", "zone_change", "action", "telemetry"]
+    kind: Literal["arrival", "return", "zone_change", "action", "telemetry", "presumed", "door", "fixture"]
     message: str                 # e.g. "Blue Ford F150 spotted at garage, 12:00."
