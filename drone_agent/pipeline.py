@@ -14,10 +14,15 @@ from . import config, explain, llm
 from .entities import EntityMemory
 from .index import SEV_ORDER, Index
 from .rules import RuleContext, RuleEngine, hhmm
+from .scene import SceneTracker, clock
 from .schema import Alert, FrameEvent, LogEvent
 
 NOTABLE_ACTIONS = {"entering", "exiting", "climbing", "tampering", "unattended", "loading",
-                   "unloading", "loitering", "running", "delivering"}
+                   "unloading", "loitering", "running", "delivering", "opening_door", "closing_door",
+                   "getting_out_of_vehicle", "getting_into_vehicle"}
+ACTION_PHRASE = {"opening_door": "opening a garage door", "closing_door": "closing a garage door",
+                 "getting_out_of_vehicle": "getting out of a vehicle",
+                 "getting_into_vehicle": "getting into a vehicle"}
 
 
 class Pipeline:
@@ -25,7 +30,9 @@ class Pipeline:
                  use_llm: bool = True):
         self.index, self.run_id, self.use_llm = index, run_id, use_llm
         self.memory = EntityMemory()
+        self.scene = SceneTracker()
         self.rules = RuleEngine()
+        self._prev_source: str | None = None
         self.recent: deque[str] = deque(maxlen=4)
         self.frames: list[FrameEvent] = []
         self.alerts: list[Alert] = []
@@ -33,20 +40,41 @@ class Pipeline:
         index.reset_run(run_id)
         index.add_run(run_id, name, source, description)
 
-    def _logs_for(self, frame: FrameEvent, resolutions) -> list[LogEvent]:
+    def _logs_for(self, frame: FrameEvent, resolutions, fixture: list[bool]) -> list[LogEvent]:
         out = []
-        zl, t = config.zone_label(frame.telemetry.zone), hhmm(frame.ts)
-        for r, det in zip(resolutions, frame.detections):
+        t = clock(frame.ts)
+        window_start = frame.source == "video" and self._prev_source != "video"
+        for i, (r, det) in enumerate(zip(resolutions, frame.detections)):
+            if i < len(fixture) and fixture[i]:
+                continue  # scene fixtures (planters, barrels) are background, not events
             e = r.entity
+            zone = det.zone or frame.telemetry.zone
+            zl = config.zone_label(zone)
             label = e.label[:1].upper() + e.label[1:]
+            act = ACTION_PHRASE.get(det.action, det.action) if det.action in NOTABLE_ACTIONS else None
+            garage = config.GARAGE_DOORWAYS.get(zone)
             if r.is_new_entity:
-                msg, kind = f"{label} spotted at {zl}, {t}.", "arrival"
+                kind = "arrival"
+                if window_start:  # already in shot when the video began: we did not see it arrive
+                    msg = f"{label} first seen at {zl}, {t} (already present when the video started)."
+                else:
+                    msg = f"{label} spotted at {zl}, {t}."
+                if act:
+                    msg = msg[:-1] + f", {act}."
+            elif r.presumed_from:
+                pz, since = r.presumed_from
+                mins = (frame.ts - since).total_seconds() / 60
+                msg, kind = (f"{label} seen again at {zl}, {t}, after {mins:.0f} min presumed "
+                             f"{config.zone_label(pz)}."), "return"
             elif r.is_new_visit:
                 msg, kind = f"{label} seen again at {zl}, {t} (visit #{e.visit_count}).", "return"
+            elif e.obj_type == "vehicle" and garage and (
+                    r.zone_changed or (r.action_changed and det.action == "entering")):
+                msg, kind = f"{label} entering the {config.zone_label(garage).replace('inside ', '')}, {t}.", "action"
             elif r.zone_changed:
                 msg, kind = f"{label} moved to {zl}, {t}.", "zone_change"
-            elif r.action_changed and det.action in NOTABLE_ACTIONS:
-                msg, kind = f"{label} {det.action} at {zl}, {t}.", "action"
+            elif r.action_changed and act:
+                msg, kind = f"{label} {act} at {zl}, {t}.", "action"
             else:
                 continue
             out.append(LogEvent(ts=frame.ts, frame_id=frame.frame_id, entity_id=e.entity_id, kind=kind, message=msg))
@@ -54,9 +82,18 @@ class Pipeline:
 
     def process(self, frame: FrameEvent) -> dict:
         resolutions = self.memory.resolve_frame(frame.detections, frame.ts, frame.telemetry.zone, frame.frame_id)
-        self.memory.observe_absence(frame.telemetry.zone, frame.ts, {r.entity.entity_id for r in resolutions})
-        logs = self._logs_for(frame, resolutions)
-        alerts = self.rules.evaluate(RuleContext(frame, resolutions, self.memory))
+        presumed = self.memory.observe_absence(frame.telemetry.in_view(), frame.ts,
+                                               {r.entity.entity_id for r in resolutions})
+        scene = self.scene.observe(frame)
+        logs = self._logs_for(frame, resolutions, scene.fixture) + scene.logs
+        for e in presumed:
+            logs.append(LogEvent(ts=frame.ts, frame_id=frame.frame_id, entity_id=e.entity_id, kind="presumed",
+                                 message=f"{e.label[:1].upper() + e.label[1:]} out of view, presumed "
+                                         f"{config.zone_label(e.presumed_zone)} (last seen {clock(e.last_seen)} at "
+                                         f"{config.zone_label(e.last_zone)}); status {e.status}."))
+        self._prev_source = frame.source
+        alerts = self.rules.evaluate(RuleContext(frame, resolutions, self.memory, scene.fixture, scene.persisted,
+                                                       scene.streak))
         for a in alerts:
             ctx = {"recent_frames": list(self.recent) + [frame.caption],
                    "drone": {"battery_pct": frame.telemetry.battery_pct, "wind_mps": frame.telemetry.wind_mps,

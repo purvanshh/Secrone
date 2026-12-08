@@ -31,7 +31,7 @@ CREATE INDEX IF NOT EXISTS ix_frames_ts ON frames(run_id, ts);
 CREATE TABLE IF NOT EXISTS detections (
   id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT, frame_id INTEGER, ts TEXT, zone TEXT,
   entity_id TEXT, obj_type TEXT, subtype TEXT, color TEXT, make TEXT, model TEXT,
-  action TEXT, carrying TEXT, count INTEGER, confidence REAL, label TEXT
+  action TEXT, carrying TEXT, count INTEGER, confidence REAL, label TEXT, location_in_frame TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_det_obj ON detections(run_id, obj_type, ts);
 CREATE INDEX IF NOT EXISTS ix_det_ent ON detections(run_id, entity_id);
@@ -52,6 +52,9 @@ CREATE TABLE IF NOT EXISTS logs (
 CREATE VIRTUAL TABLE IF NOT EXISTS frames_fts USING fts5(run_id UNINDEXED, frame_id UNINDEXED, caption, labels);
 """
 
+MIGRATIONS = [("detections", "location_in_frame"), ("detections", "scene_location"),
+              ("frames", "camera_mode"), ("frames", "scene")]
+
 SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
 
 
@@ -63,6 +66,11 @@ class Index:
         self._local = threading.local()
         self._mem_conn = sqlite3.connect(":memory:", check_same_thread=False) if self.path == ":memory:" else None
         self.conn.executescript(SCHEMA)
+        for table, col in MIGRATIONS:  # add columns to DBs created before they existed
+            try:
+                self.conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} TEXT")
+            except sqlite3.OperationalError:
+                pass  # column already present
 
     @property
     def conn(self) -> sqlite3.Connection:
@@ -99,15 +107,19 @@ class Index:
     def add_frame(self, run_id: str, f: FrameEvent) -> None:
         t = f.telemetry
         self.conn.execute(
-            "INSERT OR REPLACE INTO frames VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO frames(run_id,frame_id,ts,zone,lat,lon,alt_m,battery_pct,wind_mps,gps_ok,mode,"
+            "caption,image_path,n_detections,camera_mode,scene) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (run_id, f.frame_id, f.ts.isoformat(), t.zone, t.lat, t.lon, t.alt_m, t.battery_pct,
-             t.wind_mps, int(t.gps_ok), t.mode, f.caption, f.image_path, len(f.detections)))
+             t.wind_mps, int(t.gps_ok), t.mode, f.caption, f.image_path, len(f.detections), t.camera_mode,
+             f.scene.model_dump_json() if f.scene else None))
         for d in f.detections:
             self.conn.execute(
                 "INSERT INTO detections(run_id,frame_id,ts,zone,entity_id,obj_type,subtype,color,make,model,"
-                "action,carrying,count,confidence,label) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                (run_id, f.frame_id, f.ts.isoformat(), t.zone, d.entity_id, d.obj_type, d.subtype, d.color,
-                 d.make, d.model, d.action, d.carrying, d.count, d.confidence, d.label()))
+                "action,carrying,count,confidence,label,location_in_frame,scene_location) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (run_id, f.frame_id, f.ts.isoformat(), d.zone or t.zone, d.entity_id, d.obj_type, d.subtype, d.color,
+                 d.make, d.model, d.action, d.carrying, d.count, d.confidence, d.label(), d.location_in_frame,
+                 d.scene_location))
         labels = " ".join(f"{d.label()} {d.obj_type} {d.subtype or ''} {d.action or ''} {d.carrying or ''}"
                           for d in f.detections)
         self.conn.execute("INSERT INTO frames_fts(run_id,frame_id,caption,labels) VALUES (?,?,?,?)",

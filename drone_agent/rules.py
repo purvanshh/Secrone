@@ -8,7 +8,7 @@ Each rule is a small function `(ctx) -> list[Alert]`. Adding a rule = adding a f
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Callable
 
@@ -31,6 +31,9 @@ class RuleContext:
     frame: FrameEvent
     resolutions: list[Resolution]
     memory: EntityMemory
+    fixture: list[bool] = field(default_factory=list)    # per detection, from SceneTracker
+    persisted: list[bool] = field(default_factory=list)  # per detection: seen for >= PERSIST_SECONDS
+    streak: list[int] = field(default_factory=list)      # per detection, consecutive frames seen
 
     @property
     def zone(self) -> str:
@@ -121,11 +124,22 @@ def rule_repeat_vehicle(ctx: RuleContext) -> list[Alert]:
 
 
 def rule_unattended_object(ctx: RuleContext) -> list[Alert]:
-    return [_alert(ctx, "UNATTENDED_OBJECT", "security", "medium",
-                   f"Unattended {det.subtype or 'object'} at {config.zone_label(ctx.zone)}, {hhmm(ctx.ts)}.",
-                   r.entity.entity_id)
-            for r, det in zip(ctx.resolutions, ctx.frame.detections)
-            if det.obj_type == "object" and det.action == "unattended"]
+    """Fires only for an object that is NOT a scene fixture and has persisted for PERSIST_SECONDS.
+    Both checks are deterministic (scene.py), never the VLM's call, and identical for every feed."""
+    out = []
+    for i, (r, det) in enumerate(zip(ctx.resolutions, ctx.frame.detections)):
+        if det.obj_type != "object" or det.action != "unattended":
+            continue
+        is_fixture = ctx.fixture[i] if i < len(ctx.fixture) else False
+        persisted = ctx.persisted[i] if i < len(ctx.persisted) else True
+        streak = ctx.streak[i] if i < len(ctx.streak) else 1
+        if is_fixture or not persisted:
+            continue
+        zone = det.zone or ctx.zone
+        out.append(_alert(ctx, "UNATTENDED_OBJECT", "security", "medium",
+                          f"Unattended {det.subtype or 'object'} at {config.zone_label(zone)}, {hhmm(ctx.ts)}.",
+                          r.entity.entity_id, frames_seen=streak))
+    return out
 
 
 def rule_group_after_hours(ctx: RuleContext) -> list[Alert]:

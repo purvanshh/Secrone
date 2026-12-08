@@ -34,7 +34,7 @@ MAX_TOOL_CHARS = 6000
 
 def _dump(obj) -> str:
     s = json.dumps(obj, default=str)
-    return s if len(s) <= MAX_TOOL_CHARS else s[:MAX_TOOL_CHARS] + ' ... [truncated — narrow the query]'
+    return s if len(s) <= MAX_TOOL_CHARS else s[:MAX_TOOL_CHARS] + ' ... [truncated, narrow the query]'
 
 
 def _slim_frame(f: dict) -> dict:
@@ -91,6 +91,82 @@ class Tools:
         return [_slim_frame(f) for f in self.idx.search(self.run_id, query, limit=20)]
 
 
+# ---------------------------------------------------------------- OpenAI function calling
+def _fn(name: str, desc: str, props: dict | None = None, required: list[str] | None = None) -> dict:
+    return {"type": "function", "function": {"name": name, "description": desc, "parameters": {
+        "type": "object", "properties": props or {}, "required": required or [], "additionalProperties": False}}}
+
+
+_S = {"type": "string"}
+OPENAI_TOOLS = [
+    _fn("get_overview", "Run summary, stats (frame count, time span, zones, alert counts) and the list of "
+        "tracked entities. Call first for broad questions."),
+    _fn("query_by_time", "Frames between two times, with captions, telemetry and detected objects.",
+        {"start": {**_S, "description": "Start time, 'HH:MM' (same day as the run) or full ISO timestamp."},
+         "end": {**_S, "description": "End time, 'HH:MM' or full ISO timestamp (inclusive)."}}, ["start", "end"]),
+    _fn("query_by_object", "All detections of a kind of object, e.g. every truck event or every person sighting.",
+        {"obj_type": {"type": "string", "enum": ["person", "vehicle", "animal", "object"]},
+         "color": {**_S, "description": "Optional colour filter, e.g. blue."},
+         "make": {**_S, "description": "Optional vehicle make, e.g. Ford."},
+         "subtype": {**_S, "description": "Optional subtype, e.g. truck, van, sedan, bag, dog."}}, ["obj_type"]),
+    _fn("get_entity_history", "Full history of one tracked entity: every visit (arrival/leave times, zones) "
+        "and every sighting.",
+        {"entity_id": {**_S, "description": "Entity id such as V3 or P1 (from get_overview / list_entities)."}},
+        ["entity_id"]),
+    _fn("list_entities", "Tracked entities (unique vehicles, people, animals, objects) with visit counts and "
+        "first/last seen.",
+        {"obj_type": {**_S, "description": "Optional filter: person, vehicle, animal or object."}}),
+    _fn("list_alerts", "Alerts raised by the rule engine, with recommendations.",
+        {"severity": {**_S, "description": "Optional: info, low, medium, high, critical."},
+         "category": {**_S, "description": "Optional: security, safety, notice."}}),
+    _fn("search_frames", "Keyword search over frame captions and detection labels (e.g. 'bag', 'fence', 'carrying box').",
+        {"query": {**_S, "description": "Free-text keywords."}}, ["query"]),
+]
+TOOL_NAMES = {t["function"]["name"] for t in OPENAI_TOOLS}
+
+
+def _run_tool(t: Tools, name: str, args: dict) -> str:
+    if name not in TOOL_NAMES:
+        return _dump({"error": f"unknown tool {name}"})
+    try:
+        return _dump(getattr(t, name)(**args))
+    except TypeError as exc:
+        return _dump({"error": f"bad arguments for {name}: {exc}"})
+
+
+def _ask_openai(t: Tools, question: str, history: list[dict], max_iterations: int = 8) -> dict:
+    msgs = [{"role": "system", "content": SYSTEM}]
+    msgs += [{"role": m["role"], "content": m["content"]} for m in history[-8:]
+             if m.get("role") in ("user", "assistant") and m.get("content")]
+    msgs.append({"role": "user", "content": question})
+    calls = []
+    llm.count_call()
+    for _ in range(max_iterations):
+        resp = llm.client().chat.completions.create(
+            model=config.AGENT_MODEL, messages=msgs, tools=OPENAI_TOOLS,
+            reasoning_effort="medium", max_completion_tokens=8000)
+        llm.record_usage("agent", config.AGENT_MODEL, *llm._openai_usage(resp))
+        msg = resp.choices[0].message
+        if getattr(msg, "refusal", None):
+            return _ask_fallback(t, question)
+        if not msg.tool_calls:
+            return {"answer": (msg.content or "").strip() or "(no answer)", "tool_calls": calls, "mode": "llm"}
+        msgs.append({"role": "assistant", "content": msg.content,
+                     "tool_calls": [{"id": tc.id, "type": "function",
+                                     "function": {"name": tc.function.name, "arguments": tc.function.arguments}}
+                                    for tc in msg.tool_calls]})
+        for tc in msg.tool_calls:
+            try:
+                args = json.loads(tc.function.arguments or "{}")
+            except json.JSONDecodeError:
+                args = {}
+            calls.append({"tool": tc.function.name, "input": args})
+            msgs.append({"role": "tool", "tool_call_id": tc.id, "content": _run_tool(t, tc.function.name, args)})
+    return {"answer": "I hit the tool-call limit before finishing; try a narrower question.",
+            "tool_calls": calls, "mode": "llm"}
+
+
+# ---------------------------------------------------------------- Anthropic (LLM_PROVIDER=anthropic)
 def _llm_tools(t: Tools):
     from anthropic import beta_tool
 
@@ -166,9 +242,11 @@ def ask(index: Index, run_id: str, question: str, history: list[dict] | None = N
     t = Tools(index, run_id)
     if llm.available() and llm.budget_ok():
         try:
+            if llm.PROVIDER == "openai":
+                return _ask_openai(t, question, history or [])
             return _ask_llm(t, question, history or [])
         except Exception as exc:
-            print(f"[agent] LLM path failed, falling back: {type(exc).__name__}: {exc}")
+            print(f"[agent] LLM path failed, falling back: {type(exc).__name__}")
     return _ask_fallback(t, question)
 
 
@@ -227,11 +305,11 @@ def _ask_fallback(t: Tools, q: str) -> dict:
             or f"No {w} events found."
     elif any(w in ql for w in ("object", "what was", "what did", "summar", "overview", "happen", "everything")):
         ov = call("get_overview")
-        ents = "\n".join(f"• {e['label']} [{e['entity_id']}] — {e['visits']} visit(s), first seen {e['first_seen']}"
+        ents = "\n".join(f"• {e['label']} [{e['entity_id']}]: {e['visits']} visit(s), first seen {e['first_seen']}"
                          for e in ov["entities"])
         ans = f"{ov['summary']}\n\nTracked objects:\n{ents}"
     else:
         rows = call("search_frames", query=q)
         ans = "\n".join(f"• {r['time']} {r['zone']}: {r['caption']}" for r in rows) or "Nothing in the index matches that."
-    note = "" if llm.available() else "\n\n(answered by the offline keyword router — set ANTHROPIC_API_KEY for the full agent)"
+    note = "" if llm.available() else "\n\n(answered by the offline keyword router; set " + llm.key_env_name() + " for the full agent)"
     return {"answer": ans + note, "tool_calls": calls, "mode": "fallback"}

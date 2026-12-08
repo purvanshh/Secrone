@@ -27,7 +27,10 @@ from .schema import Detection
 COLOR_EQUIV = {"grey": "silver", "gray": "silver", "silver": "silver", "navy": "blue",
                "maroon": "red", "dark": "black", "beige": "white"}
 ATTRS = ("subtype", "color", "make", "model")
-SAME_SUBTYPE = {"car": {"sedan", "hatchback", "suv", "car"}, "truck": {"truck", "pickup"}}
+SAME_SUBTYPE = {"car": {"sedan", "coupe", "hatchback", "suv", "car"}, "truck": {"truck", "pickup"}}
+# Shades that are COMPATIBLE (no hard conflict) but only score half a point: VLMs drift between
+# "light blue" and "blue" on the same car frame to frame, while blue vs red is still a real conflict.
+COLOR_FAMILY = {"light blue": "blue", "dark blue": "blue", "blue": "blue"}
 
 
 def _norm(attr: str, v: str | None) -> str | None:
@@ -42,7 +45,7 @@ def _norm(attr: str, v: str | None) -> str | None:
 def _subtype_compatible(a: str | None, b: str | None) -> bool:
     if not a or not b or a == b:
         return True
-    return b in SAME_SUBTYPE.get(a, set()) or a in SAME_SUBTYPE.get(b, set())
+    return any(a in fam | {k} and b in fam | {k} for k, fam in SAME_SUBTYPE.items())
 
 
 @dataclass
@@ -68,6 +71,14 @@ class Entity:
     visits: list[Visit] = field(default_factory=list)
     ambiguous_matches: int = 0
     absent_since: datetime | None = None  # drone looked at its last zone and it wasn't there
+    presumed_zone: str | None = None      # out of view but presumed here (e.g. inside a garage it entered)
+    presumed_since: datetime | None = None
+
+    @property
+    def status(self) -> str:
+        if self.presumed_zone:
+            return f"{'inside_garage' if self.presumed_zone in config.GARAGE_INTERIORS else self.presumed_zone} (presumed)"
+        return "absent" if self.absent_since else "present"
 
     @property
     def visit_count(self) -> int:
@@ -82,7 +93,9 @@ class Entity:
             "attrs": self.attrs, "first_seen": self.first_seen.isoformat(),
             "last_seen": self.last_seen.isoformat(), "last_zone": self.last_zone,
             "sightings": self.sightings, "visit_count": self.visit_count,
-            "ambiguous_matches": self.ambiguous_matches,
+            "ambiguous_matches": self.ambiguous_matches, "status": self.status,
+            "presumed_zone": self.presumed_zone,
+            "presumed_since": self.presumed_since.isoformat() if self.presumed_since else None,
             "visits": [{"start": v.start.isoformat(), "end": v.end.isoformat(),
                         "zones": list(dict.fromkeys(v.zones)), "frame_ids": v.frame_ids}
                        for v in self.visits],
@@ -97,6 +110,7 @@ class Resolution:
     zone_changed: bool
     action_changed: bool
     ambiguous: bool = False
+    presumed_from: tuple[str, datetime] | None = None  # (zone, since) if it reappeared from a presumed place
 
 
 class EntityMemory:
@@ -119,6 +133,8 @@ class EntityMemory:
                     if not _subtype_compatible(dv, ev):
                         return None
                     agree += 1
+                elif a == "color" and dv != ev and COLOR_FAMILY.get(dv, dv) == COLOR_FAMILY.get(ev, ev):
+                    agree += 0.5
                 elif dv != ev:
                     return None
                 else:
@@ -138,6 +154,7 @@ class EntityMemory:
     def resolve_frame(self, dets: list[Detection], ts: datetime, zone: str,
                       frame_id: int) -> list[Resolution]:
         """Assign every detection in one frame to an entity (existing or new)."""
+        frame_zone = zone
         claimed: set[str] = set()
         out: list[Resolution] = []
         # most specific detections pick first so a bare "car" can't steal the "Blue Ford F150"
@@ -145,6 +162,7 @@ class EntityMemory:
         results: dict[int, Resolution] = {}
         for i in order:
             det = dets[i]
+            zone = det.zone or frame_zone
             scored = [(s, e) for e in self.entities.values()
                       if e.entity_id not in claimed and (s := self._score(det, e, ts, zone)) is not None]
             scored.sort(key=lambda x: -x[0])
@@ -187,7 +205,8 @@ class EntityMemory:
         new_visit = gap > timedelta(0) and (
             (departed and det.action != "exiting")
             or (gap > self.visit_gap and det.action == "entering"))
-        ent.absent_since = None
+        presumed_from = (ent.presumed_zone, ent.presumed_since) if ent.presumed_zone else None
+        ent.absent_since = ent.presumed_zone = ent.presumed_since = None
         zone_changed = zone != ent.last_zone
         action_changed = det.action != ent.last_action
         if new_visit:
@@ -210,14 +229,29 @@ class EntityMemory:
         ent.sightings += 1
         if ambiguous:
             ent.ambiguous_matches += 1
-        return Resolution(ent, False, new_visit, zone_changed and not new_visit, action_changed, ambiguous)
+        return Resolution(ent, False, new_visit, zone_changed and not new_visit, action_changed, ambiguous,
+                          presumed_from)
 
-    def observe_absence(self, zone: str, ts: datetime, present_ids: set[str]) -> None:
-        """The drone is looking at `zone`: anything last seen here that isn't in view has left."""
+    def observe_absence(self, zones_in_view, ts: datetime, present_ids: set[str]) -> list[Entity]:
+        """The drone can see `zones_in_view`: anything last seen in one of them that isn't in this frame
+        is gone from there. Zones NOT in view are never used as evidence of absence.
+
+        Object permanence: a vehicle that vanishes while at a garage doorway (or inside a garage) has not
+        departed; it is presumed inside that garage from its last-seen time. Returns newly presumed entities."""
+        in_view = {zones_in_view} if isinstance(zones_in_view, str) else set(zones_in_view)
+        presumed = []
         for e in self.entities.values():
-            if e.last_zone == zone and e.entity_id not in present_ids and ts > e.last_seen \
-                    and e.absent_since is None:
+            if e.last_zone not in in_view or e.entity_id in present_ids or ts <= e.last_seen \
+                    or e.absent_since is not None or e.presumed_zone is not None:
+                continue
+            inside = config.GARAGE_DOORWAYS.get(e.last_zone) or (
+                e.last_zone if e.last_zone in config.GARAGE_INTERIORS else None)
+            if e.obj_type == "vehicle" and inside:
+                e.presumed_zone, e.presumed_since = inside, e.last_seen
+                presumed.append(e)
+            else:
                 e.absent_since = ts
+        return presumed
 
     def snapshot(self) -> list[dict]:
         return [e.to_dict() for e in self.entities.values()]
