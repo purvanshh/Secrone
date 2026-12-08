@@ -1,0 +1,3032 @@
+[
+ {
+  "frame": 1,
+  "t_sec": 0,
+  "image": "f_00001.jpg",
+  "cache_key": "81478d93b630c49cd5d9a719",
+  "image_sha256": "003e28e0b5bd9afab210bf592abbc0d4f1c3b2745fce40a40f18e99f4f5b8343",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 501
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard in front of the building, with planters along the wall and two barrels on the right.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 2,
+  "t_sec": 1,
+  "image": "f_00002.jpg",
+  "cache_key": "e0c17bf01a27046c367cf8cd",
+  "image_sha256": "69b1dde409d538e616a811a58852216540084496b6dc671aa0ea20482ff28cf7",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 370
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard in front of the building, with planters and barrels visible and both garage doors closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-top",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 3,
+  "t_sec": 2,
+  "image": "f_00003.jpg",
+  "cache_key": "49d3b48c631df80ec1b34968",
+  "image_sha256": "cb06e11d2d08a87a68ee4418373f508ddc66020de2b4ed31bc0d00c2656e2597",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 538
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard in front of both closed roll-up doors, with planters along the wall and two barrels on the right.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 4,
+  "t_sec": 3,
+  "image": "f_00004.jpg",
+  "cache_key": "a3b9df02dc61cd8a1c894787",
+  "image_sha256": "41d88e0f3f5ad3708c759264d2266a1fab1850d36cbcab761770159e2b814a92",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 548
+  },
+  "output": {
+   "caption": "A light blue sedan is parked in the yard in front of the building, with both garage doors closed and several planters and barrels along the wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of center along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 5,
+  "t_sec": 4,
+  "image": "f_00005.jpg",
+  "cache_key": "2934fab55634566f79f71839",
+  "image_sha256": "2b8280c88c43efe033bdbee67ed97f14b0cbff3fe6de495adc17f53455b9d8c6",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 369
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard in front of two closed garage doors, with planters along the wall and barrels at the right side.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 6,
+  "t_sec": 5,
+  "image": "f_00006.jpg",
+  "cache_key": "94c9965507afba4068dd2957",
+  "image_sha256": "42f58b0822099748e7f9e8b6dbee091aa844890e82f5452840fc7dcd2049b94f",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 634
+  },
+  "output": {
+   "caption": "A light blue sedan is parked in the yard with one person getting out, and both garage doors appear closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 7,
+  "t_sec": 6,
+  "image": "f_00007.jpg",
+  "cache_key": "10c7db38a1bb7ec9f2f7b775",
+  "image_sha256": "dde523fb4c7aa0fa8cd564fe30c900fe628f744a5e8e4a3e74eebf534eb996fa",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 440
+  },
+  "output": {
+   "caption": "A person is getting out of a light blue car in the yard between two closed garage doors, with planters and barrels along the building wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-top",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 8,
+  "t_sec": 7,
+  "image": "f_00008.jpg",
+  "cache_key": "4ffc384d3e98b747a560674c",
+  "image_sha256": "594ca6a78bf73b1c0240feec99b6bc04687eda5d68ac8f6ba52a6dfcd648304e",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 308
+  },
+  "output": {
+   "caption": "A light blue classic car is parked in the yard with one person standing beside its open side door, and both garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 9,
+  "t_sec": 8,
+  "image": "f_00009.jpg",
+  "cache_key": "8039818b7d2ac2a955c857e9",
+  "image_sha256": "a492a696b917432c1d2e56c0c9e8b774eedca2eaf7b4883c97cfd5fbe25634d5",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 513
+  },
+  "output": {
+   "caption": "A person is standing beside a light blue car with its door open in the yard, while both garage doors remain closed and planters and barrels line the building wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 10,
+  "t_sec": 9,
+  "image": "f_00010.jpg",
+  "cache_key": "aece50590ce4c39c99fd38a6",
+  "image_sha256": "140674d98723f8aa372a53e3644bdd8f2814a95ee799988bc85c495b4bc638ca",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 436
+  },
+  "output": {
+   "caption": "A light blue vintage car is parked in the yard with one person standing beside it, while both garage doors are closed and several planters and barrels line the building.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark_blue",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left wall and right wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 11,
+  "t_sec": 10,
+  "image": "f_00011.jpg",
+  "cache_key": "4e049dff0996a74a9234ef8f",
+  "image_sha256": "69e69751aa37bafb9b3ab778e759ef35f25954a4c3b960eb8a3537e1de350492",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 505
+  },
+  "output": {
+   "caption": "A person stands by the left garage door next to a light blue car with its left door open, while both garage doors are closed and several planters and barrels sit along the building.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 12,
+  "t_sec": 11,
+  "image": "f_00012.jpg",
+  "cache_key": "c84d2e07086ff2ba3f7d3f89",
+  "image_sha256": "56e5fbe48d11a95756ee114d4e1a04a75387b7a4deda6a4756d2f069b412479f",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 577
+  },
+  "output": {
+   "caption": "A light blue sedan is parked in the yard with one person standing at the left garage door, while both garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 13,
+  "t_sec": 12,
+  "image": "f_00013.jpg",
+  "cache_key": "d4ddab731bc32abbaadfff4e",
+  "image_sha256": "0cf0c05990752a1381740b2593d2511a001000ea03dd46523f18abd0f1fa779e",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 709
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard with its driver door open, a person stands at the left garage doorway, and the two garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "top-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 14,
+  "t_sec": 13,
+  "image": "f_00014.jpg",
+  "cache_key": "6fb3512cd2dd6c7d36a1effd",
+  "image_sha256": "a27c0fb89f208eeb5e0adffd5fee4c659c82ce32f4f47500091c9d512e9180ff",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 767
+  },
+  "output": {
+   "caption": "A person is at the left garage doorway, a light blue vintage car is parked in the yard, and the right garage door appears closed with barrels beside it.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "opening_door",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "upper-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 15,
+  "t_sec": 14,
+  "image": "f_00015.jpg",
+  "cache_key": "68e51d742489f0a749a3353f",
+  "image_sha256": "9716a0be521b68eb169ebbc8450c1fed35e96a54515966eb7ccd8dbe671ed9b5",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 592
+  },
+  "output": {
+   "caption": "A light blue sedan is parked in the yard with one door open, and one person is standing at the left garage doorway while the right garage door remains closed.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 16,
+  "t_sec": 15,
+  "image": "f_00016.jpg",
+  "cache_key": "8094f44979f92b69cd7d3823",
+  "image_sha256": "0209a4b0c846a2cf2342f2d51d88ac8e0a87ab6669a9faa16d3c9c66bef93504",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 813
+  },
+  "output": {
+   "caption": "A person stands at the left doorway beside a light blue classic car with its driver door open, while the right garage door is closed and barrels and planters sit along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 17,
+  "t_sec": 16,
+  "image": "f_00017.jpg",
+  "cache_key": "dea2f8aeeda5670e923065e8",
+  "image_sha256": "fa6092d95bd5e788ffd9c8f15663fd86df05f5822a2dfb5e866843e60234a2f8",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 692
+  },
+  "output": {
+   "caption": "A light blue classic car is parked in the yard with one door open and a person standing beside it, while the left garage door is open and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left of car",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 18,
+  "t_sec": 17,
+  "image": "f_00018.jpg",
+  "cache_key": "26b53a707623c2158f268e97",
+  "image_sha256": "864ffa7fde885da65e8129e4fa6f0776aac120a779130bc0b63968699403c5ca",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 634
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard with one person beside its open door, the left garage door is open and the right garage door is closed, with planters and barrels along the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right of center and far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 19,
+  "t_sec": 18,
+  "image": "f_00019.jpg",
+  "cache_key": "be6203c550b17f83f6a86b02",
+  "image_sha256": "4126245eb122ed7cc12eccf8a2309a759d5d9e98275aa6006145f6f62544417c",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 641
+  },
+  "output": {
+   "caption": "A light blue vintage car is parked in the yard with one person standing beside its open driver door, the left garage door is open, and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right at wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side at wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 20,
+  "t_sec": 19,
+  "image": "f_00020.jpg",
+  "cache_key": "81f2a88ae0c5db6aac5b6305",
+  "image_sha256": "c3e4b37f209be142f9009fb67a9c4e438913d2eeb2e61d3af0dcc341f1a8a125",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 639
+  },
+  "output": {
+   "caption": "A light blue car is stopped in the yard with one person beside the left side holding metal rods, the left garage door is open, and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": "metal rods",
+     "color": "brown",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-right along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of open doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 21,
+  "t_sec": 20,
+  "image": "f_00021.jpg",
+  "cache_key": "ff210a8e2aff18302285d155",
+  "image_sha256": "54e06c81b184b0c613330c279e63920c8437530241845053c6f739d76718b531",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 711
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard with its left side door open, the left garage door is open, and the right garage door is closed with barrels nearby.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left edge by wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left by wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of left garage opening",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right garage door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 22,
+  "t_sec": 21,
+  "image": "f_00022.jpg",
+  "cache_key": "56151cabc9a61172c25542be",
+  "image_sha256": "2925b53508b3b9a65dcc587e6505d2688258957db1d3c29e1004861005351481",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 536
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard, the left garage door is open, and the right garage door is closed with planters and barrels along the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 23,
+  "t_sec": 22,
+  "image": "f_00023.jpg",
+  "cache_key": "01b3f2007464d048d08e3f78",
+  "image_sha256": "e3bc29f71b8d78ef56bf4a93d311c8461dcb2cf5af6003b85922e07b89c9f86f",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 436
+  },
+  "output": {
+   "caption": "A light blue vintage sedan is parked in the yard in front of the building, with planters along the wall and three barrels on the right side.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 24,
+  "t_sec": 23,
+  "image": "f_00024.jpg",
+  "cache_key": "e43fe9916d44f01c8ab04e62",
+  "image_sha256": "593f0d3d5a5284dfbd9e4599b5a56ba5cde36d79c8b7248abe62bb0846df151e",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 580
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard below the building, the left garage door is open and the right garage door is closed, with planters and barrels along the wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of left door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 25,
+  "t_sec": 24,
+  "image": "f_00025.jpg",
+  "cache_key": "5c686ba18eb40a0eac951e38",
+  "image_sha256": "24821e23d439f61de31d2005a343aacd699d2648d2697b0491cf2fbca5da3f83",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 599
+  },
+  "output": {
+   "caption": "A light blue car is parked in the yard in front of the building, the left garage door is open and the right garage door is closed, with planters and barrels along the walls.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left of left doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right near wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 1,
+     "location_in_frame": "far right near wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 26,
+  "t_sec": 25,
+  "image": "f_00026.jpg",
+  "cache_key": "09a046c2177dda7482cd5513",
+  "image_sha256": "259e3e350cc5bbe0fd329c46de6dcae2b49c0043feee983f6f5ca22f3f60ca94",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 792
+  },
+  "output": {
+   "caption": "A light blue car is stopped with its front inside the left garage opening while the right garage door is closed, and planters and barrels line the building wall.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "left_doorway",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left and center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 27,
+  "t_sec": 26,
+  "image": "f_00027.jpg",
+  "cache_key": "67ec03723079e34ad6c501b4",
+  "image_sha256": "7ca4226dbf594028bc60379fb4020737b7a3348e071d2fab78afb3207f4397b1",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 535
+  },
+  "output": {
+   "caption": "The left garage door is open with a blue car protruding from it, while the right garage door is closed, and several planters and barrels are visible along the building wall and yard.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "top-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "left_doorway",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "top-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "top-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "top-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 28,
+  "t_sec": 27,
+  "image": "f_00028.jpg",
+  "cache_key": "50f4bf536a972acbaf8f7536",
+  "image_sha256": "19a2394214fb79af214c72f47678a230fefa9ec5b6fd95170bb9dc316007e2a4",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 531
+  },
+  "output": {
+   "caption": "The left garage door is open and the right garage door is closed, with several planters along the wall and a small black box near the right doorway.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "multicolor",
+     "count": 3,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower center-right near right doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 29,
+  "t_sec": 28,
+  "image": "f_00029.jpg",
+  "cache_key": "6bde27a36b4f5363d255462e",
+  "image_sha256": "63e510a5088b78f968b46fc6407cd831f9871370a30c7d10c0422c5a016d359a",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 564
+  },
+  "output": {
+   "caption": "The left garage door is fully open, the right garage door is closed, and several planters and a small black box are on the ground along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 30,
+  "t_sec": 29,
+  "image": "f_00030.jpg",
+  "cache_key": "b0ad87679b9233ff0bbc0a6b",
+  "image_sha256": "2bb2f3f5a41244670b182be8029edc34ed11077c5b1714d91b8a46da32e54cf6",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 302
+  },
+  "output": {
+   "caption": "The left garage door is fully open, the right garage door is closed, and no people or vehicles are present.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "lower-left to lower-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 31,
+  "t_sec": 30,
+  "image": "f_00031.jpg",
+  "cache_key": "de5a0cc05fabbe4a7a44e50e",
+  "image_sha256": "cecb3761c6fff3b830deaecdf8f0cce77a52be3e9b0ea76b0303f90c19118630",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 442
+  },
+  "output": {
+   "caption": "The left garage door is open, the right garage door is closed, and several planters and a small black box are visible along the wall and yard.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "bottom-left to bottom-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "bottom-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "bottom-right near wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 32,
+  "t_sec": 31,
+  "image": "f_00032.jpg",
+  "cache_key": "98c29d13cbe006170cc168d3",
+  "image_sha256": "2f6299b53dde122b559fc7362e64b13ff83a3124074ff898f46aa3022db892cb",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 313
+  },
+  "output": {
+   "caption": "The left garage door is open and empty, the right garage door is closed, and several planters and a small black equipment box sit along the wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 3,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  }
+ },
+ {
+  "frame": 33,
+  "t_sec": 32,
+  "image": "f_00033.jpg",
+  "cache_key": "9a03a5a99b827cbccb82ab87",
+  "image_sha256": "71d9ac400226c3e4807eb219bef54f36eae14cbf3dfb4cf9742051f75c3152fd",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 341
+  },
+  "output": {
+   "caption": "The left garage door is open with the interior dark, and several planters and a small black box are visible on the ground by the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 3,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "lower-right of left planters",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "unknown"
+  }
+ },
+ {
+  "frame": 34,
+  "t_sec": 33,
+  "image": "f_00034.jpg",
+  "cache_key": "944721412b500122dce1587a",
+  "image_sha256": "0e6cb85bf8b544cd187741e1e4bae5867133c75b9a64dc73dd755df1153671c8",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 413
+  },
+  "output": {
+   "caption": "The left garage door is open to a dark interior, with planters along the wall and a small black box on the ground near the right side of the doorway.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 3,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "unknown"
+  }
+ }
+]

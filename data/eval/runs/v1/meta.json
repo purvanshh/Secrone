@@ -1,0 +1,11 @@
+{
+ "tag": "v1",
+ "frozen_at": "2026-12-08T22:26:30",
+ "provider": "openai",
+ "vision_model": "gpt-5.4-mini-2026-03-17",
+ "prompt_sha256": "37f2125de37cfa6e3318594e8d6c3d08818fc44b7269835a956e542390e96a10",
+ "prompt": "You are the perception module of a drone security system. You get one aerial/surveillance video frame.\nList every person, vehicle, animal and notable object (bags, packages) that is visible.\nBe literal and conservative: only state makes/models you can actually identify; use null when unsure.\nGroup people standing together into one entry with a count. Do not speculate about intent.\nThe caption must be one plain sentence a guard could read in a log.",
+ "frames": 34,
+ "input_tokens": 72930,
+ "output_tokens": 6541
+}

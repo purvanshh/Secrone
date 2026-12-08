@@ -1,0 +1,158 @@
+# Process log: how this build was directed
+
+Moments where a judgment call shaped the build. Each entry says who did what: "I" is the
+developer directing the build, "Claude" is the coding agent.
+
+Scope note: this log starts on 2026-12-08 with the phased plan for the real clip. The MVP itself
+was built on 2026-12-07 in an earlier Claude session that is not in the agent's context, so none of
+those moments are listed here. My first prompt from that day is saved in
+`docs/process/01_first_prompt.md`.
+
+---
+
+### 1. A phased plan with mandatory stop points instead of one big handoff
+- **What happened:** I wrote the real-video work as six phases (process the clip, scene state,
+  simulated day, context replay, eval scaffolding, tests). Claude has to stop after each phase and wait
+  for my go-ahead. Before any changes, Claude had to read seven core files and summarise the data flow
+  back to me for confirmation.
+- **Decision:** Mine. I also set rules for the whole build: rules decide alerts and the LLM only writes
+  recommendations, all API results are cached so the deployed app makes zero VLM calls at boot, and
+  Claude must tell me when something in the clip makes a phase impossible instead of working around it.
+- **Why it mattered:** Each stop is a checkpoint where a wrong assumption gets caught before code is
+  built on it. Entry 2 came out of the very first one.
+
+### 2. Checking the clip against my spec before spending anything
+- **What happened:** Before making any VLM call, Claude extracted the first and last frames and a contact sheet
+  with ffmpeg. It caught three differences from my description: the sedan is already parked at 0 s
+  (it doesn't drive in), the person opens the LEFT roll-up door (I had said right), and the camera is
+  not static. Claude later measured the move: frame 27 (t=26 s) is the last static view, and the camera
+  moves from frame 28 (t=27 s).
+- **Decision:** I watched the clip and confirmed all three, then had the facts used everywhere. The log
+  says "first seen" at 0 s instead of "arrives", and the simulated 18:30 exit frame uses the left garage.
+- **Why it mattered:** Without this check, the expected log, the simulated cross-link frame and the
+  eval labels would all have encoded a door that was never opened.
+
+### 3. Keeping the camera-move frames as an inspection zoom
+- **What happened:** Claude flagged that the last ~8 s are close-ups of the doorway with the car out of
+  view, and that these frames would confuse a "the drone is looking at this zone" absence check. It
+  also pointed out that frame 28 still shows the yard with no car in it, which is the exact frame where
+  object permanence has to work.
+- **Decision:** Mine. Keep every frame and don't trim. Model 0 to ~26 s as the static patrol view and
+  the rest as the drone zooming in on the open left doorway, with a zoom/gimbal field and
+  zone = left_garage_doorway in telemetry. Absence checks only count zones that are actually in view.
+  Scheduled for Phase 2 and not built yet.
+- **Why it mattered:** Trimming would have hidden the hard case. Modelling it turns a camera artefact
+  into evidence that the agent knows what it can and can't see.
+
+### 4. Keeping the `"sim"`/`"video"` Literal instead of a schema-wide rename
+- **What happened:** My plan asked for source values `"real_video"`/`"simulated"`. Claude flagged that
+  this means changing the `Literal` in `schema.py` and every caller that writes the old values.
+- **Decision:** Mine. Keep `"sim"` and `"video"` internally and map them to "Simulated" and
+  "Real video" display labels in the dashboard.
+- **Why it mattered:** The requirement is that nothing synthetic is ever shown as real. A display
+  mapping meets it without touching the shared schema that both input paths depend on.
+
+### 5. API key handling
+- **What happened:** I put the key in a `.env` file at the repo root. My rule is that it is never printed or echoed in
+  logs. Claude confirmed `.env` was already gitignored and loaded it with python-dotenv. During the
+  OpenAI port, Claude also changed the error logging on its own to print only the exception type,
+  because OpenAI auth errors include part of the key in the message, and told me it had done so.
+- **Decision:** `.env` and the no-printing rule were mine. Stripping the error messages was Claude's
+  catch.
+- **Why it mattered:** The build and the demo video are recorded on screen. A key fragment in a
+  traceback would leak there. [verify: the screen-recording reason is mine to confirm; it was not
+  stated in the session]
+
+### 6. Controlling VLM spend before running
+- **What happened:** I required frames to be downscaled to a 1568 px long edge and the total number of
+  VLM calls to be reported before any run. Claude added a dry-run mode (34 frames, 34 calls). It
+  confirmed that frame extraction gives byte-identical frames, so cached results are reused on
+  re-runs.
+- **Decision:** The downscale and the call count up front were mine. The determinism check was
+  Claude's.
+- **Why it mattered:** Cost is known and bounded before anything is spent.
+
+### 7. Switching to GPT-5.4 mini, verifying the ID and pinning the snapshot
+- **What happened:** With no Anthropic budget, I switched every LLM call to OpenAI GPT-5.4 mini behind
+  one provider layer. I told Claude to check the exact model ID against the models list endpoint with my key
+  rather than guess it. The endpoint returned both `gpt-5.4-mini` (an alias) and
+  `gpt-5.4-mini-2026-03-17` (a dated snapshot).
+- **Decision:** The provider switch and the verify-first rule were mine. Claude chose the dated
+  snapshot as the default and I accepted it. Claude also put the provider and model ID into every cache
+  key, which I had asked for.
+- **Why it mattered:** Captions and eval numbers stay tied to one fixed model, so cached results
+  can be reproduced and won't change silently if the alias moves.
+
+### 8. Eval labels filled by hand, never from model output
+- **What happened:** The Phase 5 spec has Claude generate an empty labels CSV (car present/location,
+  person present, door states) for me to fill in by hand from the video. Claude writes only the
+  comparison script, and numbers are reported exactly as computed.
+- **Decision:** Mine. Prefilling from model output is explicitly forbidden because that would make the
+  eval circular.
+- **Why it mattered:** It's the only way the accuracy numbers mean anything. Phase 5 is not built yet;
+  this records the decision as specified.
+
+### 9. A 3-frame smoke test before the full run
+- **What happened:** After the provider switch, I had Claude run only frames 1, 14 and 28 (start,
+  middle, first frame after the camera move). It showed me the raw JSON and token counts, then stopped.
+  The 3 calls used 6,435 input and 620 output tokens.
+- **Decision:** Mine. I picked the frames and made the full run wait for my go-ahead.
+- **Why it mattered:** A broken prompt, schema or provider port would have cost 3 calls instead of 34.
+  The smoke test also surfaced the fixture problem in entry 10 before the full run.
+
+### 10. Fixture false alarms: solved with a deterministic baseline, not prompt wording
+- **What happened:** Reviewing the smoke test, Claude caught that the VLM marks planters, barrels and a
+  small black box as `object` + `unattended`. With the existing rule that would have raised an
+  unattended-object security alert on almost every frame. Claude also checked frame 14 against the
+  image and found the half-open left door missing from the caption.
+- **Decision:** Mine. Solve it in code, not by rewording the prompt. Objects seen in the first frames of
+  a camera view are registered as fixtures. `UNATTENDED_OBJECT` fires only for a non-fixture object
+  that persists. Fixtures that disappear are logged as changes.
+- **Revision (also mine):** Claude first scoped the baseline and the persistence rule to video frames
+  only, because the sim bag alert comes from a single frame. I rejected that: rules must never check
+  where a frame came from. Instead, persistence is time-based (`PERSIST_SECONDS` = 3), converted to frames
+  with each feed's sampling interval, so 1 fps video needs 3 frames and sparse sim frames need 1. The
+  baseline is seeded from a per-zone fixture inventory in a site config file, and continuous video
+  also learns fixtures from the first static patrol frames of each view. The sim bag still alerts
+  because it isn't in the inventory. A fixture is logged as missing only if it is absent for
+  `PERSIST_SECONDS`, the camera is in patrol mode and its zone is in view.
+- **Why it mattered:** Prompt wording is probabilistic and can't be audited. A baseline in code is
+  deterministic, testable, and keeps alert decisions out of the model, matching the rule that the rule
+  engine decides alerts.
+
+### 11. Freezing the first full run as a write-once v1 baseline
+- **What happened:** After the full Phase 1 run (34 frames, 72,930 input and 6,541 output tokens in
+  total), I had Claude keep those outputs as the v1 baseline and tag them so later versions can be
+  compared against them. Claude wrote `scripts/freeze_run.py`, which snapshots the raw VLM output,
+  token usage, prompt and model into `data/eval/runs/v1/` and tags each cache entry `v1`. It refuses
+  to overwrite an existing tag.
+- **Decision:** Keeping v1 was mine. The write-once guard was Claude's implementation choice.
+- **Why it mattered:** The Phase 2 prompt and schema will change the outputs. Without a frozen
+  baseline there would be no honest before/after comparison, only the latest numbers.
+
+### 12. Freezing the v2 prompt before labelling, and stating the bias
+- **What happened:** Before running v2, I had the site-specific landmark descriptions (which door is
+  left or right, the landmark list, the fixture inventory) moved out of the prompt code into a site
+  config file, so the prompt template stays generic. Then I froze the v2 prompt. Claude recorded its
+  hash and the output-schema hash, and added a test that fails if either changes. v2 (34 calls,
+  97,886 input and 18,321 output tokens) and v2 with previous-frame context (33 new calls, 97,552
+  input and 16,920 output tokens; frame 1 was shared with v2) were run and frozen before I started
+  labelling.
+- **Decision:** Mine. No more prompt changes tuned against my labels.
+- **Limitation, stated plainly:** The prompt, the site file and the fixture inventory were all
+  developed on the same clip they are evaluated on. There is no held-out set, so the reported
+  accuracy is optimistic. Freezing before labelling limits the bias, but it doesn't remove it.
+- **Why it mattered:** It keeps the eval honest about what it can claim, and makes it impossible to
+  quietly tune the prompt until the numbers look good.
+
+### 13. Claude caught and corrected its own false provenance note
+- **What happened:** When Claude moved the fixture inventory into the site file, it wrote a comment saying
+  the inventory came "from a walk-through of the site". No walk-through happened. The inventory came
+  from my list (planters, barrels, the small black box, wall fixtures), placed by Claude looking at frames
+  of the same clip. Claude caught this when it re-read the file, corrected the comment before the v2
+  prompt and site file were frozen and run, and told me in its report.
+- **Decision:** The catch and the fix were Claude's, applying my rule for the whole build that nothing
+  is invented: no fabricated history, metrics or sources.
+- **Why it mattered:** A provenance claim like that would have made the fixture inventory look like
+  independent ground truth when it was derived from the evaluation clip itself. That is exactly the
+  bias entry 12 states.

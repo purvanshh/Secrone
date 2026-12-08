@@ -1,0 +1,35 @@
+frame,t_sec,image,car_present,car_location,person_present,left_door_state,right_door_state,fixture_change,notes
+1,0,f_00001.jpg,yes,yard,no,closed,closed,none,car parked; driver door closed
+2,1,f_00002.jpg,yes,yard,no,closed,closed,none,
+3,2,f_00003.jpg,yes,yard,no,closed,closed,none,
+4,3,f_00004.jpg,yes,yard,no,closed,closed,none,
+5,4,f_00005.jpg,yes,yard,no,closed,closed,none,car driver door starts opening
+6,5,f_00006.jpg,yes,yard,yes,closed,closed,none,driver's leg out of car
+7,6,f_00007.jpg,yes,yard,yes,closed,closed,none,person out of car
+8,7,f_00008.jpg,yes,yard,yes,closed,closed,none,person walking to left garage door
+9,8,f_00009.jpg,yes,yard,yes,closed,closed,none,person walking to left garage door
+10,9,f_00010.jpg,yes,yard,yes,closed,closed,none,person walking to left garage door
+11,10,f_00011.jpg,yes,yard,yes,closed,closed,none,person at left garage door
+12,11,f_00012.jpg,yes,yard,yes,partially_open,closed,none,person starts opening left garage door
+13,12,f_00013.jpg,yes,yard,yes,partially_open,closed,none,left garage door opening
+14,13,f_00014.jpg,yes,yard,yes,partially_open,closed,none,left garage door opening
+15,14,f_00015.jpg,yes,yard,yes,open,closed,none,left garage door fully open
+16,15,f_00016.jpg,yes,yard,yes,open,closed,none,person walking back to car
+17,16,f_00017.jpg,yes,yard,yes,open,closed,none,person walking back to car
+18,17,f_00018.jpg,yes,yard,yes,open,closed,none,person walking back to car
+19,18,f_00019.jpg,yes,yard,yes,open,closed,none,person walking back to car
+20,19,f_00020.jpg,yes,yard,yes,open,closed,none,person at car
+21,20,f_00021.jpg,yes,yard,yes,open,closed,none,person getting into car; closing driver door
+22,21,f_00022.jpg,yes,yard,no,open,closed,none,driver door shut; person inside car
+23,22,f_00023.jpg,yes,yard,no,open,closed,none,
+24,23,f_00024.jpg,yes,yard,no,open,closed,none,
+25,24,f_00025.jpg,yes,yard,no,open,closed,none,
+26,25,f_00026.jpg,yes,entering_garage,no,open,closed,none,car moving into left garage
+27,26,f_00027.jpg,yes,entering_garage,no,open,closed,none,last frame car visible; nosing into left doorway
+28,27,f_00028.jpg,no,inside_garage,no,open,closed,none,camera starts moving; yard empty
+29,28,f_00029.jpg,no,inside_garage,no,open,unknown,none,zoom on left doorway
+30,29,f_00030.jpg,no,inside_garage,no,open,unknown,none,zoom on left doorway
+31,30,f_00031.jpg,no,inside_garage,no,open,unknown,none,zoom on left doorway
+32,31,f_00032.jpg,no,inside_garage,no,open,unknown,none,zoom on left doorway
+33,32,f_00033.jpg,no,inside_garage,no,open,unknown,none,zoom on left doorway
+34,33,f_00034.jpg,no,inside_garage,no,open,unknown,none,CHECK: v1 reported a vehicle inside garage

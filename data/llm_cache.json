@@ -1,0 +1,6906 @@
+{
+ "01b3f2007464d048d08e3f78": {
+  "frame": {
+   "caption": "A light blue vintage sedan is parked in the yard in front of the building, with planters along the wall and three barrels on the right side.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 436
+  }
+ },
+ "021f1276ef6f25495f7f3840": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard in front of the open left garage door, while the right garage door is closed and planters and barrels line the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2948,
+   "output_tokens": 543
+  }
+ },
+ "03dd32c2a480a6aca5a535cd": {
+  "frame": {
+   "caption": "An empty industrial building entrance is visible with several potted plants, exterior lights, and warning signs along the wall.",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "along the base of the wall near the entrance",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "white",
+     "count": 4,
+     "location_in_frame": "on the exterior wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "light"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "white",
+     "count": 2,
+     "location_in_frame": "left of the doorway",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "sign"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 219
+  }
+ },
+ "064329c85b320ffb1b17aede": {
+  "frame": {
+   "caption": "One person is standing beside a parked light blue car with the driver door open in front of a building.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "left of the car",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 196
+  }
+ },
+ "09a046c2177dda7482cd5513": {
+  "frame": {
+   "caption": "A light blue car is stopped with its front inside the left garage opening while the right garage door is closed, and planters and barrels line the building wall.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "left_doorway",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left and center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 792
+  }
+ },
+ "0a93263feeaa0b2654eae17d": {
+  "frame": {
+   "caption": "A light blue car is parked beside a warehouse while one person stands by the driver-side door handling long metal rods.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": "long metal rods",
+     "color": "dark top",
+     "count": 1,
+     "location_in_frame": "centre-left beside the car",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 188
+  }
+ },
+ "0ff91c8f24081245147feb3c": {
+  "frame": {
+   "caption": "An empty warehouse entrance is visible with several potted plants along the wall and a small black box near the right side of the doorway.",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right near the doorway",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "package"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "lower-left and lower-right along the wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "bag"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 193
+  }
+ },
+ "10c7db38a1bb7ec9f2f7b775": {
+  "frame": {
+   "caption": "A person is getting out of a light blue car in the yard between two closed garage doors, with planters and barrels along the building wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-top",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 440
+  }
+ },
+ "139c5ef9258b867e295bc866": {
+  "frame": {
+   "caption": "An open warehouse doorway is visible with no people present, a partially visible parked vehicle inside at the top right, several planters by the entrance, and a small black case or package on the ground near the right side of the doorway.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "top-right inside doorway",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right by doorway",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "package"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue-gray",
+     "count": 4,
+     "location_in_frame": "bottom-left and bottom-right along wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "planter"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 280
+  }
+ },
+ "155c3ab6427e6c4b1fd571ab": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with one person beside a light blue sedan in the yard and several planters, barrels, and a small black equipment box along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "center-left beside car",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left wall and right wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of open door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2957,
+   "output_tokens": 425
+  }
+ },
+ "15b103c8a6c7ab2bd02a5127": {
+  "frame": {
+   "caption": "An empty industrial doorway is open with potted plants along the wall and a small black object on the ground near the right side.",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "bottom-right near the wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "package"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "bottom-left and bottom-right along the wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "object"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 183
+  }
+ },
+ "15da04352f48d26a4bc6fe37": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with a light blue sedan parked in the yard, one person by the car, several planters along the wall, two barrels on the right, and a small black equipment box near the right door.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left and mid-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2957,
+   "output_tokens": 577
+  }
+ },
+ "1704e782d1cd2902c21de4ea": {
+  "frame": {
+   "caption": "A light blue vintage car is parked in front of the building with one person visible inside, and no other people, animals, bags, or packages are present.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "inside the vehicle at centre",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 255
+  }
+ },
+ "1aae1630bc7cb3a28554acca": {
+  "frame": {
+   "caption": "A light blue parked sedan is centered in front of an industrial building, with no people or animals visible and several potted plants and barrels along the right side and wall.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black and gray",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "along the wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "potted plant"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 269
+  }
+ },
+ "20268a39cde6aab4146b710f": {
+  "frame": {
+   "caption": "A light blue sedan is parked in front of the building, and no people are visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 122
+  }
+ },
+ "215db5044347ce1f08827bfc": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with planters along the wall, a small black equipment box near the open doorway, and barrels at the far right edge.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower center-right near open doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2951,
+   "output_tokens": 419
+  }
+ },
+ "228c394374edcaed8da14deb": {
+  "frame": {
+   "caption": "One person is standing beside a light blue parked sedan with a door open in front of a building.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "left of the vehicle",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 220
+  }
+ },
+ "23ae1ed96524fb93899e7e7c": {
+  "frame": {
+   "caption": "The left garage door is fully open, the right garage door is closed, and several planters and one black equipment box are visible along the wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and lower-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2929,
+   "output_tokens": 439
+  }
+ },
+ "25c26ee061cb88893a27cc29": {
+  "frame": {
+   "caption": "The left garage door is open with planters and a small black equipment case by the wall, and no people or vehicles are visible.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 3,
+     "location_in_frame": "bottom-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "bottom-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "bottom-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "unknown"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2939,
+   "output_tokens": 322
+  }
+ },
+ "26b53a707623c2158f268e97": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard with one person beside its open door, the left garage door is open and the right garage door is closed, with planters and barrels along the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right of center and far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 634
+  }
+ },
+ "28c3819446ebd73c952d486c": {
+  "frame": {
+   "caption": "A person stands beside a light blue sedan with the driver door open, while both garage doors remain closed and the planters and barrels are visible along the building.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-middle near car",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper-left to upper-right along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-right near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2961,
+   "output_tokens": 408
+  }
+ },
+ "2934fab55634566f79f71839": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard in front of two closed garage doors, with planters along the wall and barrels at the right side.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 369
+  }
+ },
+ "315324a8e450adf72c57cdf7": {
+  "frame": {
+   "caption": "One person stands by the building door beside a light blue car with its driver door open, and no other people are visible.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "top-centre by the door",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "centre-left attached to vehicle",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "door"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 226
+  }
+ },
+ "368a5682acae5e328096349f": {
+  "frame": {
+   "caption": "A blue car is parked partly inside the central doorway, with no people or animals visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "top-centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "car"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 200
+  }
+ },
+ "382108996edfaa88169f3f41": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with several planters and a black equipment box along the wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "lower-left to lower-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2938,
+   "output_tokens": 448
+  }
+ },
+ "4867df0a9c37ef32ffe20556": {
+  "frame": {
+   "caption": "The left garage door is open with a blue sedan stopped in the opening, the right garage door is closed, and several planters, barrels, and a small black equipment box are visible around the yard and walls.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "upper center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "left_doorway",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side and near left doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center near wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2951,
+   "output_tokens": 466
+  }
+ },
+ "49d3b48c631df80ec1b34968": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard in front of both closed roll-up doors, with planters along the wall and two barrels on the right.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 538
+  }
+ },
+ "4e049dff0996a74a9234ef8f": {
+  "frame": {
+   "caption": "A person stands by the left garage door next to a light blue car with its left door open, while both garage doors are closed and several planters and barrels sit along the building.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 505
+  }
+ },
+ "4e50229365dd3b2a32f5db0b": {
+  "frame": {
+   "caption": "A light blue sedan is parked with one door open near a building entrance, and one person is standing by the doorway.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark clothing",
+     "count": 1,
+     "location_in_frame": "top-centre near the doorway",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 196
+  }
+ },
+ "4ffc384d3e98b747a560674c": {
+  "frame": {
+   "caption": "A light blue classic car is parked in the yard with one person standing beside its open side door, and both garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 308
+  }
+ },
+ "505f24e4a8d33a3a27da19a9": {
+  "frame": {
+   "caption": "A light blue vintage sedan is parked by the building with one person standing beside the driver side door and no other people, vehicles, or animals visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": "metal poles or equipment",
+     "color": null,
+     "count": 1,
+     "location_in_frame": "centre-left beside the car",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 171
+  }
+ },
+ "50f4bf536a972acbaf8f7536": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with several planters along the wall and a small black box near the right doorway.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "multicolor",
+     "count": 3,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower center-right near right doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 531
+  }
+ },
+ "5148ace4ce14709298b4e467": {
+  "frame": {
+   "caption": "Both garage doors are closed, a light blue sedan is parked in the yard, and several planters, two barrels, and a small black equipment box are visible near the building.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "far left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2969,
+   "output_tokens": 576
+  }
+ },
+ "56151cabc9a61172c25542be": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard, the left garage door is open, and the right garage door is closed with planters and barrels along the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 536
+  }
+ },
+ "5c686ba18eb40a0eac951e38": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard in front of the building, the left garage door is open and the right garage door is closed, with planters and barrels along the walls.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left of left doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right near wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 1,
+     "location_in_frame": "far right near wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 599
+  }
+ },
+ "5e26f9659a147bb2cf85b458": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person beside the driver side, and both garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left and center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2980,
+   "output_tokens": 693
+  }
+ },
+ "653df057b30564e8ee4cc770": {
+  "frame": {
+   "caption": "One person is standing near the top-center by a light blue parked car with a door open, in front of a building with closed garage doors.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "top-center",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 193
+  }
+ },
+ "655ba38a1b9d0efb0c6ec5b2": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with its driver door open, one person stands near the left garage door, and planters, a small black equipment box, and two barrels are visible along the building.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center near left door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper-left to upper-right along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-right near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2958,
+   "output_tokens": 446
+  }
+ },
+ "67e2c4ed8910b7dcd1b55a5e": {
+  "frame": {
+   "caption": "The left garage door is open, the right garage door is closed, and a person stands by the left doorway next to a light blue sedan parked in the yard with its driver door open.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left and upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2963,
+   "output_tokens": 466
+  }
+ },
+ "67ec03723079e34ad6c501b4": {
+  "frame": {
+   "caption": "The left garage door is open with a blue car protruding from it, while the right garage door is closed, and several planters and barrels are visible along the building wall and yard.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "top-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "left_doorway",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "top-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "top-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "top-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 535
+  }
+ },
+ "68e51d742489f0a749a3353f": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one door open, and one person is standing at the left garage doorway while the right garage door remains closed.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 592
+  }
+ },
+ "68f5f8c8ff08f6a4322804e8": {
+  "frame": {
+   "caption": "Both garage doors are closed, with a light blue sedan parked in the yard and planters and barrels along the building wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "left-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2969,
+   "output_tokens": 576
+  }
+ },
+ "6b3a8cc332937478b09c697b": {
+  "frame": {
+   "caption": "The left garage door is open, the right garage door is closed, and a light blue sedan is parked in the yard with planters, barrels, and a small equipment box visible along the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side and center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2948,
+   "output_tokens": 378
+  }
+ },
+ "6bc84e8095c6f06aa2b5aca4": {
+  "frame": {
+   "caption": "A light blue sedan is parked near the building with one person standing beside it and one door open.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark clothing",
+     "count": 1,
+     "location_in_frame": "upper-centre near the car",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 179
+  }
+ },
+ "6bde27a36b4f5363d255462e": {
+  "frame": {
+   "caption": "The left garage door is fully open, the right garage door is closed, and several planters and a small black box are on the ground along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 564
+  }
+ },
+ "6beb0f323ccf6aecd9ef51a5": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with several planters and a small black equipment box along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "along the wall from far left to right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "bottom-right near the open doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2929,
+   "output_tokens": 416
+  }
+ },
+ "6fb3512cd2dd6c7d36a1effd": {
+  "frame": {
+   "caption": "A person is at the left garage doorway, a light blue vintage car is parked in the yard, and the right garage door appears closed with barrels beside it.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "opening_door",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "upper-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 767
+  }
+ },
+ "77e71fcb2926aa675a9ce41d": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person getting out, while both garage doors remain closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "left of center by the car door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "along the wall on the left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "near the right garage door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2961,
+   "output_tokens": 558
+  }
+ },
+ "7bc1539afad68a0b86ebb159": {
+  "frame": {
+   "caption": "One person stands beside a light blue car with the driver door open in a paved lot next to a building.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": "long metal object",
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "left of the car, near the driver door",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "car"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 219
+  }
+ },
+ "8039818b7d2ac2a955c857e9": {
+  "frame": {
+   "caption": "A person is standing beside a light blue car with its door open in the yard, while both garage doors remain closed and planters and barrels line the building wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 513
+  }
+ },
+ "8094f44979f92b69cd7d3823": {
+  "frame": {
+   "caption": "A person stands at the left doorway beside a light blue classic car with its driver door open, while the right garage door is closed and barrels and planters sit along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 813
+  }
+ },
+ "81478d93b630c49cd5d9a719": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard in front of the building, with planters along the wall and two barrels on the right.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2",
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 501
+  }
+ },
+ "81f2a88ae0c5db6aac5b6305": {
+  "frame": {
+   "caption": "A light blue car is stopped in the yard with one person beside the left side holding metal rods, the left garage door is open, and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": "metal rods",
+     "color": "brown",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-right along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of open doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 639
+  }
+ },
+ "8a41d4c596650ca8ba39b745": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person standing beside its open door, while the left garage door is open and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "lower-center beside the car",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "along the building wall on the left and near the center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "near the right side of the open left doorway",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2956,
+   "output_tokens": 463
+  }
+ },
+ "8a86e8c9538eb094a5de3958": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard in front of the closed left and right garage doors, with planters, two barrels, and a small equipment box along the building wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2969,
+   "output_tokens": 606
+  }
+ },
+ "8ac9ffef305a85bb97df0406": {
+  "frame": {
+   "caption": "One person is standing beside a light blue parked car with the driver door open near a building entrance, with no other people or animals visible.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "left of the car",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 172
+  }
+ },
+ "8b6d36358bc519a58e75a7c3": {
+  "frame": {
+   "caption": "The left garage door is partially open with one person at the opening, the right garage door is closed, and a light blue sedan is parked in the yard with its left side door open.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper left to upper center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2961,
+   "output_tokens": 445
+  }
+ },
+ "8be3cf5854b3ff7ef4955cca": {
+  "frame": {
+   "caption": "A light blue vehicle is parked at the open loading bay, with no people or animals visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 131
+  }
+ },
+ "91ad0a52df82bc6d2555e0d1": {
+  "frame": {
+   "caption": "A light blue sedan is stopped with its front inside the left garage opening, the right garage door is closed, and planters and barrels line the building wall and yard edges.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "left_doorway",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2948,
+   "output_tokens": 558
+  }
+ },
+ "9270b7b33b9bf39cda267aa2": {
+  "frame": {
+   "caption": "One person is standing beside a light blue car with a door open in the center of the frame.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "centre-left",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 168
+  }
+ },
+ "944721412b500122dce1587a": {
+  "frame": {
+   "caption": "The left garage door is open to a dark interior, with planters along the wall and a small black box on the ground near the right side of the doorway.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 3,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "unknown"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 413
+  }
+ },
+ "94c9965507afba4068dd2957": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person getting out, and both garage doors appear closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "top-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 634
+  }
+ },
+ "98c29d13cbe006170cc168d3": {
+  "frame": {
+   "caption": "The left garage door is open and empty, the right garage door is closed, and several planters and a small black equipment box sit along the wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 3,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 313
+  }
+ },
+ "9a03a5a99b827cbccb82ab87": {
+  "frame": {
+   "caption": "The left garage door is open with the interior dark, and several planters and a small black box are visible on the ground by the building.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 3,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "blue",
+     "count": 1,
+     "location_in_frame": "lower-right of left planters",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "unknown"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 341
+  }
+ },
+ "a197ac7b9efbc20bccd269f7": {
+  "frame": {
+   "caption": "A light blue parked car is centered in the frame beside a building, with no people or animals visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 108
+  }
+ },
+ "a286e7ee7b8fb85f6f8bfac3": {
+  "frame": {
+   "caption": "The left garage door is open with several planters by the wall, and no people or vehicles are visible.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "lower-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "unknown"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2939,
+   "output_tokens": 405
+  }
+ },
+ "a3b9df02dc61cd8a1c894787": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard in front of the building, with both garage doors closed and several planters and barrels along the wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of center along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 548
+  }
+ },
+ "a3cdab552dec086085cc20a7": {
+  "frame": {
+   "caption": "No people, vehicles, or animals are visible; an empty industrial building frontage with open doorway, closed roll-up door, and several potted plants is shown.",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "along the base of the wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "door"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "right",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "garage door"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 234
+  }
+ },
+ "a5a6d7bd078ca1051bf45b69": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person getting out on the left side, and both garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2990,
+   "output_tokens": 538
+  }
+ },
+ "a73f0052badc8710afb87caa": {
+  "frame": {
+   "caption": "An empty industrial building entrance with an open dark doorway, closed roll-up door, wall lights, signs, and several planter boxes is visible.",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "doorway"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "grey",
+     "count": 1,
+     "location_in_frame": "right",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "garage door"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "along the bottom edge",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "planter box"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "white",
+     "count": 3,
+     "location_in_frame": "upper wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "light fixture"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 262
+  }
+ },
+ "a78283e82278d3581f566697": {
+  "frame": {
+   "caption": "One person is near the building entrance beside a light blue vintage car parked in the lot with a door open.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "top-centre",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 176
+  }
+ },
+ "ab0c60421c30b349332bb7e1": {
+  "frame": {
+   "caption": "One light blue parked car is centered in the lot with no people or animals visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "car"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 203
+  }
+ },
+ "aece50590ce4c39c99fd38a6": {
+  "frame": {
+   "caption": "A light blue vintage car is parked in the yard with one person standing beside it, while both garage doors are closed and several planters and barrels line the building.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark_blue",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left wall and right wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 436
+  }
+ },
+ "b0ad87679b9233ff0bbc0a6b": {
+  "frame": {
+   "caption": "The left garage door is fully open, the right garage door is closed, and no people or vehicles are present.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "lower-left to lower-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 302
+  }
+ },
+ "b628bbbf7f93e24fa418069c": {
+  "frame": {
+   "caption": "A light blue car is parked in front of a building entrance with no visible people, and several potted plants and barrels are along the walls.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "along the top wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "gray",
+     "count": 3,
+     "location_in_frame": "right side",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "barrel"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 234
+  }
+ },
+ "b76a587b905bc934531be4b9": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with a light blue sedan parked in the yard and several planters and barrels along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and right along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2948,
+   "output_tokens": 374
+  }
+ },
+ "b98506027117dcfe5edb2e2b": {
+  "frame": {
+   "caption": "A light blue parked car is centered in the lot beside the building, and no people or animals are visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 116
+  }
+ },
+ "bd3a6b1d48e44cd53dfb041f": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with its driver door open, one person stands beside it, and the left garage door is open while the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left and mid-top",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2960,
+   "output_tokens": 486
+  }
+ },
+ "be6203c550b17f83f6a86b02": {
+  "frame": {
+   "caption": "A light blue vintage car is parked in the yard with one person standing beside its open driver door, the left garage door is open, and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "lower-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right at wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side at wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 641
+  }
+ },
+ "bed8de02680b68ffaab753ac": {
+  "frame": {
+   "caption": "An empty loading area beside a metal building is visible with several planters and a small black object near the wall, and no people, vehicles, or animals are present.",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "along the wall",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "near the right side of the central doorway",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": "box"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 175
+  }
+ },
+ "c60115692c388025aed6d4e8": {
+  "frame": {
+   "caption": "One light blue vintage coupe is parked in the center of the frame beside a building, and no people or animals are visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "coupe"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 120
+  }
+ },
+ "c7e660faddd932900d39ac2b": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person standing beside its open driver door, the left garage door is open and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "lower-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "top-left to top-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-right-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2957,
+   "output_tokens": 442
+  }
+ },
+ "c84d2e07086ff2ba3f7d3f89": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person standing at the left garage door, while both garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "upper left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 577
+  }
+ },
+ "cc82064924f57103b7c10853": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with its left door open, one person stands at the left garage doorway, and both garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper-left and upper-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2961,
+   "output_tokens": 575
+  }
+ },
+ "ce76ce6f131d7f3a872009b5": {
+  "frame": {
+   "caption": "One person is standing near the building entrance beside a parked light blue car with one door open.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "upper centre",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 154
+  }
+ },
+ "d4ddab731bc32abbaadfff4e": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard with its driver door open, a person stands at the left garage doorway, and the two garage doors are closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "top-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 709
+  }
+ },
+ "d9aeaba8d2e21cd9eb30ab74": {
+  "frame": {
+   "caption": "A light blue car is parked beside a building with one door open and a person partially visible at the driver side.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre-lower",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "left side of the car",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 212
+  }
+ },
+ "de5a0cc05fabbe4a7a44e50e": {
+  "frame": {
+   "caption": "The left garage door is open, the right garage door is closed, and several planters and a small black box are visible along the wall and yard.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "bottom-left to bottom-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "bottom-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "bottom-right near wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 442
+  }
+ },
+ "dea2f8aeeda5670e923065e8": {
+  "frame": {
+   "caption": "A light blue classic car is parked in the yard with one door open and a person standing beside it, while the left garage door is open and the right garage door is closed.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-left of car",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "center-left wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "green",
+     "count": 2,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": null,
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 692
+  }
+ },
+ "e0c17bf01a27046c367cf8cd": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard in front of the building, with planters and barrels visible and both garage doors closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 4,
+     "location_in_frame": "left and center-top",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "box"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 370
+  }
+ },
+ "e43fe9916d44f01c8ab04e62": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard below the building, the left garage door is open and the right garage door is closed, with planters and barrels along the wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "coupe"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of left door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 3,
+     "location_in_frame": "far right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 580
+  }
+ },
+ "e50637bb661d7da083224afe": {
+  "frame": {
+   "caption": "One light blue sedan is parked in front of the building, with no people or animals visible.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 131
+  }
+ },
+ "e551d58a2ff1406392956199": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with one person standing by the driver side door, and both garage doors appear closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "getting_out_of_vehicle",
+     "carrying": null,
+     "color": null,
+     "count": 1,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "yard",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "far-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left-of-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right-of-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "far-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right-of-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2969,
+   "output_tokens": 888
+  }
+ },
+ "e65183950fb795901ef98316": {
+  "frame": {
+   "caption": "The left garage door is open, the right garage door is closed, and a light blue sedan is parked in the yard with planters and barrels along the building wall.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left and center-left along wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center, near right door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2957,
+   "output_tokens": 707
+  }
+ },
+ "e7aa1b457af536b487b72ba8": {
+  "frame": {
+   "caption": "One person is standing by the upper-center door next to a light blue car with one door open, and no other people or vehicles are visible.",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "upper-center by the door",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 179
+  }
+ },
+ "e82d7d029150da44b06e2600": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with its left door open, one person stands at the left doorway, and several planters and barrels remain along the building wall.",
+   "left_door": "partially_open",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "left and right building wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right edge",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "right of center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2963,
+   "output_tokens": 668
+  }
+ },
+ "e8de56ca7a9c80c36fce02b2": {
+  "frame": {
+   "caption": "A light blue sedan is parked in the yard with both garage doors closed, and several planters, two barrels, and a small black equipment box are visible along the building wall.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2979,
+   "output_tokens": 658
+  }
+ },
+ "efd0d1943ad771d6e79605be": {
+  "frame": {
+   "caption": "The left garage door is open and the right garage door is closed, with several planters by the left wall, a planter by the right wall, and a small black equipment box on the ground near the right side of the doorway.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "bottom-left",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "bottom-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "bottom-center-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2929,
+   "output_tokens": 286
+  }
+ },
+ "f5a62f79fdd59d207652bc39": {
+  "frame": {
+   "caption": "A person stands by the LEFT garage door while a light blue sedan is parked in the yard and the visible garage doors remain closed.",
+   "left_door": "closed",
+   "objects": [
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "person",
+     "scene_location": "left_doorway",
+     "subtype": null
+    },
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 5,
+     "location_in_frame": "upper-left to upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "black",
+     "count": 1,
+     "location_in_frame": "upper-right",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "equipment"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": true,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tags": [
+   "v2_ctx"
+  ],
+  "usage": {
+   "input_tokens": 2958,
+   "output_tokens": 665
+  }
+ },
+ "ff210a8e2aff18302285d155": {
+  "frame": {
+   "caption": "A light blue car is parked in the yard with its left side door open, the left garage door is open, and the right garage door is closed with barrels nearby.",
+   "left_door": "open",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light_blue",
+     "count": 1,
+     "location_in_frame": "center",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "scene_location": "yard",
+     "subtype": "sedan"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "left edge by wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 3,
+     "location_in_frame": "center-left by wall",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of left garage opening",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "green",
+     "count": 1,
+     "location_in_frame": "right of right garage door",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "building_wall",
+     "subtype": "planter"
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "brown",
+     "count": 2,
+     "location_in_frame": "right side",
+     "make": null,
+     "make_model_confidence": null,
+     "model": null,
+     "obj_type": "object",
+     "scene_location": "yard",
+     "subtype": "barrel"
+    }
+   ],
+   "right_door": "closed"
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "prev_context": false,
+  "prompt_version": "v2",
+  "provider": "openai",
+  "run_tag": "v2",
+  "usage": {
+   "input_tokens": 2879,
+   "output_tokens": 711
+  }
+ },
+ "ff8d6dffd47d7e6fc8b15ccd": {
+  "frame": {
+   "caption": "One person is standing beside a parked light blue car, with a long metal object leaning out of the open door near the building.",
+   "objects": [
+    {
+     "action": "parked",
+     "carrying": null,
+     "color": "light blue",
+     "count": 1,
+     "location_in_frame": "centre",
+     "make": null,
+     "model": null,
+     "obj_type": "vehicle",
+     "subtype": "sedan"
+    },
+    {
+     "action": "standing",
+     "carrying": null,
+     "color": "dark",
+     "count": 1,
+     "location_in_frame": "left of the car",
+     "make": null,
+     "model": null,
+     "obj_type": "person",
+     "subtype": null
+    },
+    {
+     "action": "unattended",
+     "carrying": null,
+     "color": "metallic",
+     "count": 1,
+     "location_in_frame": "left of the car door",
+     "make": null,
+     "model": null,
+     "obj_type": "object",
+     "subtype": null
+    }
+   ]
+  },
+  "model": "gpt-5.4-mini-2026-03-17",
+  "provider": "openai",
+  "run_tag": "v1",
+  "usage": {
+   "input_tokens": 2145,
+   "output_tokens": 257
+  }
+ }
+}
