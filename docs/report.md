@@ -2,7 +2,8 @@
 
 Purvansh Sahu · FlytBase Agentic AI take-home
 
-**Live app:** https://purvanshh-secrone.hf.space/#video · **Video walkthrough:** [VIDEO URL]
+**Live app:** <https://purvanshh-secrone.hf.space/#video> · **Code:** <https://github.com/purvanshh/Secrone> ·
+**Video walkthrough:** <https://drive.google.com/file/d/1piT6uu41ExIAV53DYYcefUIWlwbwBrwn/view?usp=sharing>
 
 ## 1. Summary
 
@@ -82,7 +83,7 @@ status as of a time together with each observation's age. <!-- src: drone_agent/
 
 | Item | Real or simulated |
 |---|---|
-| Video clip: 3840x2160, 34.117417 s, 23.976 fps, a static top-down shot of a yard, then a zoom onto the open left doorway <!-- src: docs/evidence/clip_probe.txt, PROCESS.md #2, #3 --> | **Real.** Source: Pexels, https://www.pexels.com/video/man-opening-the-garage-7425270/ (royalty free) |
+| Video clip: 3840x2160, 34.117417 s, 23.976 fps, a static top-down shot of a yard, then a zoom onto the open left doorway <!-- src: docs/evidence/clip_probe.txt, PROCESS.md #2, #3 --> | **Real.** Source: Pexels, <https://www.pexels.com/video/man-opening-the-garage-7425270/> (royalty free) |
 | Frame captions and detections for that clip | **Real model output** (gpt-5.4-mini on real frames), frozen per prompt version <!-- src: data/eval/runs/*/raw_vlm.json --> |
 | Clock time of the clip (14:00) | **Assigned.** The capture time is unknown. <!-- src: drone_agent/replays.py --> |
 | All telemetry (position, battery, wind, GPS, camera view), including during the real clip | **Simulated** <!-- src: drone_agent/telemetry.py, docs/evidence/run_descriptions.md --> |
