@@ -1,3 +1,13 @@
+---
+title: Drone Security Analyst Agent
+emoji: 🛰️
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Drone Security Analyst Agent (MVP)
 
 A docked drone patrols a fenced property. The agent ingests telemetry plus video frames, tracks

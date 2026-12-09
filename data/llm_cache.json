@@ -82,6 +82,7 @@
    "output_tokens": 436
   }
  },
+ "0213e23ed686dfdd24e358d5": "Throughout 08:55\u201317:45, vehicles and workers moved between the main gate, garage, parking area, and warehouse, including a delivery van unloading boxes and people in blue, orange, and grey clothing; most important alert: the Blue Ford F150 entered twice today.",
  "021f1276ef6f25495f7f3840": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard in front of the open left garage door, while the right garage door is closed and planters and barrels line the building.",
@@ -154,6 +155,7 @@
    "output_tokens": 543
   }
  },
+ "026d9c4c5b4f715d656347dd": "Return the drone to dock now or after the current waypoint and skip low-priority areas to conserve battery. Battery is down to 24% at 15:10, and there\u2019s no sign of urgent activity at the gate or garage.",
  "03dd32c2a480a6aca5a535cd": {
   "frame": {
    "caption": "An empty industrial building entrance is visible with several potted plants, exterior lights, and warning signs along the wall.",
@@ -201,6 +203,7 @@
    "output_tokens": 219
   }
  },
+ "061e183212266a84d31c7294": "A person in black clothing got out of the light blue sedan and went into the garage, and the allowlisted sedan ended presumed inside the left garage; the main alert was a person detected at the garage after hours.",
  "064329c85b320ffb1b17aede": {
   "frame": {
    "caption": "One person is standing beside a parked light blue car with the driver door open in front of a building.",
@@ -462,6 +465,7 @@
    "output_tokens": 440
   }
  },
+ "117ce74c4a8fd53fc43b8cb6": "Review the frames and logs just before and after the 10-second freeze to confirm the garage state, and dispatch a guard to the garage if anything changed. The feed has resumed normally, so no drone safety command is needed now.",
  "139c5ef9258b867e295bc866": {
   "frame": {
    "caption": "An open warehouse doorway is visible with no people present, a partially visible parked vehicle inside at the top right, several planters by the entrance, and a small black case or package on the ground near the right side of the doorway.",
@@ -798,6 +802,7 @@
    "output_tokens": 269
   }
  },
+ "1e97a72988beccdc0f887d6f": "Check the vehicle against the known-vehicles allowlist and contact the owner to confirm this after-hours arrival. If it is not authorized, dispatch a guard to the garage and review the recorded frames and logs.",
  "20268a39cde6aab4146b710f": {
   "frame": {
    "caption": "A light blue sedan is parked in front of the building, and no people are visible.",
@@ -823,6 +828,7 @@
    "output_tokens": 122
   }
  },
+ "213d35d368ddddbddc011da9": "A light blue sedan already on the allowlist was seen at the garage, a person in black exited and entered the garage, and the sedan ended presumed inside the left garage; the main alert was the feed froze from 14:00:25 to 14:00:36, making observations unreliable.",
  "215db5044347ce1f08827bfc": {
   "frame": {
    "caption": "The left garage door is open and the right garage door is closed, with planters along the wall, a small black equipment box near the open doorway, and barrels at the far right edge.",
@@ -1119,6 +1125,7 @@
    "output_tokens": 634
   }
  },
+ "28290afa49a7c34e8b24a1ed": "After hours, a white van entered through the main gate and loaded boxes at the warehouse, then left; later groups of two and four people appeared at the warehouse and gate, with the key alert being the 23:50 group of four at the main gate.",
  "28c3819446ebd73c952d486c": {
   "frame": {
    "caption": "A person stands beside a light blue sedan with the driver door open, while both garage doors remain closed and the planters and barrels are visible along the building.",
@@ -1274,6 +1281,12 @@
    "output_tokens": 369
   }
  },
+ "293d2c6b3b89fe7e2c80c423": "Review the recorded frames and logs, then contact the owner to confirm the person and sedan are expected. If not, dispatch a guard to the garage yard now, since it\u2019s after hours and this is the first sighting in the area.",
+ "2a4f3811e2009f40a1277865": "Switch the drone to hold/vision-positioning now, climb to a safe altitude, and monitor the north perimeter while preparing an immediate return-to-dock if GPS doesn\u2019t recover within 30 seconds. Wind is moderate and battery is low, so minimize flight time and keep eyes on the fence for any follow-on intrusion.",
+ "2aac6383ee605551f9c26fb8": "Dispatch a guard to the main gate now and use the drone to maintain visual tracking and record the person. After-hours loitering for 3 minutes with keypad attention suggests possible tampering or unauthorized access.",
+ "2b5cebb2efcc092f96a51e1c": "After hours, a person in black clothing got out of the light blue sedan at the garage, moved inside as the left garage door opened, and the sedan ended up presumed inside the left garage; the main alert was person detected at garage after hours.",
+ "2f482e8783b2230cc032d071": "Command the drone to hold position now, and if GPS does not recover within 30 seconds, return it to dock; GPS loss near the north perimeter creates an immediate safety risk.",
+ "30838fdc28fc12693334754f": "After hours, a white van arrived at the main gate, went to the warehouse, then exited via the main gate; two people were loading at the warehouse and four people were standing at the main gate, with the key alert being the after-hours van arrival.",
  "315324a8e450adf72c57cdf7": {
   "frame": {
    "caption": "One person stands by the building door beside a light blue car with its driver door open, and no other people are visible.",
@@ -1321,6 +1334,8 @@
    "output_tokens": 226
   }
  },
+ "340243ae158721a9324c36a5": "Command the drone to return to dock after the current waypoint and shorten the patrol, since battery is low at 24% and the alert is medium severity.",
+ "34869a0b2bee8d3d74b3638f": "Check the after-hours access list immediately; if this person is not authorized, send a guard to the main gate now and keep the drone on them. It\u2019s 00:01 in a restricted zone, with no prior activity and only a single sighting so far.",
  "368a5682acae5e328096349f": {
   "frame": {
    "caption": "A blue car is parked partly inside the central doorway, with no people or animals visible.",
@@ -1346,6 +1361,7 @@
    "output_tokens": 200
   }
  },
+ "370f5ec7f3979467c1dad5ff": "Treat the last garage view as unreliable and recheck the camera link now; keep the drone on station or dispatch a guard to verify the open left garage and sedan until live frames resume.",
  "382108996edfaa88169f3f41": {
   "frame": {
    "caption": "The left garage door is open and the right garage door is closed, with several planters and a black equipment box along the wall.",
@@ -1392,6 +1408,11 @@
    "output_tokens": 448
   }
  },
+ "38d148cf3dd737e375892c83": "Dispatch security to the main gate immediately and keep the drone on the group to record identities, movements, and any vehicle return. This is a late-night repeat activity after a van load-out and exit, making it a high-risk follow-up.",
+ "410e60a56f1e55c888266156": "Keep everyone away from the black bag and have security inspect it from a safe distance now; the recent fence breach and door tampering suggest it may be connected to an active intrusion, and it\u2019s freshly abandoned at the warehouse door.",
+ "4211c453cb321355e587bf02": "Check the plate or delivery schedule immediately; if the van is not expected, dispatch a guard to the main gate now. It arrived after hours at 23:15 and this is its first visit, so confirm identity before allowing entry.",
+ "43180d1f13abe78fedcefd25": "Verify the after-hours access list immediately; if these two are not authorized, dispatch a guard to the warehouse now. The van and box loading at 23:17 in a restricted zone strongly suggest active removal of property.",
+ "43fed1124fcb52800b468dfd": "Two people entered near the north fence, moved toward the warehouse, tampered with the door, and left a black bag unattended; the top alert is a person climbing the north perimeter fence at 02:10.",
  "4867df0a9c37ef32ffe20556": {
   "frame": {
    "caption": "The left garage door is open with a blue sedan stopped in the opening, the right garage door is closed, and several planters, barrels, and a small black equipment box are visible around the yard and walls.",
@@ -1560,6 +1581,7 @@
    "output_tokens": 538
   }
  },
+ "49de448b8e57842af938d0c6": "A dog was running in the parking lot and a person in orange was loading at the warehouse; the dog stayed at the parking lot, the person stayed at the warehouse, and the main alert was GPS signal lost near the north perimeter fence.",
  "4e049dff0996a74a9234ef8f": {
   "frame": {
    "caption": "A person stands by the left garage door next to a light blue car with its left door open, while both garage doors are closed and several planters and barrels sit along the building.",
@@ -1772,6 +1794,7 @@
    "output_tokens": 171
   }
  },
+ "50b9eff92c513e5be35dcaac": "A person in dark clothing appeared at the main gate after hours around 00:01, loitered for about 3 minutes, and then walked toward the parking lot.",
  "50f4bf536a972acbaf8f7536": {
   "frame": {
    "caption": "The left garage door is open and the right garage door is closed, with several planters along the wall and a small black box near the right doorway.",
@@ -1953,6 +1976,12 @@
    "output_tokens": 576
   }
  },
+ "514ad7fa662ed0b68d5f21d5": "A light blue sedan was parked in the yard while one person exited and stood by the left garage doorway as the left garage door opened; no alerts were triggered.",
+ "51747cf579e6dbbdd10ac35a": "Lower the drone altitude and shorten the patrol loop now, and be ready to return to dock if the wind persists. The east perimeter is quiet, so prioritize drone safety over continued wide coverage.",
+ "521ea104a32e3b89543720c1": "Review the recorded frames and logs, then contact the owner to confirm whether someone is expected; if not, dispatch a guard to the main gate now. It\u2019s after hours in a restricted zone, with a new lone person detected and no prior activity.",
+ "5221dd6abb63f226a68cc8af": "White Toyota sedan ended exiting at the parking lot, the van ended exiting at the main gate, and the Blue Ford F150 ended parked in the garage yard; the key alert was that the Blue Ford F150 entered twice today.",
+ "5325885f38e001ba5cc15869": "At 2:00 a light blue sedan was parked by the garage while one person in black clothing appeared at the left garage doorway with the left garage door open, triggering the after-hours person-at-garage alert.",
+ "53aefb58a84bd930b0dcdf5e": "Check the white sedan against the known-vehicles allowlist, then review the recorded frames and logs for both visits. If it is not allowed, contact the property owner and keep the drone on station over the gate/parking area for a short follow-up.",
  "56151cabc9a61172c25542be": {
   "frame": {
    "caption": "A light blue car is parked in the yard, the left garage door is open, and the right garage door is closed with planters and barrels along the building.",
@@ -2036,6 +2065,9 @@
    "output_tokens": 536
   }
  },
+ "5a744fa3cfe8e9ef24d48a0d": "Check the Blue Ford F150 against the known-vehicles allowlist and review the recorded frames/logs for both visits today. If it is not allowed, contact the property owner, since repeated entries suggest ongoing access.",
+ "5b4a7f9099ea00b465e4210f": "Command the drone to hold position now; if GPS does not recover within 30 seconds, return it to dock. Low battery and strong wind make continued flight risky, and the north perimeter is already unobserved.",
+ "5b7b738c879ef48af4e806e8": "A person in black clothing got out of a vehicle, opened the left garage door, and the light blue allowlisted sedan entered and is presumed inside the left garage; the main alert was a person detected at the garage yard after hours.",
  "5c686ba18eb40a0eac951e38": {
   "frame": {
    "caption": "A light blue car is parked in the yard in front of the building, the left garage door is open and the right garage door is closed, with planters and barrels along the walls.",
@@ -2230,6 +2262,7 @@
    "output_tokens": 693
   }
  },
+ "61004c58f2e40047b1321ec2": "Dispatch a guard to the main gate immediately and keep the drone on station to record, because a group has lingered there after hours and a white van was seen loading at the warehouse and exiting through the gate minutes earlier.",
  "653df057b30564e8ee4cc770": {
   "frame": {
    "caption": "One person is standing near the top-center by a light blue parked car with a door open, in front of a building with closed garage doors.",
@@ -2351,6 +2384,7 @@
    "output_tokens": 446
   }
  },
+ "6776d5ef4c21954f123cb473": "A light blue sedan was parked and then partially moved into the left garage while a person stood near the doorway; the most important alert is that the feed froze for 10 seconds, making observations temporarily unreliable.",
  "67e2c4ed8910b7dcd1b55a5e": {
   "frame": {
    "caption": "The left garage door is open, the right garage door is closed, and a person stands by the left doorway next to a light blue sedan parked in the yard with its driver door open.",
@@ -2726,6 +2760,7 @@
    "output_tokens": 576
   }
  },
+ "6a18d74450bde2eae9367d5b": "The light blue sedan was already at the garage, then entered the left garage and is presumed inside; the person in black clothing went into the garage and is now absent; no alert was raised.",
  "6b3a8cc332937478b09c697b": {
   "frame": {
    "caption": "The left garage door is open, the right garage door is closed, and a light blue sedan is parked in the yard with planters, barrels, and a small equipment box visible along the building.",
@@ -2950,6 +2985,9 @@
    "output_tokens": 416
   }
  },
+ "6ee0b838be6a3536185f55df": "White sedan V1 was seen at the parking lot and then reappeared at the main gate, still entering there at 16:00, while white sedan V2 was last seen parked at the parking lot and left view; most important alert: the sedan entered twice today.",
+ "6f387807696c2cc774b5d177": "At 02:00, a person in black clothing got out, opened the left garage door, and the light blue sedan entered and ended presumed inside the left garage; the main alerts were after-hours vehicle arrival and person detected at the garage.",
+ "6fa6e14936932d56e71524ba": "At 15:05 a dog was seen running in the parking lot, and at 15:10 a person in orange clothing was seen loading at the warehouse; both were still present at the end, and the main alert was GPS signal lost near the north perimeter fence at 15:14.",
  "6fb3512cd2dd6c7d36a1effd": {
   "frame": {
    "caption": "A person is at the left garage doorway, a light blue vintage car is parked in the yard, and the right garage door appears closed with barrels beside it.",
@@ -3059,6 +3097,9 @@
    "output_tokens": 767
   }
  },
+ "73d8a3bcbb2d99849769f66b": "Lower altitude, shorten the patrol loop, and keep the drone close to dock; battery is down to 23% and wind is high. Monitor the east fence from a safe distance and be ready to land if gusts increase, since there\u2019s no activity there.",
+ "74b2cc345a5cbe4c07969b1b": "Review the recorded frames and check the white van against the known-vehicles allowlist, then contact the property owner. If it isn\u2019t expected, dispatch a guard to the main gate now.",
+ "753f4201f21b6649bc887157": "Review the recorded frames and logs, then contact the owner to confirm whether the group is expected; if not, dispatch a guard to the main gate now. The after-hours repeat activity around the gate and warehouse makes this a high-priority check.",
  "77e71fcb2926aa675a9ce41d": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard with one person getting out, while both garage doors remain closed.",
@@ -3144,6 +3185,7 @@
    "output_tokens": 558
   }
  },
+ "789305469f6ce5f10645117f": "Treat the latest garage observations as unreliable and keep the drone on station until live frames resume. Dispatch a guard to the garage now, since the feed is frozen while activity at the open left garage is unresolved.",
  "7bc1539afad68a0b86ebb159": {
   "frame": {
    "caption": "One person stands beside a light blue car with the driver door open in a paved lot next to a building.",
@@ -3180,6 +3222,8 @@
    "output_tokens": 219
   }
  },
+ "7e36fb73705eced9100d5e06": "A person got out of a light blue sedan at the garage, opened the left garage door, and moved inside; the sedan then entered and was last seen presumed inside the left garage, with the key alert that the feed froze from 14:00:25 to 14:00:36.",
+ "7e80751a457f22562aa35e09": "A light blue allowlisted sedan arrived already present, a person got out and opened the left garage door before the sedan entered and ended presumed inside the left garage; the main alert was a feed freeze from 14:00:25 to 14:00:36.",
  "8039818b7d2ac2a955c857e9": {
   "frame": {
    "caption": "A person is standing beside a light blue car with its door open in the yard, while both garage doors remain closed and planters and barrels line the building wall.",
@@ -3437,6 +3481,7 @@
    "output_tokens": 813
   }
  },
+ "80b403cd3d7d518f10a5f6a5": "Dispatch a guard to the main gate and keep the drone on station overhead. The person has lingered for 3 minutes after hours, with repeated sightings and attention to the keypad, so quick on-site verification is warranted.",
  "81478d93b630c49cd5d9a719": {
   "frame": {
    "caption": "A light blue car is parked in the yard in front of the building, with planters along the wall and two barrels on the right.",
@@ -3536,6 +3581,7 @@
    "output_tokens": 501
   }
  },
+ "815ab2bac1fc9d06a9805353": "Activity included a person at the main gate after hours, vehicles moving between the gate, parking lot, warehouse, and garage, and the light blue sedan ending presumed inside the left garage; the white Toyota sedan, van, and sedan were all ultimately absent, and the key alert was the after-hours person at the main gate.",
  "81f2a88ae0c5db6aac5b6305": {
   "frame": {
    "caption": "A light blue car is stopped in the yard with one person beside the left side holding metal rods, the left garage door is open, and the right garage door is closed.",
@@ -3619,6 +3665,8 @@
    "output_tokens": 639
   }
  },
+ "82c7a6e12fc4c4542fa0dc70": "The site saw a sedan enter, a van unload at the warehouse, a blue Ford F150 make two visits, and a dog run in the parking lot; the Toyota sedan and Ford ended present on site, the van absent, and the main alert was the Ford\u2019s twice-daily entry.",
+ "888106755e40f3e5544afef2": "A white van entered at the main gate, went to the warehouse, then returned to the main gate and was absent by the end; two people were loading at the warehouse and four were at the main gate, with the key alert being after-hours activity at the warehouse and gate.",
  "8a41d4c596650ca8ba39b745": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard with one person standing beside its open door, while the left garage door is open and the right garage door is closed.",
@@ -3923,6 +3971,7 @@
    "output_tokens": 445
   }
  },
+ "8b84751785a2e84095579a5c": "Check the plate and confirm whether this sedan is scheduled or an authorized after-hours delivery; if not, send a guard to the garage immediately. This is a first-time visit at 02:00, so treat it as potentially unauthorized.",
  "8be3cf5854b3ff7ef4955cca": {
   "frame": {
    "caption": "A light blue vehicle is parked at the open loading bay, with no people or animals visible.",
@@ -3948,6 +3997,8 @@
    "output_tokens": 131
   }
  },
+ "8ca043fc96088a927dee23d3": "Check the after-hours access list immediately and dispatch a guard to the main gate to verify the four people, since the area is restricted and recent van loading/exiting activity suggests possible unauthorized removal.",
+ "90f5416f33c9efa8db72fa66": "A person in dark clothing was spotted at the main gate after hours, loitered there, then moved to the parking lot and was last seen walking there; the key alert was after-hours detection at the main gate.",
  "91ad0a52df82bc6d2555e0d1": {
   "frame": {
    "caption": "A light blue sedan is stopped with its front inside the left garage opening, the right garage door is closed, and planters and barrels line the building wall and yard edges.",
@@ -4248,6 +4299,8 @@
    "output_tokens": 634
   }
  },
+ "95c695c129b5eb97ef0a92e4": "At 11:00 a white sedan was spotted at the parking lot and again at the main gate at 16:00; V1 is present on the property and V2 is absent, and the main alert was that the white sedan entered twice today.",
+ "96b20ac0b3f7ffc62871ae26": "Have the drone return to dock after the current waypoint and skip the east fence sweep, since battery is low and the delivery activity at the warehouse/main gate is already being observed. This preserves coverage of the active unloading while reducing the risk of an unplanned landing.",
  "98c29d13cbe006170cc168d3": {
   "frame": {
    "caption": "The left garage door is open and empty, the right garage door is closed, and several planters and a small black equipment box sit along the wall.",
@@ -4305,6 +4358,7 @@
    "output_tokens": 313
   }
  },
+ "99743560dbd6b00637fb22c3": "Check the light blue sedan against the known-vehicles allowlist and contact the owner; review the recorded frames and logs. If it is not expected, dispatch a guard to the garage yard and keep the drone on station there.",
  "9a03a5a99b827cbccb82ab87": {
   "frame": {
    "caption": "The left garage door is open with the interior dark, and several planters and a small black box are visible on the ground by the building.",
@@ -4589,6 +4643,7 @@
    "output_tokens": 234
   }
  },
+ "a4e741700c8bee2d4510d620": "A person got out of the allowlisted light blue sedan and opened the left garage door; the sedan then entered and is presumed inside the left garage, and no alert was raised.",
  "a5a6d7bd078ca1051bf45b69": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard with one person getting out on the left side, and both garage doors are closed.",
@@ -4758,6 +4813,7 @@
    "output_tokens": 262
   }
  },
+ "a74af69d5028436aafb3dbde": "A light blue sedan, already on the allowlist, was seen at the garage and then entered the left garage, ending presumed inside the left garage; the person in black entered the garage, and no alert was raised.",
  "a78283e82278d3581f566697": {
   "frame": {
    "caption": "One person is near the building entrance beside a light blue vintage car parked in the lot with a door open.",
@@ -4794,6 +4850,7 @@
    "output_tokens": 176
   }
  },
+ "a8921f955b79aa22198d5036": "Review the recorded frames and logs, then contact the owner to confirm whether the person and sedan are expected; if not, dispatch a guard to the garage. The after-hours single sighting warrants immediate verification and on-site presence.",
  "ab0c60421c30b349332bb7e1": {
   "frame": {
    "caption": "One light blue parked car is centered in the lot with no people or animals visible.",
@@ -4946,6 +5003,10 @@
    "output_tokens": 302
   }
  },
+ "b1978a25fd9d3d213e225e3d": "After hours, a person in dark clothing was seen at the main gate, loitered there, then moved to the parking lot and was absent by the end; the main alert was unauthorized detection and loitering at the gate.",
+ "b2b79e60db489276d846cad1": "Switch the drone to hold/vision-positioning, climb to a safe altitude, and if GPS does not recover within 30 seconds, return it to dock. The north fence is currently quiet at night, so prioritize drone recovery and safe control over continued patrol.",
+ "b34ff7ab005af841da95750f": "At 02:00, a light blue sedan arrived at the garage and a person in black clothing was seen near the left garage doorway, triggering after-hours alerts for both the vehicle and the person.",
+ "b45cb7172332a6d243dd3166": "Confirm whether the Blue Ford F150 is a known staff or delivery vehicle; if not, log it for follow-up and keep eyes on the main gate, since it returned twice today and is moving between garage and gate.",
  "b628bbbf7f93e24fa418069c": {
   "frame": {
    "caption": "A light blue car is parked in front of a building entrance with no visible people, and several potted plants and barrels are along the walls.",
@@ -5345,6 +5406,7 @@
    "output_tokens": 120
   }
  },
+ "c78c5e143f1daab9a019cdf3": "Review the recorded frames and logs, then dispatch a guard to the warehouse and keep the drone on station overhead. The bag appeared after tampering activity and is a single first sighting, so a quick inspection and containment are needed.",
  "c7e660faddd932900d39ac2b": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard with one person standing beside its open driver door, the left garage door is open and the right garage door is closed.",
@@ -5539,6 +5601,11 @@
    "output_tokens": 577
   }
  },
+ "c89ba6bda308c1fd3c681a9b": "Review the recorded frames and logs, contact the owner to confirm whether anyone is expected, and if not, dispatch a guard to the main gate. The person is in a restricted zone after hours with only one sighting, so quick verification is needed.",
+ "c9c0af1b992e93c99e340e09": "A worker in orange loaded a truck and a dog ran across the parking lot, with otherwise little activity, but the most important alert was GPS signal loss near the north perimeter fence at 15:14.",
+ "c9e62591152336ddf810313d": "Over the day, a white Toyota, a van, and a light blue sedan came and went; the Toyota ended at the main gate exiting, the van at the main gate exiting, and the light blue sedan at the main gate exiting after being presumed inside the left garage; the key alert was an after-hours dark-clothed person at the main gate.",
+ "caf16b4d313cae1dfa389bf6": "Review the recorded frames and logs, and keep the drone on station over the garage until live frames resume; the feed is frozen, so current observations are unreliable. If the garage area still looks active, dispatch a guard to the yard.",
+ "cba0b61c560d1632e78e9efc": "A person in black clothing got out of a vehicle and moved into the garage as the left garage door opened, and the light blue sedan ended out of view, presumed inside the left garage; the key alerts were after-hours vehicle and person at the garage.",
  "cc82064924f57103b7c10853": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard with its left door open, one person stands at the left garage doorway, and both garage doors are closed.",
@@ -5660,6 +5727,9 @@
    "output_tokens": 154
   }
  },
+ "cfc53a775c4bf86a9b3ec2a7": "Dispatch a guard to the main gate now and keep the drone on station overhead. The person has remained there for 3 minutes after hours and is looking at the keypad, so immediate visual verification and deterrence are warranted.",
+ "d047230e6a79c346bef988da": "Dispatch a guard to the main gate now and keep the drone on station over the group to record. The after-hours gathering follows the white van activity, so review the recent frames and logs immediately for suspicious coordination.",
+ "d1f4ccf49506ed4b835e598d": "Two people climbed the north perimeter fence at 02:10, moved to the warehouse, and were last seen tampering there at 02:13; a black bag was left unattended at the warehouse at 02:15 and remained in view, with alerts for fence climbing and the unattended bag.",
  "d4ddab731bc32abbaadfff4e": {
   "frame": {
    "caption": "A light blue car is parked in the yard with its driver door open, a person stands at the left garage doorway, and the two garage doors are closed.",
@@ -5795,6 +5865,11 @@
    "output_tokens": 709
   }
  },
+ "d70d43e3241cfead597415ad": "Review the frames and logs from just before and after the freeze, then send a guard to the garage yard if anything changed; keep the drone on station over the garage until the scene is confirmed stable.",
+ "d73a308e4b84d466a879f432": "Dispatch a guard to the main gate and keep the drone on station there, since a group has remained after-hours for 3 minutes with repeated sightings. Review the recorded frames and logs to confirm whether the group is leaving or needs intervention.",
+ "d86ecf50f4e0fc8bcc3df22e": "Dispatch a guard to the main gate now and keep the drone overhead recording; the person has lingered 3 minutes after hours and appears to be checking the keypad. Use caution and be ready to challenge or detain only if policy allows.",
+ "d8b80bcb0820917e7558d24b": "Command the drone to return to dock after the current waypoint and skip low-priority zones; battery is down to 24% while it\u2019s still on patrol. Review the recent frames and logs to confirm the delivery activity was captured before it lands.",
+ "d93ff8ec0da76daab81ad027": "Between 11:00 and 16:00, the parking area was mostly quiet, but a white sedan appeared multiple times and entered through the main gate twice today; alert: repeated vehicle access may be unauthorized.",
  "d9aeaba8d2e21cd9eb30ab74": {
   "frame": {
    "caption": "A light blue car is parked beside a building with one door open and a person partially visible at the driver side.",
@@ -5831,6 +5906,7 @@
    "output_tokens": 212
   }
  },
+ "db10a09b10b842e0f17650f2": "Mostly quiet patrol with a delivery van unloading, two sedans, and brief activity at the garage, but the key alert was a person in dark clothing loitering at the main gate after hours around 00:01, plus GPS signal loss near the north fence at 21:40.",
  "de5a0cc05fabbe4a7a44e50e": {
   "frame": {
    "caption": "The left garage door is open, the right garage door is closed, and several planters and a small black box are visible along the wall and yard.",
@@ -6067,6 +6143,9 @@
    "output_tokens": 370
   }
  },
+ "e1a2d5b2d0aa29386dd1b6aa": "Return the drone to dock immediately and switch monitoring to fixed cameras, because battery is critical and the current area has shown no activity. Keep an eye on the warehouse/truck with ground coverage in case activity changes while the drone recharges.",
+ "e2010674507ad6c256ea52e5": "Check the after-hours access list now; if this person isn\u2019t authorized, dispatch a guard to the garage immediately. It\u2019s 02:00 with a first-time, single sighting beside a parked sedan, so treat as a potential unauthorized arrival.",
+ "e25e921d49c98eac578f9010": "White Toyota sedan exited from the parking lot, the van exited via the main gate, and the Blue Ford F150 ended parked at the garage after two visits; the main alert was that the Blue Ford F150 entered twice today.",
  "e43fe9916d44f01c8ab04e62": {
   "frame": {
    "caption": "A light blue car is parked in the yard below the building, the left garage door is open and the right garage door is closed, with planters and barrels along the wall.",
@@ -6325,6 +6404,7 @@
    "output_tokens": 888
   }
  },
+ "e63e69ec303689d3817606d7": "Dispatch security to the north fence immediately and notify the owner; two people are actively climbing at 02:10, with no prior visits, so treat this as an active intrusion. Keep the drone overhead to track them; battery and GPS are good.",
  "e65183950fb795901ef98316": {
   "frame": {
    "caption": "The left garage door is open, the right garage door is closed, and a light blue sedan is parked in the yard with planters and barrels along the building wall.",
@@ -6433,6 +6513,7 @@
    "output_tokens": 179
   }
  },
+ "e7bbd83a2bfd68c302f857b8": "Dispatch a guard to the north perimeter fence immediately, keep the drone on station overhead, and review the recorded frames and logs. Notify the property owner because two people are actively climbing the fence at 02:10.",
  "e82d7d029150da44b06e2600": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard with its left door open, one person stands at the left doorway, and several planters and barrels remain along the building wall.",
@@ -6518,6 +6599,7 @@
    "output_tokens": 668
   }
  },
+ "e8323b99b9ec13f696cc833c": "A person in dark clothing was spotted and loitered at the main gate, a white Toyota sedan entered then later exited, a van entered and exited, and a light blue sedan was presumed inside the left garage before exiting; most important alert was the after-hours person at the main gate.",
  "e8de56ca7a9c80c36fce02b2": {
   "frame": {
    "caption": "A light blue sedan is parked in the yard with both garage doors closed, and several planters, two barrels, and a small black equipment box are visible along the building wall.",
@@ -6616,6 +6698,7 @@
    "output_tokens": 658
   }
  },
+ "eb940fbcf59bb23be85fdae6": "Review the recorded frames and logs, contact the owner to confirm the white van and loading activity, and dispatch a guard to the warehouse if unconfirmed. The group is in a restricted zone after hours and is actively moving boxes, so immediate verification is warranted.",
  "efd0d1943ad771d6e79605be": {
   "frame": {
    "caption": "The left garage door is open and the right garage door is closed, with several planters by the left wall, a planter by the right wall, and a small black equipment box on the ground near the right side of the doorway.",
@@ -6760,6 +6843,12 @@
    "output_tokens": 665
   }
  },
+ "f9faacee93d175c47daec1fa": "Verify the after-hours access list immediately; if the person is not authorized, dispatch a guard to the main gate and keep eyes on them via the drone, since they\u2019re in a restricted zone after midnight with only one sighting so far.",
+ "fbebfd279e4d1614b58c750a": "Confirm whether the white sedan is a known staff or delivery vehicle, since it visited twice today and reappeared at the main gate. If unrecognized, log it for review and keep the drone available for a quick follow-up.",
+ "fc501d84b8ce25c221908747": "At 02:10 a group of 2 people climbed the north perimeter fence, moved to the warehouse by 02:13, and were absent at the end; a black bag was left unattended at the warehouse and remained present, triggering fence-climbing and unattended-bag alerts.",
+ "fcd0473f195b7f29a6ed3c82": "Return the drone to dock now due to critical battery, and have a guard cover the main gate and other priority zones during the coverage gap. Review the recent frames and logs afterward.",
+ "fcf774b63e77a59450f110ee": "Review the 10-second gap from other cameras or logs now that the feed is live again, and confirm the blue sedan and open left garage are authorized. If not, dispatch a guard to the garage immediately for a quick safety check.",
+ "fd7301066509689b7341305a": "After-hours, a person got out of the light blue sedan, opened the left garage door, and the sedan entered the left garage and is now presumed inside; the main alert was the sedan and person detected at the garage yard after hours.",
  "ff210a8e2aff18302285d155": {
   "frame": {
    "caption": "A light blue car is parked in the yard with its left side door open, the left garage door is open, and the right garage door is closed with barrels nearby.",

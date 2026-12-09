@@ -188,3 +188,100 @@ those moments are listed here. My first prompt from that day is saved in
 - **Why it mattered:** Fixes tuned on the evaluation clip inflate the numbers. Showing the before
   table, and which changes came from code and which from labels, lets a reader judge how much of the
   improvement to trust.
+
+### 16. Silence is only evidence when the observation claims to enumerate fixtures
+- **What happened:** In the Phase 3 full day, simulated patrol frames like "No activity at the garage"
+  would have logged every planter and barrel as missing. Claude caught this before running the day.
+  It added a `fixture_census` flag to `FrameEvent`: whether the observation claims to enumerate the
+  fixtures in view. The v2 VLM output does (its prompt asks for every planter and barrel each frame).
+  A one-line text description doesn't. The scene tracker only treats an unlisted fixture as missing
+  when the observation claimed to list them all.
+- **Decision:** Claude proposed it and I approved it. I defined it as a property of the observation
+  (does it claim a complete fixture list?), not of where the frame came from, so no rule branches on
+  source.
+- **Why it mattered:** Without it, the mixed day would have buried the real events under dozens of
+  false "fixture missing" logs, which is the same class of false alarm entry 10 fixed for objects.
+
+### 17. Allowlist replay: a control run, and labelling every modified real frame
+- **What happened:** My Phase 4 spec compared the real clip at 14:00 with the sedan allowlisted against
+  02:00 without it. Claude pointed out that this changes two things at once (clock and allowlist), and
+  at 14:00 nothing alerts anyway. It added a third replay, 02:00 with the allowlist on, to isolate the
+  allowlist: the vehicle alert disappears and the person alert stays, because the allowlist covers
+  vehicles only. Claude also verified that the vision output is byte-identical across all replays
+  (same sha256 over captions, detections and scene state). It records every change to a real frame
+  (re-timed to 02:00, repeated to simulate a frozen feed) in a `synthetic_note` that the dashboard
+  shows as a "modified" badge.
+- **Decision:** The replay design and the "nothing synthetic shown as real" rule were mine. The
+  control run and the per-frame modification note were Claude's.
+- **Why it mattered:** Without the control, the demo would credit the allowlist for silence that the
+  daytime clock actually caused. Without the note, a daylight clip re-stamped 02:00 would read as
+  real night footage.
+
+### 18. A fake-client test can't catch a vendor API incompatibility
+- **What happened:** The agent's OpenAI tool loop passed an offline test with a fake client, but the first live
+  run failed on every question. GPT-5.4 mini rejects function tools combined with `reasoning_effort` in
+  `/v1/chat/completions`. The fallback router answered silently, so the failure was only visible because the
+  check printed each answer's mode.
+- **Decision:** Mine. Use `reasoning_effort="none"` for the tool loop (quickest fix, judged on the live answers)
+  rather than porting to the Responses API. Show "offline mode" in the UI whenever the router answers.
+- **Why it mattered:** Mocks test my code, not the vendor's contract. A live smoke test was the only way to find
+  this, and without the mode label a reviewer would have seen simpler answers with no explanation.
+
+### 19. A summary is only as good as the state it is given
+- **What happened:** After I asked for summaries built from the event log and final entity states, the first
+  regenerated full-day summary claimed the light blue sedan "ended presumed inside the left garage", although it
+  left at 18:30. Claude caught this reading the output. Its own input format passed bare statuses ("absent")
+  while the log still held the old "presumed inside" line. It changed the input to an explicit end state per
+  entity ("last seen 18:31 at main gate, exiting; earlier presumed inside left garage 14:00:26 to 18:30:00"),
+  which fixed it. The real-clip summary still says the person "entered the garage", because the yard zone is
+  labelled "garage". That one is reported, not yet fixed.
+- **Decision:** The log-based summary was mine. Catching and fixing the input format was Claude's.
+- **Why it mattered:** The summary is what a property owner reads first. A fluent sentence that gets the final
+  state wrong is worse than a template.
+
+### 20. Fixing the agent through its tools and prompt, not by tuning answers
+- **What happened:** After the first live Q&A run, I approved one round of fixes aimed at the causes, not the
+  wording of specific answers. Colour matching by family ("blue" finds the light blue sedan). Identical
+  sightings collapsed into spans. Overview fields renamed so vehicles and people read as the objects of
+  interest and fixtures as background. A `get_current_state` tool that reports each observation's age. A
+  category filter for safety alerts. Prompt rules to report times exactly and to say how old an observation
+  is. Claude implemented them.
+- **Result on the reruns:** Q1 (objects) and Q5 (safety: now finds battery low and GPS loss via
+  category="safety") went from wrong to correct. Q6 now says the door observation is 9 h 54 min old. Q3 still
+  rounds the stay (269.6 min reported as 270), even with the exact-times rule.
+- **Why it mattered:** Each fix targets the tool or prompt behind a failure, so it should carry over to
+  questions we didn't test. Entry 21 checks that.
+
+### 21. Held-out questions to check the fixes generalise
+- **What happened:** I wrote three questions that had never been used during development, asked them live,
+  and Claude reported the answers as they came back. "Did any vehicle visit more than once?" was correct
+  (no). "First thing after 18:00?" was correct (drone launch 18:26, then the sedan leaving the left garage
+  18:30). "What did the drone do when the feed froze?" was correct on the frozen-feed run, but on the full-day
+  run, which has no freeze, the agent invented one at 21:40 by merging it with the GPS loss.
+- **Decision:** Mine. Report the held-out results as they are, including the fabrication, rather than fix
+  them and present only clean answers.
+- **Fix, made after the held-out check found the problem:** I had Claude add a system-prompt rule: check the
+  question's premise against the tools, and if the event didn't happen, say so plainly instead of answering as
+  if it did. Rerun live on the full day:
+  - New false-premise question "Why did the alarm go off at 15:00?" Correct: "No alarm was recorded at 15:00
+    in this run", plus the two real security alerts and the fact that the drone wasn't observing the site then.
+  - H2 "What did the drone do when the feed froze?" **Still not correct:** "The feed did freeze: no
+    feed-freeze alert was recorded", then the 21:40 GPS loss. It now finds the missing alert but contradicts
+    itself in the same sentence. The prompt rule alone did not fix it (tool loop runs with reasoning off).
+  - Because the fix was made after seeing these questions, the H2 and alarm results are no longer held out.
+- **Second fix: the premise check moves from the prompt into the tools.** I timeboxed it to one attempt (20
+  minutes), with the fallback of deploying with H2 as a known limitation. `list_alerts` gained a `rule` filter
+  that returns an explicit negative ("No FEED_FROZEN alerts in this run.", plus the alert types that did fire).
+  `query_by_object` returns "No <object> events recorded in this run." The prompt now says to query the specific
+  event type first. One test covers the explicit negatives. Rerun live on the full day, all three correct:
+  - H2 "What did the drone do when the feed froze?" called `list_alerts(rule=FEED_FROZEN)`: "No feed freeze was
+    recorded in this run, so the drone did not do anything when the feed froze."
+  - "Why did the alarm go off at 15:00?": "No alarm was recorded at 15:00", plus the two real alerts.
+  - New false-premise question "When did the red pickup truck arrive at the main gate?" called
+    `query_by_object(vehicle, red, pickup)`: "No red pickup truck was recorded in this run."
+  - The lesson: with reasoning off, a model repeats an explicit negative reliably but doesn't infer one from
+    an absent row. Deterministic checks belong in the tool layer, the same principle as rules deciding alerts.
+    Only the red-truck question was unseen when the fix was made; that is one question, not a test set.
+- **Why it mattered:** Questions written by the person who fixed the system flatter it. Three unseen
+  questions found a false-premise failure mode (the agent accepts an event the question assumes, even when
+  the data doesn't support it) that none of the tuned questions exposed.

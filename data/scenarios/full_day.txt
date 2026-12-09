@@ -1,0 +1,74 @@
+# Full day, 2026-12-08: SIMULATED text frames and telemetry, with the REAL clip inserted as one window.
+# Format: HH:MM | zone | description | telemetry overrides (k=v,k=v)
+# "@video HH:MM:SS run=<tag>" splices the frozen real-video run (data/eval/runs/<tag>) in at that time.
+# Every line below is labelled "Simulated" on the dashboard. Only the @video frames are "Real video".
+# Telemetry is simulated for ALL frames, including the real-video window (the clip has none).
+# Expected alerts (rules decide, not the LLM):
+#   00:01 AFTER_HOURS_PERSON, 00:04 LOITERING   (person at the main gate around midnight)
+#   10:08 BATTERY_LOW                          (ageing battery during a patrol)
+#   21:40 GPS_LOSS                             (GPS dropout on the north fence)
+#   real-video window: no alerts (daytime, no unattended objects)
+# Expected memory: the light blue sedan that drives into the LEFT garage in the real clip at 14:00
+# is the same vehicle that exits the left garage at 18:30 (one entity, dwell time reported).
+
+00:00 | dock            | Drone launching from dock for the midnight patrol
+00:01 | main_gate       | Person in dark hoodie standing near the main gate
+00:02 | main_gate       | Person in dark hoodie pacing near the gate
+00:03 | main_gate       | Person in dark hoodie standing at the gate, looking at the keypad
+00:04 | main_gate       | Person in dark hoodie still standing by the main gate
+00:06 | main_gate       | Person in dark hoodie walking away from the main gate
+00:08 | perimeter_north | No activity along the north fence
+00:10 | dock            | Drone docked | mode=docked
+
+03:00 | dock            | Drone launching from dock
+03:02 | main_gate       | No activity at the main gate
+03:04 | warehouse       | No activity at the warehouse
+03:06 | perimeter_east  | No activity along the east fence
+03:08 | dock            | Drone docked | mode=docked
+
+07:30 | dock            | Drone launching for the morning patrol
+07:32 | main_gate       | White Toyota sedan entering through the main gate
+07:34 | parking         | White Toyota sedan parked; a man in blue shirt walking to the warehouse
+07:37 | warehouse       | Worker in orange vest standing near the warehouse door
+07:40 | dock            | Drone docked | mode=docked
+
+10:00 | dock            | Drone launching on an ageing battery | battery_pct=34
+10:03 | main_gate       | Delivery van entering through the main gate | battery_pct=31
+10:06 | warehouse       | Delivery van unloading boxes at the warehouse | battery_pct=27
+10:08 | perimeter_east  | No activity along the east fence | battery_pct=24
+10:10 | main_gate       | Delivery van exiting through the main gate | battery_pct=21,mode=rtb
+10:12 | dock            | Drone docked to recharge | battery_pct=19,mode=docked
+
+12:30 | dock            | Drone launching
+12:32 | parking         | White Toyota sedan parked, no people around
+12:35 | warehouse       | No activity at the warehouse
+12:38 | dock            | Drone docked | mode=docked
+
+# REAL VIDEO: 34 frames at 1 fps, 14:00:00 to 14:00:33 (light blue sedan driven into the left garage)
+@video 14:00:00 run=v2_ctx
+
+15:30 | dock            | Drone launching
+15:32 | garage          | No activity at the garage
+15:34 | perimeter_east  | No activity along the east fence
+15:37 | dock            | Drone docked | mode=docked
+
+17:38 | dock            | Drone launching
+17:40 | parking         | White Toyota sedan exiting the parking lot
+17:42 | main_gate       | White Toyota sedan exiting through the main gate
+17:45 | dock            | Drone docked | mode=docked
+
+18:26 | dock            | Drone launching
+18:28 | garage          | No activity at the garage
+18:30 | garage          | Light blue sedan exiting the left garage
+18:31 | main_gate       | Light blue sedan exiting through the main gate
+18:34 | dock            | Drone docked | mode=docked
+
+21:35 | dock            | Drone launching for the night patrol
+21:38 | parking         | Parking lot empty
+21:40 | perimeter_north | No activity along the north fence | gps_ok=false,mode=hold
+21:42 | main_gate       | No activity at the main gate
+21:45 | dock            | Drone docked | mode=docked
+
+23:50 | dock            | Drone launching
+23:52 | main_gate       | No activity at the main gate
+23:55 | dock            | Drone docked | mode=docked
