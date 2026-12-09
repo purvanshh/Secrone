@@ -235,6 +235,7 @@ def process_video(video: Path, *, every_sec: float = 2.0, start_clock: datetime,
         dets = [to_detection(o) for o in d.objects]
         events.append(FrameEvent(frame_id=i, ts=ts, source="video", telemetry=tel, caption=d.caption,
                                  detections=dets, scene=scene_of(d, dets), sample_interval_s=every_sec,
+                                 frame_hash=hashlib.sha256(p.read_bytes()).hexdigest(),
                                  image_path=f"frames/{p.name}").model_dump(mode="json"))
     out = {"video": video.name, "every_sec": every_sec, "start_clock": start_clock.isoformat(),
            "zone_plan": zone_plan, "vision_model": config.VISION_MODEL, "llm_provider": llm.PROVIDER,

@@ -173,7 +173,7 @@ class SceneTracker:
     def _missing(self, frame: FrameEvent, in_view: set[str], need: int, seen) -> list[LogEvent]:
         """One log per kind (and colour) per frame, even if the inventory lists the same physical
         fixture under several zones (e.g. the black box sits between the yard and the left doorway)."""
-        if frame.telemetry.camera_mode != "patrol":
+        if frame.telemetry.camera_mode != "patrol" or not frame.fixture_census:
             return []
         missing, back = {}, {}
         for f in self.fixtures:

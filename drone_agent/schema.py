@@ -84,6 +84,14 @@ class FrameEvent(BaseModel):
     image_path: Optional[str] = None
     scene: Optional[SceneState] = None
     sample_interval_s: Optional[float] = None  # feed's sampling interval (video: 1.0); None = use gap to previous frame
+    # Whether this observation claims to enumerate the fixtures in view (the v2 VLM output lists every
+    # planter/barrel each frame; a one-line text description does not). Only an observation that claims a
+    # complete list can show a fixture is missing.
+    fixture_census: bool = True
+    frame_hash: Optional[str] = None       # sha256 of the image bytes; identical consecutive hashes = frozen feed
+    # Set when a REAL frame has been modified for a demo scenario (re-timed clock, repeated to simulate a
+    # frozen feed). The dashboard shows it next to the "Real video" badge so nothing synthetic looks real.
+    synthetic_note: Optional[str] = None
 
 
 class Alert(BaseModel):
@@ -104,4 +112,4 @@ class LogEvent(BaseModel):
     frame_id: int
     entity_id: Optional[str]
     kind: Literal["arrival", "return", "zone_change", "action", "telemetry", "presumed", "door", "fixture"]
-    message: str                 # e.g. "Blue Ford F150 spotted at garage, 12:00."
+    message: str                 # e.g. "Blue Ford F150 spotted at garage yard, 12:00."

@@ -38,7 +38,7 @@ EXPLAIN_MODEL = os.environ.get("EXPLAIN_MODEL", _DEFAULT_MODEL)
 # Set LLM_ENABLED=0 to force the deterministic fallbacks (useful for tests / no key).
 LLM_ENABLED = os.environ.get("LLM_ENABLED", "1") == "1"
 # Hard cap on live LLM calls per process per day (protects the public link's API spend).
-MAX_LIVE_LLM_CALLS_PER_DAY = int(os.environ.get("MAX_LIVE_LLM_CALLS_PER_DAY", "300"))
+MAX_LIVE_LLM_CALLS_PER_DAY = int(os.environ.get("MAX_LIVE_LLM_CALLS_PER_DAY", "40"))  # 1 per question, 1 per live recommendation/summary
 
 # --- Property layout ----------------------------------------------------------
 # A fictional fenced site. lat/lon are zone centres; the drone patrols them in order.
@@ -47,7 +47,7 @@ ZONES: dict[str, dict] = {
     "dock":            {"label": "drone dock",       "lat": 18.52040, "lon": 73.85670, "restricted": False},
     "main_gate":       {"label": "main gate",        "lat": 18.52095, "lon": 73.85640, "restricted": True},
     "parking":         {"label": "parking lot",      "lat": 18.52070, "lon": 73.85700, "restricted": False},
-    "garage":          {"label": "garage",           "lat": 18.52020, "lon": 73.85720, "restricted": False},
+    "garage":          {"label": "garage yard",      "lat": 18.52020, "lon": 73.85720, "restricted": False},
     "warehouse":       {"label": "warehouse",        "lat": 18.51990, "lon": 73.85680, "restricted": True},
     "perimeter_north": {"label": "north perimeter fence", "lat": 18.52130, "lon": 73.85690, "restricted": True},
     "perimeter_east":  {"label": "east perimeter fence",  "lat": 18.52050, "lon": 73.85770, "restricted": True},
@@ -82,6 +82,7 @@ SITE_FILE = Path(os.environ.get("SITE_FILE", ROOT / "drone_agent" / "sites" / "g
 SITE: dict = json.loads(SITE_FILE.read_text())
 SCENE_LOCATION_ZONES = {k: v["zone"] for k, v in SITE["scene_locations"].items() if v.get("zone")}
 SITE_FIXTURES: dict[str, list[dict]] = {z: f for z, f in SITE.get("fixtures", {}).items() if not z.startswith("_")}
+KNOWN_VEHICLES: list[dict] = SITE.get("known_vehicles", [])   # allowlist: logged, never alerted on
 
 PATROL_ROUTE = ["dock", "main_gate", "parking", "garage", "warehouse",
                 "perimeter_east", "perimeter_north", "main_gate", "dock"]
@@ -114,6 +115,7 @@ MAKE_MODEL_MIN_CONFIDENCE = 0.8   # VLM make/model below this confidence is drop
 # patrol pass, minutes apart) needs 1. Used for unattended objects AND for missing fixtures.
 PERSIST_SECONDS = float(os.environ.get("PERSIST_SECONDS", "3"))
 SCENE_BASELINE_FRAMES = 3         # fixtures are also learned from the first N continuous patrol frames of a view
+FROZEN_FEED_SECONDS = PERSIST_SECONDS   # identical frame hashes spanning this long = frozen feed
 DOOR_CONFIRM_FRAMES = 2           # a door state must hold N consecutive frames before it is logged
 # Optional: pass the previous frame's structured summary to the VLM (compare with/without in eval).
 VLM_PREV_CONTEXT = os.environ.get("VLM_PREV_CONTEXT", "0") == "1"

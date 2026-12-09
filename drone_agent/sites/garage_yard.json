@@ -104,5 +104,13 @@
         "note": "planter left of the right door"
       }
     ]
-  }
+  },
+  "known_vehicles": [
+    {
+      "label": "light blue sedan",
+      "subtype": "sedan",
+      "color": "light blue",
+      "note": "Demo assumption: the owner's car. Matched on subtype + colour (no plate reading). An allowlisted vehicle is logged but never raises AFTER_HOURS_VEHICLE or REPEAT_VEHICLE."
+    }
+  ]
 }

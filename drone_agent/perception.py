@@ -10,7 +10,7 @@ import re
 
 from .schema import Detection
 
-COLORS = ["black", "white", "silver", "grey", "gray", "red", "blue", "green", "yellow",
+COLORS = ["light blue", "dark blue", "black", "white", "silver", "grey", "gray", "red", "blue", "green", "yellow",
           "orange", "brown", "beige", "maroon", "navy", "dark", "purple", "pink"]
 MAKES = {"ford": "Ford", "toyota": "Toyota", "honda": "Honda", "tesla": "Tesla",
          "chevrolet": "Chevrolet", "chevy": "Chevrolet", "bmw": "BMW", "audi": "Audi",
