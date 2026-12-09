@@ -1,0 +1,15 @@
+flowchart TD
+  A["New FrameEvent"] --> B{"Same image hash<br/>as previous frame?"}
+  B -- "yes" --> C["Stale frame: no entity updates,<br/>no absence or presumption"]
+  C --> D{"Identical for >= 3 s?"}
+  D -- "yes" --> E["FEED_FROZEN safety alert"]
+  B -- "no" --> F["Match detections to entities<br/>(attributes, recency, person continuity)"]
+  F --> G["Absence check only for zones IN VIEW"]
+  G --> H{"Vehicle vanished at a<br/>garage doorway?"}
+  H -- "yes" --> I["Presumed inside garage<br/>(not departed)"]
+  H -- "no" --> J["Scene tracker: fixture baseline,<br/>persistence >= 3 s, door states"]
+  I --> J
+  J --> K["Deterministic rules<br/>(thresholds in config, allowlist)"]
+  K --> L{"Rule fires?"}
+  L -- "no" --> M["Log only"]
+  L -- "yes" --> N["Alert + LLM-written recommendation<br/>(only actions this system supports)"]

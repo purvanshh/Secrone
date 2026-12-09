@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph IN["Inputs"]
+    V["REAL video clip<br/>34 frames at 1 fps"]
+    S["SIMULATED text frames<br/>(scripted scenarios, 24 h day)"]
+    T["SIMULATED telemetry<br/>(zone, battery, wind, GPS, camera view)"]
+  end
+  subgraph PER["Perception (offline, cached)"]
+    VLM["VLM: gpt-5.4-mini<br/>strict JSON schema, enums"]
+    TXT["Text parser<br/>(deterministic)"]
+  end
+  FE["FrameEvent<br/>one schema for both paths"]
+  subgraph PIPE["Streaming pipeline, one frame at a time"]
+    FEED["Feed check<br/>frame hash, frozen feed"]
+    MEM["Entity memory<br/>re-ID, visits, object permanence"]
+    SCN["Scene tracker<br/>fixtures, persistence, doors"]
+    RUL["Rule engine<br/>DECIDES alerts"]
+    EXP["LLM explains<br/>recommendation + summary"]
+  end
+  IDX[("SQLite + FTS5 index<br/>frames, detections, entities,<br/>alerts, logs")]
+  AG["Q&A agent<br/>8 tools over the index"]
+  UI["Dashboard (FastAPI)<br/>Real video / Simulated badge per frame"]
+  CACHE[("LLM cache<br/>zero calls at boot")]
+  V --> VLM --> FE
+  S --> TXT --> FE
+  T --> FE
+  FE --> FEED --> MEM --> SCN --> RUL --> EXP --> IDX
+  MEM --> IDX
+  IDX --> AG --> UI
+  IDX --> UI
+  VLM -.-> CACHE
+  EXP -.-> CACHE
