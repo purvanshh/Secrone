@@ -1,8 +1,8 @@
 # Drone Security Analyst Agent
 
-[MY NAME] · FlytBase Agentic AI take-home
+Purvansh Sahu · FlytBase Agentic AI take-home
 
-**Live app:** https://purvanshh-secrone.hf.space [VERIFY] · **Video walkthrough:** [VIDEO URL]
+**Live app:** https://purvanshh-secrone.hf.space/#video · **Video walkthrough:** [VIDEO URL]
 
 ## 1. Summary
 
@@ -82,7 +82,7 @@ status as of a time together with each observation's age. <!-- src: drone_agent/
 
 | Item | Real or simulated |
 |---|---|
-| Video clip: 3840x2160, 34.117417 s, 23.976 fps, a static top-down shot of a yard, then a zoom onto the open left doorway <!-- src: docs/evidence/clip_probe.txt, PROCESS.md #2, #3 --> | **Real.** Source: Pexels, [CLIP URL], by [CREATOR], Pexels licence [VERIFY] |
+| Video clip: 3840x2160, 34.117417 s, 23.976 fps, a static top-down shot of a yard, then a zoom onto the open left doorway <!-- src: docs/evidence/clip_probe.txt, PROCESS.md #2, #3 --> | **Real.** Source: Pexels, https://www.pexels.com/video/man-opening-the-garage-7425270/ (royalty free) |
 | Frame captions and detections for that clip | **Real model output** (gpt-5.4-mini on real frames), frozen per prompt version <!-- src: data/eval/runs/*/raw_vlm.json --> |
 | Clock time of the clip (14:00) | **Assigned.** The capture time is unknown. <!-- src: drone_agent/replays.py --> |
 | All telemetry (position, battery, wind, GPS, camera view), including during the real clip | **Simulated** <!-- src: drone_agent/telemetry.py, docs/evidence/run_descriptions.md --> |
@@ -97,7 +97,9 @@ blue sedan as a demo assumption and matches on body type and colour, because the
 The MVP was built on 2026-12-07 in an earlier session that PROCESS.md does not cover; my first prompt and plan
 are in `docs/process/01_first_prompt.md`. <!-- src: docs/process/01_first_prompt.md, README.md -->
 
-[MY NOTE: what you thought before prompting, in your own words (the planning notes are summarised in 01_first_prompt.md)]
+**Before prompting.** My only thought before prompting was how to get the finished product into good shape, starting
+small with strong base blocks. I understood the task as designing something around drone telemetry and video, with an
+alarm and alert system on top. It turned out to be that, but not exactly.
 
 ## 5. Tool choices and why
 
@@ -206,6 +208,8 @@ AFTER_HOURS_VEHICLE and AFTER_HOURS_PERSON; a control at 02:00 with the allowlis
 | Were there any safety issues with the drone today? | "Yes. Two safety issues were recorded today: at 10:08 the drone battery was low at 24% near perimeter_east, and at 21:40 there was a critical GPS loss near the north perimeter fence." |
 | When did the red pickup truck arrive at the main gate? (it never did) | "No red pickup truck was recorded in this run, so there was no arrival time at the main gate." |
 
+**Deployed app.** [MY NOTE: screenshots missing. Add PNGs to docs/screens/ (one per tab) and they will be inserted here with one-line captions naming the tab]
+
 ## 8. What went wrong and what I changed
 
 | Problem | How it was found | Change |
@@ -236,12 +240,25 @@ Cost is not stated in dollars. To compute it: cost = input tokens × [PRICE PER 
 [PRICE PER OUTPUT TOKEN]. As arithmetic on the measured v2 rate (not a measurement), a 1 fps feed running 24 hours
 is 86,400 frames, so 86,400 × 2,879 = 248,745,600 input tokens per drone per day if every frame were sent.
 
-The previous-frame context mode must run frames in order (each call needs the last output), so it cannot be
-parallelised; the no-context mode can. <!-- src: drone_agent/video.py describe_all --> I did not measure wall-clock
-time for either. [VERIFY if you want a timing number: none is recorded]
+The previous-frame context mode must make its vision calls in order (each call needs the last output), so they
+cannot be parallelised; the no-context mode's vision calls can. Either way, the pipeline processes a feed's frames
+in order. <!-- src: drone_agent/video.py describe_all --> I did not measure wall-clock
+time for either.
 
-Proposals (not built or measured): call the VLM only when a cheap change detector fires; keep Q&A on tools so
-prompt size stays flat; move the index to Postgres partitioned by site and day, with per-drone workers.
+**Scaling in practice** (proposals, not built or measured, except where marked "Built today"):
+
+1. Built today: frames run in order within a feed. Proposal: separate feeds run in parallel.
+2. Built today: during a run, entity memory, the scene tracker (fixture baseline, persistence, door debounce) and the
+   frozen-feed state live in process memory. Frames, detections, alerts and logs are written to SQLite as each frame
+   is processed; entity snapshots and the run summary are written when the run finishes. On boot the app deletes the
+   database and rebuilds every built-in run by replaying cached perception, so tracking state is recomputed, not
+   resumed, and custom feeds typed into the dashboard are lost on restart. Proposal: persist tracking state so a live
+   feed can resume after a restart. <!-- src: app/main.py, drone_agent/pipeline.py, drone_agent/build.py -->
+3. SQLite allows one writer at a time. A higher write load would need PostgreSQL.
+4. Limits on how long frames and index history are kept, to control storage growth.
+5. A change-detection gate that skips frames where nothing meaningful changed. Any saving is hypothetical.
+
+These should be tested before they are built.
 
 ## 10. AI tool usage
 
@@ -249,28 +266,68 @@ I built this with Claude Code in the terminal. Separately, I used a Claude chat 
 of the agent's reports before deciding the next step. Several decisions, including dropping a video-only scoping in
 favour of rules that never branch on frame source, defining `fixture_census` as a property of the observation, and
 moving the premise check into the tools, were reached in that discussion. PROCESS.md records 22 moments with who
-did what; these are the ones I would point to: <!-- src: PROCESS.md -->
+did what. <!-- src: PROCESS.md -->
+
+I drafted or adapted the agent prompts in a separate Claude chat, reviewed every agent report myself, ran each phase,
+and made the go/no-go decisions.
+
+These are the moments I would point to:
 
 | # | Moment | Who |
 |---|---|---|
-| 1 | A six-phase plan with a mandatory stop after each phase | My plan <!-- src: PROCESS.md #1 --> |
+| 1 | A six-phase plan with a mandatory stop after each phase | Planned with Claude chat, decided by me <!-- src: PROCESS.md #1 --> |
 | 2 | The agent caught three errors in my description of the clip before any model call | Agent's catch, my confirmation <!-- src: PROCESS.md #2 --> |
-| 7 | Model ID read from the API, not guessed; dated snapshot pinned | My rule; the agent chose the snapshot <!-- src: PROCESS.md #7 --> |
+| 7 | Model ID read from the API, not guessed; dated snapshot pinned | Planned with Claude chat, decided by me; the agent chose the snapshot <!-- src: PROCESS.md #7 --> |
 | 10 | Fixture false alarms solved in code, not by prompt wording; then no rule may branch on frame source | Agent's finding; decision reached in the planning chat <!-- src: PROCESS.md #10 --> |
-| 12 | Prompt frozen before I labelled, with the no-held-out-set bias stated | My decision <!-- src: PROCESS.md #12 --> |
+| 12 | Prompt frozen before I labelled, with the no-held-out-set bias stated | Planned with Claude chat, decided by me <!-- src: PROCESS.md #12 --> |
 | 13 | The agent caught and corrected its own invented "site walk-through" claim | Agent <!-- src: PROCESS.md #13 --> |
 | 15 | Before and after reported; the agent noticed my label edit and separated its effect | My decision, agent's catch <!-- src: PROCESS.md #15 --> |
 | 21 | Premise check moved from the prompt into the tools after unseen questions exposed a fabrication | Reached in the planning chat; agent implemented <!-- src: PROCESS.md #21 --> |
 
-[MY NOTE: your own understanding of decision 10 (why rules must not branch on source)]
+### Decision 10: why rules must not branch on frame source
 
-[MY NOTE: your own understanding of the fixture_census framing (PROCESS.md #16)]
+Rules should not depend on whether a frame comes from a real video or a simulation. Both sources should follow the
+same logic to keep the system consistent and predictable. If rules branch on source, the same event could produce
+different results depending on where it came from. Instead, decisions should depend on actual evidence, such as
+timestamps, persistence and camera visibility. For example, an object should be considered missing mainly on how long it has
+been absent, plus whether the camera could see it, not on whether the frame came from a video or a simulated feed. This makes the system easier to
+test and maintain.
 
-[MY NOTE: your own understanding of decision 21 (why the check belongs in the tool)]
+### fixture_census
+
+The record, quoted from PROCESS.md #16:
+
+> **What happened:** In the Phase 3 full day, simulated patrol frames like "No activity at the garage"
+> would have logged every planter and barrel as missing. Claude caught this before running the day.
+> It added a `fixture_census` flag to `FrameEvent`: whether the observation claims to enumerate the
+> fixtures in view. The v2 VLM output does (its prompt asks for every planter and barrel each frame).
+> A one-line text description doesn't. The scene tracker only treats an unlisted fixture as missing
+> when the observation claimed to list them all.
+>
+> **Decision:** Claude proposed it and I approved it. I defined it as a property of the observation
+> (does it claim a complete fixture list?), not of where the frame came from, so no rule branches on
+> source.
+
+My understanding: a fixture census means listing every fixed object in a scene, like planters and barrels. In this
+system the flag says whether an observation claims to list every fixture in view. If it does, an unlisted fixture can
+count as missing. If it only describes general activity, an unlisted fixture is not treated as missing.
+
+### Decision 21: why the premise check belongs in the tool
+
+With reasoning turned off, the model can accept a false assumption in a question and invent an answer. A tool can
+check the data in code and return an explicit message like "No feed freeze was recorded in this run", which the model
+can then repeat. That makes the important check deterministic instead of depending on prompt wording, and it fixed the red pickup
+question, which the agent had not seen; one question is not a test set.
 
 ## 11. New tools I learned
 
-[MY NOTE: which tools were new to you and how you learned them]
+A VLM (vision-language model) is an AI model that can understand images and describe what is happening in them in
+text. What surprised me was that it could identify objects and activities but sometimes missed small details or gave
+incorrect descriptions. I learned to use it through documentation, testing different frames, trial and error, and
+asking Claude when I got stuck.
+
+Another tool that was new to me was **FTS5**, SQLite's full-text search engine. I learned how it helps search text
+efficiently without needing a separate search database.
 
 ## 12. Limitations and next steps
 
@@ -279,10 +336,18 @@ Limitations:
 - One real clip with one vehicle and one person. Accuracy numbers describe this clip only.
 - Prompt, site file and fixture inventory were developed on the evaluation clip; no held-out set.
 - Pipeline fixes were made after seeing the first evaluation; I report before and after.
-- Door changes are seen 1 to 2 frames late; "unknown" door states are expected when a door is out of frame.
+- Door changes are seen 1 to 2 frames late.
+- Door states are sometimes "unknown" when only a sliver of a door is visible, and my label rule is ambiguous for
+  that case.
 - Look-alike vehicles can be merged by attribute matching (the one simulated false positive); the allowlist matches
   body type and colour and cannot read plates.
 - Telemetry is simulated throughout; the clip's capture time is unknown.
 - The agent still rounds one duration (269.6 min reported as 270) despite an exact-times rule. <!-- src: docs/evidence/qa_transcript.md Run B Q3 -->
 
-[MY NOTE: what you would do with two more weeks]
+**With two more weeks:**
+
+1. Collect more real footage, from different sites and times of day, and label it by hand so accuracy is measured on
+   data the prompt was not tuned on. Right now I have one clip of a car driving into a garage, which I think is a
+   relatively easy case.
+2. Tune the prompt and thresholds against that new data.
+3. Build the change-detection gate so unneeded VLM calls are skipped.

@@ -1,3 +1,5 @@
+Prompts in this session were drafted or adapted in a separate Claude chat; entries record who made each call.
+
 # Process log: how this build was directed
 
 Moments where a judgment call shaped the build. Each entry says who did what: "I" is the

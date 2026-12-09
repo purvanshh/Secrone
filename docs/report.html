@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Drone Security Analyst Agent: report</title>
 <style>
-@page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+@page { size: A4; margin: 11mm 14mm 11mm 14mm; }
 :root { color-scheme: light; }
 body { font: 9.3pt/1.38 "Helvetica Neue", Arial, sans-serif; color: #1b1f24; background: #fff; max-width: 820px; margin: 24px auto; padding: 0 16px; }
 h1 { font-size: 19pt; margin: 0 0 2px; } h2 { font-size: 12.5pt; margin: 16px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #d8dee4; }
@@ -16,13 +16,13 @@ code { font-size: 8.6pt; }
 em { color: #57606a; }
 @media print {
   body { margin: 0; max-width: none; padding: 0; }
-  h2 { break-after: avoid; } .figs, pre, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; } p:has(+ table), p:has(+ blockquote) { break-after: avoid; } .figs, pre, tr, blockquote { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
 </style></head><body>
 <h1>Drone Security Analyst Agent</h1>
-<p>[MY NAME] · FlytBase Agentic AI take-home</p>
-<p><strong>Live app:</strong> https://purvanshh-secrone.hf.space [VERIFY] · <strong>Video walkthrough:</strong> [VIDEO URL]</p>
+<p>Purvansh Sahu · FlytBase Agentic AI take-home</p>
+<p><strong>Live app:</strong> https://purvanshh-secrone.hf.space/#video · <strong>Video walkthrough:</strong> [VIDEO URL]</p>
 <h2>1. Summary</h2>
 <p>I built an agent that watches a property through a docked drone. It takes in telemetry and video frames one at a
 time, tracks vehicles and people across the whole feed, raises rule-based security and safety alerts with
@@ -166,7 +166,7 @@ status as of a time together with each observation's age.<!-- src: drone_agent/a
 <tbody>
 <tr>
 <td>Video clip: 3840x2160, 34.117417 s, 23.976 fps, a static top-down shot of a yard, then a zoom onto the open left doorway<!-- src: docs/evidence/clip_probe.txt, PROCESS.md #2, #3 --></td>
-<td><strong>Real.</strong> Source: Pexels, [CLIP URL], by [CREATOR], Pexels licence [VERIFY]</td>
+<td><strong>Real.</strong> Source: Pexels, https://www.pexels.com/video/man-opening-the-garage-7425270/ (royalty free)</td>
 </tr>
 <tr>
 <td>Frame captions and detections for that clip</td>
@@ -199,7 +199,9 @@ list and from viewing frames of the same clip (no physical survey); the known-ve
 blue sedan as a demo assumption and matches on body type and colour, because the system cannot read plates.<!-- src: drone_agent/sites/garage_yard.json --></p>
 <p>The MVP was built on 2026-12-07 in an earlier session that PROCESS.md does not cover; my first prompt and plan
 are in <code>docs/process/01_first_prompt.md</code>.<!-- src: docs/process/01_first_prompt.md, README.md --></p>
-<p>[MY NOTE: what you thought before prompting, in your own words (the planning notes are summarised in 01_first_prompt.md)]</p>
+<p><strong>Before prompting.</strong> My only thought before prompting was how to get the finished product into good shape, starting
+small with strong base blocks. I understood the task as designing something around drone telemetry and video, with an
+alarm and alert system on top. It turned out to be that, but not exactly.</p>
 <h2>5. Tool choices and why</h2>
 <ul>
 <li><strong>Vision and language model: <code>gpt-5.4-mini-2026-03-17</code>.</strong> I first planned on Anthropic models, then switched to
@@ -370,6 +372,7 @@ AFTER_HOURS_VEHICLE and AFTER_HOURS_PERSON; a control at 02:00 with the allowlis
 </tr>
 </tbody>
 </table>
+<p><strong>Deployed app.</strong> [MY NOTE: screenshots missing. Add PNGs to docs/screens/ (one per tab) and they will be inserted here with one-line captions naming the tab]</p>
 <h2>8. What went wrong and what I changed</h2>
 <table>
 <thead>
@@ -460,17 +463,33 @@ AFTER_HOURS_VEHICLE and AFTER_HOURS_PERSON; a control at 02:00 with the allowlis
 <p>Cost is not stated in dollars. To compute it: cost = input tokens × [PRICE PER INPUT TOKEN] + output tokens ×
 [PRICE PER OUTPUT TOKEN]. As arithmetic on the measured v2 rate (not a measurement), a 1 fps feed running 24 hours
 is 86,400 frames, so 86,400 × 2,879 = 248,745,600 input tokens per drone per day if every frame were sent.</p>
-<p>The previous-frame context mode must run frames in order (each call needs the last output), so it cannot be
-parallelised; the no-context mode can.<!-- src: drone_agent/video.py describe_all --> I did not measure wall-clock
-time for either. [VERIFY if you want a timing number: none is recorded]</p>
-<p>Proposals (not built or measured): call the VLM only when a cheap change detector fires; keep Q&amp;A on tools so
-prompt size stays flat; move the index to Postgres partitioned by site and day, with per-drone workers.</p>
+<p>The previous-frame context mode must make its vision calls in order (each call needs the last output), so they
+cannot be parallelised; the no-context mode's vision calls can. Either way, the pipeline processes a feed's frames
+in order.<!-- src: drone_agent/video.py describe_all --> I did not measure wall-clock
+time for either.</p>
+<p><strong>Scaling in practice</strong> (proposals, not built or measured, except where marked "Built today"):</p>
+<ol>
+<li>Built today: frames run in order within a feed. Proposal: separate feeds run in parallel.</li>
+<li>Built today: during a run, entity memory, the scene tracker (fixture baseline, persistence, door debounce) and the
+   frozen-feed state live in process memory. Frames, detections, alerts and logs are written to SQLite as each frame
+   is processed; entity snapshots and the run summary are written when the run finishes. On boot the app deletes the
+   database and rebuilds every built-in run by replaying cached perception, so tracking state is recomputed, not
+   resumed, and custom feeds typed into the dashboard are lost on restart. Proposal: persist tracking state so a live
+   feed can resume after a restart.<!-- src: app/main.py, drone_agent/pipeline.py, drone_agent/build.py --></li>
+<li>SQLite allows one writer at a time. A higher write load would need PostgreSQL.</li>
+<li>Limits on how long frames and index history are kept, to control storage growth.</li>
+<li>A change-detection gate that skips frames where nothing meaningful changed. Any saving is hypothetical.</li>
+</ol>
+<p>These should be tested before they are built.</p>
 <h2>10. AI tool usage</h2>
 <p>I built this with Claude Code in the terminal. Separately, I used a Claude chat for planning and for reviewing each
 of the agent's reports before deciding the next step. Several decisions, including dropping a video-only scoping in
 favour of rules that never branch on frame source, defining <code>fixture_census</code> as a property of the observation, and
 moving the premise check into the tools, were reached in that discussion. PROCESS.md records 22 moments with who
-did what; these are the ones I would point to:<!-- src: PROCESS.md --></p>
+did what.<!-- src: PROCESS.md --></p>
+<p>I drafted or adapted the agent prompts in a separate Claude chat, reviewed every agent report myself, ran each phase,
+and made the go/no-go decisions.</p>
+<p>These are the moments I would point to:</p>
 <table>
 <thead>
 <tr>
@@ -483,7 +502,7 @@ did what; these are the ones I would point to:<!-- src: PROCESS.md --></p>
 <tr>
 <td>1</td>
 <td>A six-phase plan with a mandatory stop after each phase</td>
-<td>My plan<!-- src: PROCESS.md #1 --></td>
+<td>Planned with Claude chat, decided by me<!-- src: PROCESS.md #1 --></td>
 </tr>
 <tr>
 <td>2</td>
@@ -493,7 +512,7 @@ did what; these are the ones I would point to:<!-- src: PROCESS.md --></p>
 <tr>
 <td>7</td>
 <td>Model ID read from the API, not guessed; dated snapshot pinned</td>
-<td>My rule; the agent chose the snapshot<!-- src: PROCESS.md #7 --></td>
+<td>Planned with Claude chat, decided by me; the agent chose the snapshot<!-- src: PROCESS.md #7 --></td>
 </tr>
 <tr>
 <td>10</td>
@@ -503,7 +522,7 @@ did what; these are the ones I would point to:<!-- src: PROCESS.md --></p>
 <tr>
 <td>12</td>
 <td>Prompt frozen before I labelled, with the no-held-out-set bias stated</td>
-<td>My decision<!-- src: PROCESS.md #12 --></td>
+<td>Planned with Claude chat, decided by me<!-- src: PROCESS.md #12 --></td>
 </tr>
 <tr>
 <td>13</td>
@@ -522,22 +541,61 @@ did what; these are the ones I would point to:<!-- src: PROCESS.md --></p>
 </tr>
 </tbody>
 </table>
-<p>[MY NOTE: your own understanding of decision 10 (why rules must not branch on source)]</p>
-<p>[MY NOTE: your own understanding of the fixture_census framing (PROCESS.md #16)]</p>
-<p>[MY NOTE: your own understanding of decision 21 (why the check belongs in the tool)]</p>
+<h3>Decision 10: why rules must not branch on frame source</h3>
+<p>Rules should not depend on whether a frame comes from a real video or a simulation. Both sources should follow the
+same logic to keep the system consistent and predictable. If rules branch on source, the same event could produce
+different results depending on where it came from. Instead, decisions should depend on actual evidence, such as
+timestamps, persistence and camera visibility. For example, an object should be considered missing mainly on how long it has
+been absent, plus whether the camera could see it, not on whether the frame came from a video or a simulated feed. This makes the system easier to
+test and maintain.</p>
+<h3>fixture_census</h3>
+<p>The record, quoted from PROCESS.md #16:</p>
+<blockquote>
+<p><strong>What happened:</strong> In the Phase 3 full day, simulated patrol frames like "No activity at the garage"
+would have logged every planter and barrel as missing. Claude caught this before running the day.
+It added a <code>fixture_census</code> flag to <code>FrameEvent</code>: whether the observation claims to enumerate the
+fixtures in view. The v2 VLM output does (its prompt asks for every planter and barrel each frame).
+A one-line text description doesn't. The scene tracker only treats an unlisted fixture as missing
+when the observation claimed to list them all.</p>
+<p><strong>Decision:</strong> Claude proposed it and I approved it. I defined it as a property of the observation
+(does it claim a complete fixture list?), not of where the frame came from, so no rule branches on
+source.</p>
+</blockquote>
+<p>My understanding: a fixture census means listing every fixed object in a scene, like planters and barrels. In this
+system the flag says whether an observation claims to list every fixture in view. If it does, an unlisted fixture can
+count as missing. If it only describes general activity, an unlisted fixture is not treated as missing.</p>
+<h3>Decision 21: why the premise check belongs in the tool</h3>
+<p>With reasoning turned off, the model can accept a false assumption in a question and invent an answer. A tool can
+check the data in code and return an explicit message like "No feed freeze was recorded in this run", which the model
+can then repeat. That makes the important check deterministic instead of depending on prompt wording, and it fixed the red pickup
+question, which the agent had not seen; one question is not a test set.</p>
 <h2>11. New tools I learned</h2>
-<p>[MY NOTE: which tools were new to you and how you learned them]</p>
+<p>A VLM (vision-language model) is an AI model that can understand images and describe what is happening in them in
+text. What surprised me was that it could identify objects and activities but sometimes missed small details or gave
+incorrect descriptions. I learned to use it through documentation, testing different frames, trial and error, and
+asking Claude when I got stuck.</p>
+<p>Another tool that was new to me was <strong>FTS5</strong>, SQLite's full-text search engine. I learned how it helps search text
+efficiently without needing a separate search database.</p>
 <h2>12. Limitations and next steps</h2>
 <p>Limitations:</p>
 <ul>
 <li>One real clip with one vehicle and one person. Accuracy numbers describe this clip only.</li>
 <li>Prompt, site file and fixture inventory were developed on the evaluation clip; no held-out set.</li>
 <li>Pipeline fixes were made after seeing the first evaluation; I report before and after.</li>
-<li>Door changes are seen 1 to 2 frames late; "unknown" door states are expected when a door is out of frame.</li>
+<li>Door changes are seen 1 to 2 frames late.</li>
+<li>Door states are sometimes "unknown" when only a sliver of a door is visible, and my label rule is ambiguous for
+  that case.</li>
 <li>Look-alike vehicles can be merged by attribute matching (the one simulated false positive); the allowlist matches
   body type and colour and cannot read plates.</li>
 <li>Telemetry is simulated throughout; the clip's capture time is unknown.</li>
 <li>The agent still rounds one duration (269.6 min reported as 270) despite an exact-times rule.<!-- src: docs/evidence/qa_transcript.md Run B Q3 --></li>
 </ul>
-<p>[MY NOTE: what you would do with two more weeks]</p>
+<p><strong>With two more weeks:</strong></p>
+<ol>
+<li>Collect more real footage, from different sites and times of day, and label it by hand so accuracy is measured on
+   data the prompt was not tuned on. Right now I have one clip of a car driving into a garage, which I think is a
+   relatively easy case.</li>
+<li>Tune the prompt and thresholds against that new data.</li>
+<li>Build the change-detection gate so unneeded VLM calls are skipped.</li>
+</ol>
 </body></html>
