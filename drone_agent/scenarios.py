@@ -72,7 +72,8 @@ def build_frames(script: str, day: date, start_battery: float = 100.0, seed: int
     for i, row in enumerate(parse_script(script, day), start=1):
         tel = sim.step(row["ts"], row["zone"], row["telemetry"])
         frames.append(FrameEvent(frame_id=i, ts=row["ts"], source="sim", telemetry=tel,
-                                 caption=row["caption"], detections=parse_caption(row["caption"])))
+                                 caption=row["caption"], detections=parse_caption(row["caption"]),
+                                 fixture_census=False))
     return frames
 
 

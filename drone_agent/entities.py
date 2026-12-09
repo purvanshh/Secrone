@@ -42,6 +42,15 @@ def _norm(attr: str, v: str | None) -> str | None:
     return v
 
 
+def color_matches(query: str | None, value: str | None) -> bool:
+    """Query-side colour match with the same normalisation as entity matching: "blue" matches blue,
+    light blue, dark blue and navy; "light blue" matches only light blue."""
+    if not query:
+        return True
+    q, v = _norm("color", query.replace("_", " ")), _norm("color", (value or "").replace("_", " ") or None)
+    return v is not None and (q == v or COLOR_FAMILY.get(v, v) == q)
+
+
 def _subtype_compatible(a: str | None, b: str | None) -> bool:
     if not a or not b or a == b:
         return True
@@ -73,6 +82,8 @@ class Entity:
     absent_since: datetime | None = None  # drone looked at its last zone and it wasn't there
     presumed_zone: str | None = None      # out of view but presumed here (e.g. inside a garage it entered)
     presumed_since: datetime | None = None
+    stays: list[dict] = field(default_factory=list)  # completed presumed stays: zone, from, to, minutes
+    fixture: bool = False                 # a scene fixture (planter, barrel...), not a tracked visitor
 
     @property
     def status(self) -> str:
@@ -91,11 +102,12 @@ class Entity:
         return {
             "entity_id": self.entity_id, "obj_type": self.obj_type, "label": self.label,
             "attrs": self.attrs, "first_seen": self.first_seen.isoformat(),
-            "last_seen": self.last_seen.isoformat(), "last_zone": self.last_zone,
+            "last_seen": self.last_seen.isoformat(), "last_zone": self.last_zone, "last_action": self.last_action,
             "sightings": self.sightings, "visit_count": self.visit_count,
-            "ambiguous_matches": self.ambiguous_matches, "status": self.status,
+            "ambiguous_matches": self.ambiguous_matches, "status": self.status, "fixture": self.fixture,
             "presumed_zone": self.presumed_zone,
             "presumed_since": self.presumed_since.isoformat() if self.presumed_since else None,
+            "stays": self.stays,
             "visits": [{"start": v.start.isoformat(), "end": v.end.isoformat(),
                         "zones": list(dict.fromkeys(v.zones)), "frame_ids": v.frame_ids}
                        for v in self.visits],
@@ -237,6 +249,10 @@ class EntityMemory:
             (departed and det.action != "exiting")
             or (gap > self.visit_gap and det.action == "entering"))
         presumed_from = (ent.presumed_zone, ent.presumed_since) if ent.presumed_zone else None
+        if presumed_from:
+            ent.stays.append({"zone": ent.presumed_zone, "from": ent.presumed_since.isoformat(timespec="seconds"),
+                              "to": ts.isoformat(timespec="seconds"),
+                              "minutes": round((ts - ent.presumed_since).total_seconds() / 60, 1)})
         ent.absent_since = ent.presumed_zone = ent.presumed_since = None
         zone_changed = zone != ent.last_zone
         action_changed = det.action != ent.last_action

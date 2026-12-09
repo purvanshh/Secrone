@@ -53,7 +53,8 @@ CREATE VIRTUAL TABLE IF NOT EXISTS frames_fts USING fts5(run_id UNINDEXED, frame
 """
 
 MIGRATIONS = [("detections", "location_in_frame"), ("detections", "scene_location"),
-              ("frames", "camera_mode"), ("frames", "scene")]
+              ("frames", "camera_mode"), ("frames", "scene"), ("frames", "source"),
+              ("frames", "synthetic_note")]
 
 SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
 
@@ -108,10 +109,11 @@ class Index:
         t = f.telemetry
         self.conn.execute(
             "INSERT OR REPLACE INTO frames(run_id,frame_id,ts,zone,lat,lon,alt_m,battery_pct,wind_mps,gps_ok,mode,"
-            "caption,image_path,n_detections,camera_mode,scene) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "caption,image_path,n_detections,camera_mode,scene,source,synthetic_note) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (run_id, f.frame_id, f.ts.isoformat(), t.zone, t.lat, t.lon, t.alt_m, t.battery_pct,
              t.wind_mps, int(t.gps_ok), t.mode, f.caption, f.image_path, len(f.detections), t.camera_mode,
-             f.scene.model_dump_json() if f.scene else None))
+             f.scene.model_dump_json() if f.scene else None, f.source, f.synthetic_note))
         for d in f.detections:
             self.conn.execute(
                 "INSERT INTO detections(run_id,frame_id,ts,zone,entity_id,obj_type,subtype,color,make,model,"
@@ -147,7 +149,9 @@ class Index:
 
     # ------------------------------------------------------------------ reads
     def runs(self) -> list[dict]:
-        rows = self._rows("SELECT * FROM runs ORDER BY source DESC, run_id")
+        # dashboard tab order: the real-video run (default tab), the full day, replays, sims, custom; then build order
+        rows = self._rows("SELECT * FROM runs ORDER BY CASE WHEN run_id = 'video' THEN 0 WHEN source = 'mixed' THEN 1 "
+                          "WHEN source = 'video' THEN 2 WHEN source = 'sim' THEN 3 ELSE 4 END, rowid")
         for r in rows:
             r["stats"] = json.loads(r["stats"]) if r.get("stats") else {}
         return rows

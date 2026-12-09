@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from typing import Callable
 
 from . import config
-from .entities import EntityMemory, Resolution
+from .entities import EntityMemory, Resolution, _norm, _subtype_compatible
 from .schema import Alert, FrameEvent
 
 
@@ -34,6 +34,10 @@ class RuleContext:
     fixture: list[bool] = field(default_factory=list)    # per detection, from SceneTracker
     persisted: list[bool] = field(default_factory=list)  # per detection: seen for >= PERSIST_SECONDS
     streak: list[int] = field(default_factory=list)      # per detection, consecutive frames seen
+    known_vehicles: list[dict] = field(default_factory=list)   # allowlist for this run
+    feed_frozen_s: float = 0.0                            # seconds of identical frames so far (0 = live)
+    feed_frozen_since: datetime | None = None
+    feed_recovered_after_s: float | None = None           # set on the first changed frame after a freeze
 
     @property
     def zone(self) -> str:
@@ -42,6 +46,16 @@ class RuleContext:
     @property
     def ts(self) -> datetime:
         return self.frame.ts
+
+
+def is_known_vehicle(attrs: dict, allowlist: list[dict]) -> bool:
+    """Allowlist match on subtype + colour (both must be known and agree). No plates, so a look-alike
+    car of the same colour and body type would also match: documented limitation."""
+    for k in allowlist:
+        sub, col = attrs.get("subtype"), attrs.get("color")
+        if sub and col and _subtype_compatible(sub.lower(), k["subtype"]) and _norm("color", col) == _norm("color", k["color"]):
+            return True
+    return False
 
 
 def _alert(ctx: RuleContext, rule_id: str, category: str, severity: str, message: str,
@@ -104,14 +118,16 @@ def rule_after_hours_vehicle(ctx: RuleContext) -> list[Alert]:
     return [_alert(ctx, "AFTER_HOURS_VEHICLE", "security", "medium",
                    f"{r.entity.label} arrived at {config.zone_label(ctx.zone)} after hours, {hhmm(ctx.ts)}.",
                    r.entity.entity_id)
-            for r in ctx.resolutions if r.entity.obj_type == "vehicle" and r.is_new_visit]
+            for r in ctx.resolutions if r.entity.obj_type == "vehicle" and r.is_new_visit
+            and not is_known_vehicle(r.entity.attrs, ctx.known_vehicles)]
 
 
 def rule_repeat_vehicle(ctx: RuleContext) -> list[Alert]:
     out = []
     for r in ctx.resolutions:
         e = r.entity
-        if e.obj_type != "vehicle" or not r.is_new_visit or r.is_new_entity:
+        if e.obj_type != "vehicle" or not r.is_new_visit or r.is_new_entity \
+                or is_known_vehicle(e.attrs, ctx.known_vehicles):
             continue
         same_day = [v for v in e.visits if v.start.date() == ctx.ts.date()]
         if len(same_day) >= 2:
@@ -192,10 +208,27 @@ def rule_altitude(ctx: RuleContext) -> list[Alert]:
     return []
 
 
+def rule_feed_frozen(ctx: RuleContext) -> list[Alert]:
+    if ctx.feed_frozen_s < config.FROZEN_FEED_SECONDS:
+        return []
+    since = ctx.feed_frozen_since.strftime("%H:%M:%S")
+    return [_alert(ctx, "FEED_FROZEN", "safety", "high",
+                   f"Feed frozen since {since} ({ctx.feed_frozen_s:.0f} s of identical frames): "
+                   f"observations unreliable.", frozen_since=since, frozen_s=ctx.feed_frozen_s)]
+
+
+def rule_feed_recovered(ctx: RuleContext) -> list[Alert]:
+    if ctx.feed_recovered_after_s is None:
+        return []
+    return [_alert(ctx, "FEED_RECOVERED", "safety", "info",
+                   f"Feed recovered at {ctx.ts.strftime('%H:%M:%S')} after {ctx.feed_recovered_after_s:.0f} s "
+                   f"frozen; observations resumed.", frozen_s=ctx.feed_recovered_after_s)]
+
+
 RULES: list[Callable[[RuleContext], list[Alert]]] = [
     rule_perimeter_breach, rule_loitering, rule_after_hours_person, rule_group_after_hours,
     rule_after_hours_vehicle, rule_repeat_vehicle, rule_unattended_object,
-    rule_battery, rule_wind, rule_gps, rule_altitude,
+    rule_battery, rule_wind, rule_gps, rule_altitude, rule_feed_frozen, rule_feed_recovered,
 ]
 
 
