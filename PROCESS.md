@@ -285,3 +285,17 @@ those moments are listed here. My first prompt from that day is saved in
 - **Why it mattered:** Questions written by the person who fixed the system flatter it. Three unseen
   questions found a false-premise failure mode (the agent accepts an event the question assumes, even when
   the data doesn't support it) that none of the tuned questions exposed.
+
+### 22. Reviewing the deployed page as a reviewer would
+- **What happened:** I opened the live Space and reviewed it the way a FlytBase reviewer would, then shared a
+  screenshot. The review found the fixture presentation problem. Every frame showed yellow "Green planter ·
+  unattended" chips that read like alerts, and the Tracked Entities panel was mostly planters, with "ambiguous
+  match" warnings, ahead of the sedan and the person. The pipeline was correct (the unattended-object rule
+  never fired on fixtures); the page made it look wrong. The 34-second clip also showed "14:00–14:00".
+- **Decision:** Mine. Fix presentation only, timeboxed to 20 minutes, with the pipeline, eval numbers and frozen
+  VLM prompt untouched. Fixtures are tagged on the index read path and shown as grey "background" chips.
+  Vehicles and people come first, fixtures sit under a collapsed "Background fixtures (N)" line, the time span
+  shows seconds for sub-minute runs, and one agent-prompt line separates what was observed from what is
+  presumed. Claude confirmed the eval outputs are byte-identical before and after, and 39 tests pass.
+- **Why it mattered:** Reviewers judge the deployed link, not the code. A correct system that looks like it's
+  raising false alarms gets scored as one that is.

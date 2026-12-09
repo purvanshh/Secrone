@@ -175,8 +175,10 @@ class Index:
             ids = [f["frame_id"] for f in frames]
             dets = self._rows(f"SELECT * FROM detections WHERE run_id=? AND frame_id IN ({','.join('?' * len(ids))})",
                               [run_id, *ids])
+            fixture_ids = {e["entity_id"] for e in self.entities(run_id) if e.get("fixture")}
             by = {}
             for d in dets:
+                d["fixture"] = d["entity_id"] in fixture_ids   # display tag: background scenery, not a visitor
                 by.setdefault(d["frame_id"], []).append(d)
             for f in frames:
                 f["detections"] = by.get(f["frame_id"], [])

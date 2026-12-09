@@ -1,6 +1,8 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const hm = (iso) => (iso || "").slice(11, 16);
+const spanText = (a, b) => (a && b && (new Date(b) - new Date(a)) < 60000)
+  ? `${(a || "").slice(11, 19)} to ${(b || "").slice(11, 19)}` : `${hm(a)}–${hm(b)}`;
 const hms = (iso) => ((iso || "").slice(17, 19) === "00" ? hm(iso) : (iso || "").slice(11, 19));
 const SOURCE_LABEL = { video: "Real video", sim: "Simulated", custom: "Custom" };
 const api = async (path, opts) => {
@@ -47,6 +49,10 @@ async function selectRun(runId) {
     api(`/api/runs/${runId}`), api(`/api/runs/${runId}/frames`), api(`/api/runs/${runId}/alerts`),
     api(`/api/runs/${runId}/entities`), api(`/api/runs/${runId}/logs`),
   ]);
+  const visitors = entities.filter((e) => !e.fixture);
+  state.nVeh = visitors.filter((e) => e.obj_type === "vehicle").length;
+  state.nPpl = visitors.filter((e) => e.obj_type === "person").length;
+  state.tracked = state.nVeh + state.nPpl;
   renderSummary(run, alerts);
   state.alertFrames = new Set(alerts.map((a) => a.frame_id));
   renderAlerts(alerts);
@@ -68,8 +74,8 @@ function renderSummary(run, alerts) {
   const sev = s.alerts_by_severity || {};
   const tiles = [
     [s.frames ?? 0, "frames indexed"],
-    [`${hm(s.start)}–${hm(s.end)}`, "time span"],
-    [s.entities ?? 0, `entities (${s.by_type?.vehicle || 0} veh · ${s.by_type?.person || 0} ppl)`],
+    [spanText(s.start, s.end), "time span"],
+    [state.tracked ?? 0, `tracked (${state.nVeh ?? 0} veh · ${state.nPpl ?? 0} ppl)`],
     [s.alerts ?? 0, "alerts"],
     [(sev.critical || 0) + (sev.high || 0), "critical / high"],
     [(s.zones || []).length, "zones covered"],
@@ -91,8 +97,11 @@ function renderAlerts(alerts) {
 
 function frameHTML(f) {
   const t = f.battery_pct, w = f.wind_mps;
-  const chips = (f.detections || []).map((d) =>
-    `<span class="chip ${d.obj_type}">${esc(d.label)}${d.action ? " · " + esc(d.action) : ""} <span class="eid">${d.entity_id || ""}</span></span>`).join("");
+  const dets = f.detections || [];
+  const chips = dets.filter((d) => !d.fixture).map((d) =>
+    `<span class="chip ${d.obj_type}">${esc(d.label)}${d.action ? " · " + esc(d.action) : ""} <span class="eid">${d.entity_id || ""}</span></span>`).join("")
+    + dets.filter((d) => d.fixture).map((d) =>
+    `<span class="chip fixture" title="background fixture">${esc(d.label)} · background</span>`).join("");
   const zl = state.zones[f.zone]?.label || f.zone;
   return `<div class="frame ${state.alertFrames.has(f.frame_id) ? "has-alert" : ""}" id="frame-${f.frame_id}">
     <div class="t">${hms(f.ts)}<small>#${f.frame_id}</small><span class="srcbadge ${esc(f.source || "")}">${esc(SOURCE_LABEL[f.source] || f.source || "")}</span>${f.synthetic_note ? `<span class="srcbadge note" title="${esc(f.synthetic_note)}">modified</span>` : ""}</div>
@@ -119,13 +128,19 @@ function renderLogs(logs) {
 
 function renderEntities(ents) {
   const icon = { vehicle: "🚙", person: "🧍", animal: "🐕", object: "🎒" };
-  ents.sort((a, b) => b.visit_count - a.visit_count || a.first_seen.localeCompare(b.first_seen));
-  $("#entities").innerHTML = ents.map((e) => `
+  const rank = { vehicle: 0, person: 1, animal: 2, object: 3 };
+  const tracked = ents.filter((e) => !e.fixture)
+    .sort((a, b) => rank[a.obj_type] - rank[b.obj_type] || a.first_seen.localeCompare(b.first_seen));
+  const fixtures = ents.filter((e) => e.fixture);
+  const card = (e) => `
     <div class="entity" data-eid="${e.entity_id}">
       <div class="name">${icon[e.obj_type] || ""} ${esc(e.label[0].toUpperCase() + e.label.slice(1))} <span class="eid">${e.entity_id}</span></div>
       <div class="visits"><span class="big">${e.visit_count}</span> visit${e.visit_count === 1 ? "" : "s"}: ${e.visits.map((v) => hm(v.start)).join(", ")}</div>
-      <div class="meta">${e.sightings} sightings · ${hm(e.first_seen)}–${hm(e.last_seen)}${e.ambiguous_matches ? ` · ⚠ ${e.ambiguous_matches} ambiguous match` : ""}</div>
-    </div>`).join("") || `<div class="empty">No entities</div>`;
+      <div class="meta">${e.sightings} sightings · ${hm(e.first_seen)}–${hm(e.last_seen)}${e.status && e.status !== "present" ? ` · ${esc(e.status)}` : ""}${!e.fixture && e.ambiguous_matches ? ` · ⚠ ${e.ambiguous_matches} ambiguous match` : ""}</div>
+    </div>`;
+  $("#entities").innerHTML = (tracked.map(card).join("") || `<div class="empty">No vehicles or people tracked</div>`)
+    + (fixtures.length ? `<details class="fixtures"><summary>Background fixtures (${fixtures.length})</summary>
+        <div class="small muted">${fixtures.map((e) => `${esc(e.label)} <span class="eid">${e.entity_id}</span>`).join(" · ")}</div></details>` : "");
   document.querySelectorAll(".entity").forEach((el) => (el.onclick = () => askAgent(`Give me the full history of ${el.dataset.eid}.`)));
 }
 

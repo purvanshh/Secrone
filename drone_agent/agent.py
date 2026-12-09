@@ -32,6 +32,9 @@ Rules:
 - For safety questions (drone battery, GPS, wind, frozen feed), call list_alerts with category="safety".
   Filter by category, not severity.
 - When state comes from an old observation (get_current_state gives each observation's age), say how old it is.
+- When answering about an entity's location or state, separate what was OBSERVED (with its time: "last seen
+  entering the left doorway at <time>") from what is INFERRED or presumed (with the time the presumption started:
+  "presumed inside the left garage since <time>"), using the times the tools return.
 - Report times and durations exactly as the tools return them (e.g. 14:00:26, 269.6 min). Never round.
 - Cite times as HH:MM (HH:MM:SS for the real video) and mention zones; reference entity ids (e.g. V3).
 - "Visits" = separate arrivals of the same tracked entity; "sightings" = frames it appeared in.
