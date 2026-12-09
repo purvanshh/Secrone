@@ -11,7 +11,10 @@ const api = async (path, opts) => {
   return r.json();
 };
 
-const state = { runId: null, runs: [], chat: {}, zones: {}, alertFrames: new Set() };
+const state = { runId: null, runs: [], chat: {}, zones: {}, alertFrames: new Set(), frames: [], cur: 0, timer: null, alertSev: {} };
+const ico = (id, s = 14) => `<svg class="ico" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const OBJ_ICON = { vehicle: "car", person: "person", animal: "paw", object: "box" };
+const parseScene = (f) => { try { return typeof f.scene === "string" ? JSON.parse(f.scene) : (f.scene || null); } catch { return null; } };
 const SEV_RANK = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
 const SUGGEST = {
   default: ["What objects were in the video?", "Show all truck events", "Which vehicles came more than once?", "What alerts need attention?", "What happened after 23:00?"],
@@ -21,7 +24,7 @@ async function init() {
   const [health, cfg, scen] = await Promise.all([api("/api/health"), api("/api/config"), api("/api/scenarios")]);
   state.zones = cfg.zones;
   const b = $("#llmBadge");
-  b.textContent = health.llm ? `● LLM live · ${cfg.models.agent}` : "○ Offline mode (no API key)";
+  b.textContent = health.llm ? `LLM live · ${cfg.models.agent}` : "Offline mode · no API key";
   b.classList.toggle("on", health.llm);
   $("#zoneList").innerHTML = Object.keys(cfg.zones).map((z) => `<code>${z}</code>`).join(", ");
   const pick = $("#scenarioPick");
@@ -55,8 +58,17 @@ async function selectRun(runId) {
   state.tracked = state.nVeh + state.nPpl;
   renderSummary(run, alerts);
   state.alertFrames = new Set(alerts.map((a) => a.frame_id));
+  state.alertSev = {}; state.alertsByFrame = {};
+  for (const a of alerts) (state.alertsByFrame[a.frame_id] = state.alertsByFrame[a.frame_id] || []).push(a);
+  for (const a of alerts) { const p = state.alertSev[a.frame_id]; if (!p || SEV_RANK[a.severity] < SEV_RANK[p]) state.alertSev[a.frame_id] = a.severity; }
+  state.frames = frames;
   renderAlerts(alerts);
   $("#timeline").innerHTML = frames.map(frameHTML).join("") || `<div class="empty">No frames</div>`;
+  bindFrames($("#timeline"));
+  stopPlay();
+  buildStrip();
+  const firstReal = frames.findIndex((f) => f.image_path);
+  setFrame(firstReal >= 0 ? firstReal : 0, false);
   renderLogs(logs);
   renderEntities(entities);
   renderChat();
@@ -72,15 +84,16 @@ function renderSummary(run, alerts) {
   $("#summaryText").textContent = run.summary || "";
   $("#summarySrc").textContent = run.summary_source === "llm" ? "AI summary" : "auto summary";
   const sev = s.alerts_by_severity || {};
+  const hot = (sev.critical || 0) + (sev.high || 0);
   const tiles = [
-    [s.frames ?? 0, "frames indexed"],
-    [spanText(s.start, s.end), "time span"],
-    [state.tracked ?? 0, `tracked (${state.nVeh ?? 0} veh · ${state.nPpl ?? 0} ppl)`],
-    [s.alerts ?? 0, "alerts"],
-    [(sev.critical || 0) + (sev.high || 0), "critical / high"],
-    [(s.zones || []).length, "zones covered"],
+    [esc(s.frames ?? 0), "frames indexed"],
+    [esc(spanText(s.start, s.end)), "time span", "sm"],
+    [esc((s.zones || []).length), "zones covered"],
+    [esc(state.nVeh ?? 0), "vehicles tracked"],
+    [esc(state.nPpl ?? 0), "people tracked"],
+    [`${esc(s.alerts ?? 0)}${hot ? ` <span class="hot">/ ${hot}</span>` : ""}`, hot ? "alerts / critical or high" : "alerts raised"],
   ];
-  $("#kpis").innerHTML = tiles.map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  $("#kpis").innerHTML = tiles.map(([v, l, c]) => `<div><dt>${esc(l)}</dt><dd class="${c || ""}">${v}</dd></div>`).join("");
 }
 
 function renderAlerts(alerts) {
@@ -91,30 +104,114 @@ function renderAlerts(alerts) {
       <div class="row"><span><span class="sev ${a.severity}">${a.severity}</span> · ${a.category} · ${a.rule_id}</span><span class="mono">${hm(a.ts)}</span></div>
       <div class="msg">${esc(a.message)}</div>
       <div class="rec">→ ${esc(a.recommendation)}<span class="src">${a.recommendation_source === "llm" ? "AI" : "playbook"}</span></div>
-    </div>`).join("") || `<div class="empty">No alerts: nothing crossed a rule threshold.</div>`;
+    </div>`).join("") || `<div class="empty"><b>No alerts</b>Nothing in this feed crossed a rule threshold.</div>`;
   document.querySelectorAll(".alert").forEach((el) => (el.onclick = () => jumpToFrame(+el.dataset.frame)));
 }
 
 function frameHTML(f) {
   const t = f.battery_pct, w = f.wind_mps;
   const dets = f.detections || [];
+  const fx = dets.filter((d) => d.fixture);
   const chips = dets.filter((d) => !d.fixture).map((d) =>
-    `<span class="chip ${d.obj_type}">${esc(d.label)}${d.action ? " · " + esc(d.action) : ""} <span class="eid">${d.entity_id || ""}</span></span>`).join("")
-    + dets.filter((d) => d.fixture).map((d) =>
-    `<span class="chip fixture" title="background fixture">${esc(d.label)} · background</span>`).join("");
+    `<span class="chip ${d.obj_type}">${ico(OBJ_ICON[d.obj_type] || "box", 12)}${esc(d.label)}${d.action ? " · " + esc(d.action) : ""} <span class="eid">${d.entity_id || ""}</span></span>`).join("")
+    + (fx.length ? `<span class="chip fixture" title="${esc(fx.map((d) => d.label).join(", "))}">${fx.length} background fixture${fx.length === 1 ? "" : "s"}</span>` : "");
   const zl = state.zones[f.zone]?.label || f.zone;
-  return `<div class="frame ${state.alertFrames.has(f.frame_id) ? "has-alert" : ""}" id="frame-${f.frame_id}">
-    <div class="t">${hms(f.ts)}<small>#${f.frame_id}</small><span class="srcbadge ${esc(f.source || "")}">${esc(SOURCE_LABEL[f.source] || f.source || "")}</span>${f.synthetic_note ? `<span class="srcbadge note" title="${esc(f.synthetic_note)}">modified</span>` : ""}</div>
-    <div><div class="cap"><span class="zone">${esc(zl)}</span>${esc(f.caption)}</div>${f.synthetic_note ? `<div class="small muted">⚠ ${esc(f.synthetic_note)}</div>` : ""}<div class="chips">${chips}</div>
-      ${f.image_path ? `<img loading="lazy" src="/${esc(f.image_path)}" alt="frame ${f.frame_id}">` : ""}</div>
-    <div class="tele"><span class="${t <= 15 ? "bad" : t <= 25 ? "warn" : ""}">🔋${Math.round(t)}%</span><br>
-      <span class="${w >= 14 ? "bad" : w >= 10 ? "warn" : ""}">💨${w.toFixed(1)} m/s</span><br>
-      <span class="${f.gps_ok ? "" : "bad"}">${f.gps_ok ? "GPS ok" : "GPS LOST"}</span> · ${Math.round(f.alt_m)}m</div>
+  return `<div class="frame ${state.alertFrames.has(f.frame_id) ? "has-alert" : ""}" id="frame-${f.frame_id}" data-fid="${f.frame_id}">
+    <div class="t">${hms(f.ts)}<small>#${f.frame_id}</small><span class="srcbadge ${esc(f.source || "")}">${esc(SOURCE_LABEL[f.source] || f.source || "")}</span>${f.synthetic_note ? `<br><span class="srcbadge note" title="${esc(f.synthetic_note)}">modified</span>` : ""}</div>
+    <div class="body ${f.image_path ? "with-img" : ""}"><div class="cap"><span class="zone">${esc(zl)}</span>${esc(f.caption)}</div>${f.synthetic_note ? `<div class="synth">${esc(f.synthetic_note)}</div>` : ""}<div class="chips">${chips}</div>
+      ${f.image_path ? `<img loading="lazy" src="/${esc(f.image_path)}" alt="Drone frame ${f.frame_id}">` : ""}</div>
+    <div class="tele"><span class="${t <= 15 ? "bad" : t <= 25 ? "warn" : ""}">${ico("bat", 12)}${Math.round(t)}%</span>
+      <span class="${w >= 14 ? "bad" : w >= 10 ? "warn" : ""}">${ico("wind", 12)}${w.toFixed(1)} m/s</span>
+      <span class="${f.gps_ok ? "" : "bad"}">${ico("gps", 12)}${f.gps_ok ? "GPS ok" : "GPS lost"}</span>
+      <span>${ico("alt", 12)}${Math.round(f.alt_m)} m</span></div>
   </div>`;
 }
 
+function bindFrames(root) {
+  root.querySelectorAll(".frame").forEach((el) => (el.onclick = () => {
+    const i = state.frames.findIndex((f) => f.frame_id === +el.dataset.fid);
+    if (i >= 0) { stopPlay(); setFrame(i, false); }
+  }));
+}
+
+// ---------------------------------------------------------------- monitor
+function buildStrip() {
+  const strip = $("#strip");
+  strip.innerHTML = state.frames.map((f, i) => {
+    const sev = state.alertSev[f.frame_id];
+    return `<span class="tk ${f.source === "video" ? "video" : ""} ${sev ? "alert" : ""}" data-i="${i}"${sev ? ` style="--sev: var(--${{ critical: "crit", high: "high", medium: "med", low: "low" }[sev] || "info"})"` : ""} title="${esc(hms(f.ts))} · ${esc(state.zones[f.zone]?.label || f.zone)}${sev ? " · " + sev + " alert" : ""}"></span>`;
+  }).join("");
+  strip.querySelectorAll(".tk").forEach((el) => (el.onclick = () => { stopPlay(); setFrame(+el.dataset.i, true); }));
+}
+
+function setFrame(i, scrollList) {
+  const f = state.frames[i];
+  if (!f) { $("#monCap").textContent = ""; return; }
+  state.cur = i;
+  const img = $("#monImg"), txt = $("#monText");
+  $("#screen").classList.toggle("text", !f.image_path);
+  if (f.image_path) {
+    txt.classList.add("hidden"); img.classList.remove("hidden");
+    const src = `/${f.image_path}`;
+    if (img.getAttribute("src") !== src) { img.classList.add("swap"); img.onload = () => img.classList.remove("swap"); img.src = src; }
+    img.alt = `Drone frame ${f.frame_id}: ${f.caption}`;
+  } else {
+    img.classList.add("hidden"); txt.classList.remove("hidden");
+    $("#monTextCap").textContent = f.caption;
+    const al = state.alertsByFrame[f.frame_id] || [];
+    $("#monTextDets").innerHTML = (f.detections || []).filter((d) => !d.fixture).map((d) =>
+      `<span class="chip ${d.obj_type}">${ico(OBJ_ICON[d.obj_type] || "box", 13)}${esc(d.label)}${d.action ? " · " + esc(d.action) : ""}</span>`).join("")
+      + al.map((a) => `<span class="chip alertchip">${esc(a.severity)} · ${esc(a.rule_id)}</span>`).join("");
+  }
+  const sc = parseScene(f);
+  const zl = state.zones[f.zone]?.label || f.zone;
+  $("#hudSource").innerHTML = `<span class="pill ${f.source === "video" ? "real" : "sim"}">${esc(SOURCE_LABEL[f.source] || f.source)}</span>${f.synthetic_note ? `<span class="pill mod">modified</span>` : ""}`;
+  $("#hudMode").textContent = `${f.camera_mode || f.mode || ""} · ${zl}`;
+  $("#hudTime").textContent = `${(f.ts || "").slice(0, 10)}  ${(f.ts || "").slice(11, 19)}`;
+  const door = (n, v) => v && v !== "unknown" ? `<span class="pill ${v === "closed" ? "" : "open"}">${n} door ${esc(v.replace("_", " "))}</span>` : "";
+  $("#hudScene").innerHTML = sc ? door("Left", sc.left_door) + door("Right", sc.right_door) : "";
+  const t = f.battery_pct, w = f.wind_mps;
+  $("#hudTele").innerHTML = `<span>${ico("alt", 12)}${Math.round(f.alt_m)} m</span><span class="${t <= 15 ? "bad" : t <= 25 ? "warn" : ""}">${ico("bat", 12)}${Math.round(t)}%</span><span class="${w >= 14 ? "bad" : w >= 10 ? "warn" : ""}">${ico("wind", 12)}${w.toFixed(1)}</span><span class="${f.gps_ok ? "" : "bad"}">${ico("gps", 12)}${f.gps_ok ? "GPS" : "NO GPS"}</span>`;
+  $("#monCap").innerHTML = `<span class="zone">${esc(zl)}</span>${esc(f.caption)}`;
+  $("#frameIdx").textContent = `${i + 1}/${state.frames.length}`;
+  document.querySelectorAll("#strip .tk.cur").forEach((el) => el.classList.remove("cur"));
+  $(`#strip .tk[data-i="${i}"]`)?.classList.add("cur");
+  document.querySelectorAll("#timeline .frame.cur").forEach((el) => el.classList.remove("cur"));
+  const row = $(`#frame-${f.frame_id}`);
+  if (row) {
+    row.classList.add("cur");
+    if (scrollList) { const box = $(".col-main"); box.scrollTo({ top: row.offsetTop - box.offsetTop - 60, behavior: "smooth" }); }
+  }
+}
+
+function stopPlay() {
+  clearInterval(state.timer); state.timer = null;
+  $("#monitor").classList.remove("playing");
+  $("#playBtn").innerHTML = ico("play", 16); $("#playBtn").setAttribute("aria-label", "Play feed");
+}
+function startPlay() {
+  if (!state.frames.length) return;
+  if (state.cur >= state.frames.length - 1) setFrame(0, true);
+  $("#monitor").classList.add("playing");
+  $("#playBtn").innerHTML = ico("pause", 16); $("#playBtn").setAttribute("aria-label", "Pause feed");
+  state.timer = setInterval(() => {
+    if (state.cur >= state.frames.length - 1) return stopPlay();
+    setFrame(state.cur + 1, true);
+  }, 1000);
+}
+$("#playBtn").onclick = () => (state.timer ? stopPlay() : startPlay());
+$("#prevBtn").onclick = () => { stopPlay(); setFrame(Math.max(0, state.cur - 1), true); };
+$("#nextBtn").onclick = () => { stopPlay(); setFrame(Math.min(state.frames.length - 1, state.cur + 1), true); };
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea, select, dialog")) return;
+  if (e.key === "ArrowRight") $("#nextBtn").click();
+  else if (e.key === "ArrowLeft") $("#prevBtn").click();
+});
+
 function jumpToFrame(id) {
   switchTab("timeline");
+  const i = state.frames.findIndex((f) => f.frame_id === id);
+  if (i >= 0) { stopPlay(); setFrame(i, false); }
   const el = $(`#frame-${id}`);
   if (!el) return;
   el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -123,20 +220,21 @@ function jumpToFrame(id) {
 }
 
 function renderLogs(logs) {
-  $("#logs").innerHTML = logs.map((l) => `<div><span class="k">[${l.kind}]</span>${esc(l.message)}</div>`).join("") || `<div class="empty">No log events</div>`;
+  $("#logs").innerHTML = logs.map((l) => `<div><span class="k ${esc(l.kind)}">${esc(l.kind)}</span><span>${esc(l.message)}</span></div>`).join("") || `<div class="empty">No log events</div>`;
 }
 
 function renderEntities(ents) {
-  const icon = { vehicle: "🚙", person: "🧍", animal: "🐕", object: "🎒" };
   const rank = { vehicle: 0, person: 1, animal: 2, object: 3 };
   const tracked = ents.filter((e) => !e.fixture)
     .sort((a, b) => rank[a.obj_type] - rank[b.obj_type] || a.first_seen.localeCompare(b.first_seen));
   const fixtures = ents.filter((e) => e.fixture);
+  const stCls = (st) => /inside/.test(st || "") ? "inside" : st === "present" ? "present" : "";
   const card = (e) => `
-    <div class="entity" data-eid="${e.entity_id}">
-      <div class="name">${icon[e.obj_type] || ""} ${esc(e.label[0].toUpperCase() + e.label.slice(1))} <span class="eid">${e.entity_id}</span></div>
-      <div class="visits"><span class="big">${e.visit_count}</span> visit${e.visit_count === 1 ? "" : "s"}: ${e.visits.map((v) => hm(v.start)).join(", ")}</div>
-      <div class="meta">${e.sightings} sightings · ${hm(e.first_seen)}–${hm(e.last_seen)}${e.status && e.status !== "present" ? ` · ${esc(e.status)}` : ""}${!e.fixture && e.ambiguous_matches ? ` · ⚠ ${e.ambiguous_matches} ambiguous match` : ""}</div>
+    <div class="entity ${e.obj_type}" data-eid="${e.entity_id}" title="Ask the agent for ${e.entity_id}'s history">
+      <div class="av">${ico(OBJ_ICON[e.obj_type] || "box", 18)}</div>
+      <div><div class="name">${esc(e.label[0].toUpperCase() + e.label.slice(1))} <span class="eid">${e.entity_id}</span></div>
+        <div class="meta">${e.visit_count} visit${e.visit_count === 1 ? "" : "s"} (${e.visits.map((v) => hm(v.start)).join(", ")}) · ${e.sightings} sightings${!e.fixture && e.ambiguous_matches ? ` · ${e.ambiguous_matches} ambiguous match` : ""}</div></div>
+      ${e.status ? `<span class="status ${stCls(e.status)}">${esc(e.status.replace(/_/g, " "))}</span>` : ""}
     </div>`;
   $("#entities").innerHTML = (tracked.map(card).join("") || `<div class="empty">No vehicles or people tracked</div>`)
     + (fixtures.length ? `<details class="fixtures"><summary>Background fixtures (${fixtures.length})</summary>
@@ -171,6 +269,7 @@ $("#queryForm").onsubmit = async (e) => {
     $("#queryMeta").textContent = `${frames.length} frames · GET /api/runs/${state.runId}/frames?${p}`;
   }
   $("#queryResults").innerHTML = frames.map(frameHTML).join("") || `<div class="empty">No matching frames</div>`;
+  bindFrames($("#queryResults"));
 };
 $("#searchForm").onsubmit = async (e) => {
   e.preventDefault();
@@ -179,6 +278,7 @@ $("#searchForm").onsubmit = async (e) => {
   const rows = await api(`/api/runs/${state.runId}/search?q=${encodeURIComponent(q)}`);
   $("#queryMeta").textContent = `${rows.length} frames ranked by BM25 (SQLite FTS5) for “${q}”`;
   $("#queryResults").innerHTML = rows.map(frameHTML).join("") || `<div class="empty">No matches</div>`;
+  bindFrames($("#queryResults"));
 };
 
 // ---------------------------------------------------------------- eval

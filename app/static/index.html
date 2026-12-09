@@ -4,87 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drone Security Analyst</title>
+<meta name="description" content="Security analyst agent for a docked drone: real footage, rule-based alerts, entity memory and a tool-calling Q&amp;A agent.">
+<meta name="theme-color" content="#0d0e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=6">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></g></symbol>
+  <symbol id="i-bat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M21.5 10.5v3" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></symbol>
+  <symbol id="i-gps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-alt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 20V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></g></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="6" r="2.8"/><path d="M6.5 21v-4.5a5.5 5.5 0 0 1 11 0V21"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></g></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/><circle cx="10" cy="5.5" r="1.7"/><circle cx="14" cy="5.5" r="1.7"/><path d="M12 11c-3 0-5.5 4-5.5 6.2 0 1.5 1.3 2.3 2.6 2.3 1.3 0 1.8-.6 2.9-.6s1.6.6 2.9.6c1.3 0 2.6-.8 2.6-2.3C17.5 15 15 11 12 11z"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5l12 7-12 7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#monitor">Skip to the feed</a>
+
 <header class="topbar">
   <div class="brand">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></g></svg>
+    <svg class="ico" width="22" height="22"><use href="#i-drone"/></svg>
     <span>Drone Security Analyst</span>
   </div>
   <nav id="runTabs" class="run-tabs" aria-label="Feeds"></nav>
   <div class="top-actions">
     <span id="llmBadge" class="badge"></span>
-    <button id="customBtn" class="btn">+ Custom feed</button>
+    <button id="customBtn" class="btn"><svg class="ico" width="14" height="14"><use href="#i-plus"/></svg>Custom feed</button>
   </div>
 </header>
 
 <main>
-  <section class="summary card">
-    <div class="summary-head">
-      <span class="eyebrow" id="runSource"></span>
-      <h1 id="runName">Loading…</h1>
-      <p id="runDesc" class="muted"></p>
+  <div class="layout">
+  <div class="left">
+    <div class="monitor" id="monitor" tabindex="-1">
+      <div class="screen" id="screen">
+        <img id="monImg" alt="">
+        <div class="textframe hidden" id="monText"><span class="tf-tag">Simulated text frame · no image</span><p id="monTextCap"></p><div class="tf-dets" id="monTextDets"></div></div>
+        <div class="hud hud-tl"><span class="live-dot"></span><span id="hudSource"></span><span id="hudMode" class="hud-dim"></span></div>
+        <div class="hud hud-tr mono" id="hudTime"></div>
+        <div class="hud hud-bl" id="hudScene"></div>
+        <div class="hud hud-br mono" id="hudTele"></div>
+        <div class="reticle" aria-hidden="true"></div>
+      </div>
+      <div class="transport">
+        <button class="icon-btn" id="prevBtn" aria-label="Previous frame"><svg class="ico" width="16" height="16"><use href="#i-prev"/></svg></button>
+        <button class="icon-btn play" id="playBtn" aria-label="Play feed"><svg class="ico" width="16" height="16"><use href="#i-play"/></svg></button>
+        <button class="icon-btn" id="nextBtn" aria-label="Next frame"><svg class="ico" width="16" height="16"><use href="#i-next"/></svg></button>
+        <div class="strip" id="strip" role="group" aria-label="Frames and alerts across the feed"></div>
+        <span class="mono small muted" id="frameIdx"></span>
+      </div>
+      <p class="mon-cap" id="monCap"></p>
     </div>
-    <div class="summary-line">
-      <span id="summarySrc" class="pill"></span>
-      <p id="summaryText"></p>
-    </div>
-    <div class="kpis" id="kpis"></div>
-  </section>
-
-  <div class="grid">
-    <section class="card col-alerts">
-      <div class="card-head"><h2>Alerts</h2><span class="muted small" id="alertCount"></span></div>
-      <div id="alerts" class="alerts"></div>
-    </section>
-
-    <section class="card col-main">
+    <section class="panel col-main">
       <div class="tabs" role="tablist">
         <button class="tab active" data-tab="timeline">Timeline</button>
-        <button class="tab" data-tab="logs">Logs</button>
+        <button class="tab" data-tab="logs">Event log</button>
         <button class="tab" data-tab="query">Query index</button>
         <button class="tab" data-tab="eval">Evaluation</button>
       </div>
       <div class="tab-body" id="tab-timeline"><div id="timeline" class="timeline"></div></div>
-      <div class="tab-body hidden" id="tab-logs"><div id="logs" class="logs mono"></div></div>
+      <div class="tab-body hidden" id="tab-logs"><div id="logs" class="logs"></div></div>
       <div class="tab-body hidden" id="tab-query">
         <form id="queryForm" class="query-form">
           <label>Object<select name="obj_type"><option value="">any</option><option>vehicle</option><option>person</option><option>animal</option><option>object</option></select></label>
-          <label>Subtype<input name="subtype" placeholder="truck, van, bag…"></label>
+          <label>Subtype<input name="subtype" placeholder="truck, van, bag"></label>
           <label>Colour<input name="color" placeholder="blue"></label>
           <label>From<input name="start" placeholder="HH:MM"></label>
           <label>To<input name="end" placeholder="HH:MM"></label>
           <button class="btn primary" type="submit">Run query</button>
         </form>
         <form id="searchForm" class="search-form">
-          <input name="q" placeholder="Full-text search over captions, e.g. carrying box, fence, bag">
+          <input name="q" aria-label="Full-text search" placeholder="Full-text search over captions, e.g. carrying box, fence, bag">
           <button class="btn" type="submit">Search</button>
         </form>
-        <div id="queryMeta" class="muted small"></div>
+        <div id="queryMeta" class="muted small mono"></div>
         <div id="queryResults" class="timeline"></div>
       </div>
       <div class="tab-body hidden" id="tab-eval"><div id="evalBox"></div></div>
     </section>
+  </div>
 
-    <aside class="col-side">
-      <section class="card">
-        <div class="card-head"><h2>Tracked entities</h2><span class="muted small">memory across the whole feed</span></div>
+  <div class="right">
+    <div class="brief">
+      <span class="eyebrow" id="runSource"></span>
+      <h1 id="runName">Loading…</h1>
+      <p id="runDesc" class="muted"></p>
+      <div class="summary-line">
+        <span id="summarySrc" class="tag"></span>
+        <p id="summaryText"></p>
+      </div>
+      <dl class="stats" id="kpis"></dl>
+      <section class="col-alerts" aria-labelledby="alertsH">
+        <div class="panel-head"><h2 id="alertsH">Alerts</h2><span class="muted small" id="alertCount"></span></div>
+        <div id="alerts" class="alerts"></div>
+      </section>
+    </div>
+      <section class="panel ents">
+        <div class="panel-head"><h2>Tracked entities</h2><span class="muted small">memory across the whole feed</span></div>
         <div id="entities" class="entities"></div>
       </section>
-      <section class="card chat">
-        <div class="card-head"><h2>Ask the agent</h2><span class="muted small">tool calls over the index</span></div>
+      <section class="panel chat">
+        <div class="panel-head"><h2>Ask the agent</h2><span class="muted small">tool calls over the index</span></div>
         <div id="chatLog" class="chat-log"></div>
         <div class="suggest" id="suggest"></div>
         <form id="chatForm" class="chat-form">
-          <input id="chatInput" placeholder="What objects were in the video?" autocomplete="off">
-          <button class="btn primary" type="submit">Ask</button>
+          <input id="chatInput" aria-label="Question for the agent" placeholder="What objects were in the video?" autocomplete="off">
+          <button class="btn primary" type="submit" aria-label="Ask"><svg class="ico" width="16" height="16"><use href="#i-send"/></svg></button>
         </form>
       </section>
-    </aside>
   </div>
+</div>
 </main>
 
 <dialog id="customDlg">
@@ -93,7 +133,7 @@
     <p class="muted small">One frame per line: <code>HH:MM | zone | description | telemetry overrides</code>.
       Zones: <span id="zoneList"></span>. Overrides e.g. <code>battery_pct=12,wind_mps=15,gps_ok=false</code>.</p>
     <div class="dlg-row"><label>Start from<select id="scenarioPick"></select></label></div>
-    <textarea id="customScript" rows="12" spellcheck="false"></textarea>
+    <textarea id="customScript" rows="12" spellcheck="false" aria-label="Feed script"></textarea>
     <div class="dlg-actions">
       <span id="customErr" class="err"></span>
       <button class="btn" value="cancel">Cancel</button>
@@ -102,6 +142,6 @@
   </form>
 </dialog>
 
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=6"></script>
 </body>
 </html>
