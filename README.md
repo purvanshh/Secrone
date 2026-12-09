@@ -28,7 +28,7 @@ recommendations, indexes every frame in SQLite, and answers follow-up questions 
         (visits, dwell)  decide alerts        recommendation          frames/detections/
                                               (template fallback)     entities/alerts/logs
                                                                           │
-                                         agent.py  Q&A agent: LLM + 7 tools (function calling)
+                                         agent.py  Q&A agent: LLM + 8 tools (function calling)
                                          app/      FastAPI + dashboard
 ```
 
@@ -36,7 +36,7 @@ recommendations, indexes every frame in SQLite, and answers follow-up questions 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/uvicorn app.main:app --reload --port 8000      # http://localhost:8000
-.venv/bin/python -m pytest -q                              # 27 behaviour tests, no API key needed
+.venv/bin/python -m pytest -q                              # 39 behaviour tests, no API key needed
 .venv/bin/python scripts/run_eval.py                       # alert precision / recall
 ```
 With no API key, everything still works: recommendations come from playbook templates and

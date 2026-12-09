@@ -1,0 +1,543 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Drone Security Analyst Agent: report</title>
+<style>
+@page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+:root { color-scheme: light; }
+body { font: 9.3pt/1.38 "Helvetica Neue", Arial, sans-serif; color: #1b1f24; background: #fff; max-width: 820px; margin: 24px auto; padding: 0 16px; }
+h1 { font-size: 19pt; margin: 0 0 2px; } h2 { font-size: 12.5pt; margin: 16px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #d8dee4; }
+p, li { margin: 4px 0; } ul { padding-left: 18px; margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 8px; font-size: 8.8pt; }
+th, td { border: 1px solid #d0d7de; padding: 3px 6px; text-align: left; vertical-align: top; }
+th { background: #f3f5f7; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; padding: 6px 8px; font-size: 8pt; line-height: 1.35; white-space: pre-wrap; }
+code { font-size: 8.6pt; }
+.figs { display: flex; gap: 14px; align-items: flex-start; justify-content: center; margin: 6px 0 2px; }
+.figs img { height: 150mm; width: auto; max-width: 56%; }
+em { color: #57606a; }
+@media print {
+  body { margin: 0; max-width: none; padding: 0; }
+  h2 { break-after: avoid; } .figs, pre, tr { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style></head><body>
+<h1>Drone Security Analyst Agent</h1>
+<p>[MY NAME] · FlytBase Agentic AI take-home</p>
+<p><strong>Live app:</strong> https://purvanshh-secrone.hf.space [VERIFY] · <strong>Video walkthrough:</strong> [VIDEO URL]</p>
+<h2>1. Summary</h2>
+<p>I built an agent that watches a property through a docked drone. It takes in telemetry and video frames one at a
+time, tracks vehicles and people across the whole feed, raises rule-based security and safety alerts with
+AI-written recommendations, indexes every frame in SQLite, and answers follow-up questions by calling tools over
+that index.</p>
+<p>The perception layer was tested on one real drone clip: 34 frames, 1 per second, of a light blue sedan driven into
+a garage.<!-- src: docs/evidence/clip_probe.txt, data/eval/labels.csv --> Everything else (a 24-hour day around
+that clip, telemetry, faults) is simulated, and the app labels every frame "Real video" or "Simulated".</p>
+<p>Headline results (one clip, one vehicle, one person, so treat these as a demonstration, not a benchmark):</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Car presence / car location (incl. "presumed inside garage" when out of view), v2 prompt</td>
+<td>34/34 and 34/34 frames<!-- src: data/eval/results_real.md table 3 --></td>
+</tr>
+<tr>
+<td>Left garage door state, v2 without / with previous-frame context</td>
+<td>29/34 / 31/34 frames<!-- src: data/eval/results_real.md table 3 --></td>
+</tr>
+<tr>
+<td>Distinct vehicle and person entities on the real clip after fixes (correct: 1 each), on this clip, with fixes designed on this clip</td>
+<td>1 and 1<!-- src: data/eval/results_real.md table 2 --></td>
+</tr>
+<tr>
+<td>Simulated alert scenarios, written alongside the rules: precision / recall</td>
+<td>0.933 / 1.0 (14 TP, 1 FP, 0 FN)<!-- src: docs/evidence/sim_eval.json --></td>
+</tr>
+<tr>
+<td>Real-clip car linked to a simulated exit at 18:30, with the stay recorded (a single constructed case)</td>
+<td>269.6 min inside the left garage<!-- src: docs/evidence/scenario_outputs.md --></td>
+</tr>
+<tr>
+<td>False-premise questions answered "that did not happen" (after the tool-level fix)</td>
+<td>3 of 3 (2 were used to develop the fix, 1 unseen)<!-- src: docs/evidence/qa_transcript.md Run D --></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Feature spec</h2>
+<p><strong>Value to a property owner.</strong> A drone patrol produces hours of footage nobody watches. The owner needs three
+things from it: to be told immediately when something needs action, to be able to ask "what happened" in plain
+language, and to trust that a quiet log means a quiet property rather than a blind camera.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>How it is verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1. Alerts are decided by explicit rules, never by the language model, and each comes with a recommendation limited to actions a human operator can take (review footage, dispatch a guard, contact the owner, check the allowlist); the app has no drone-control integration.</td>
+<td>13 rules with thresholds in config<!-- src: drone_agent/rules.py, drone_agent/config.py -->; scenario tests and the simulated alert eval<!-- src: docs/evidence/sim_eval.json, docs/evidence/pytest_output.txt -->; recommendation prompt restricted to a capability list<!-- src: drone_agent/explain.py --></td>
+</tr>
+<tr>
+<td>R2. The agent keeps context across the whole feed: the same vehicle is recognised later, and a car that drives into a garage is "presumed inside", not "departed".</td>
+<td>Hand-labelled real clip (car location 34/34)<!-- src: data/eval/results_real.md -->; full-day test of the 18:30 cross-link<!-- src: tests/test_real_and_day.py --></td>
+</tr>
+<tr>
+<td>R3. The agent knows what it did not see: absence is inferred only for zones in view, a frozen feed raises a safety alert, and old observations are reported with their age.</td>
+<td>Frozen-feed test<!-- src: tests/test_real_and_day.py -->; live Q&amp;A answer reporting a 9 h 54 min old door observation<!-- src: docs/evidence/qa_transcript.md Run B Q6 --></td>
+</tr>
+</tbody>
+</table>
+<h2>3. Architecture and indexing</h2>
+<p>Main design decisions:</p>
+<ul>
+<li><strong>Rules decide, the LLM explains.</strong> A model should never be what silently drops an intrusion alert. Thresholds
+  live in config (loitering at 3 minutes, after-hours 22:00 to 06:00); the LLM writes the recommendation after a
+  rule fires.<!-- src: drone_agent/config.py --></li>
+<li><strong>Two interchangeable perception paths.</strong> Real frames go through a vision model with a strict JSON schema,
+  simulated text frames through a deterministic parser; both produce the same <code>FrameEvent</code>.<!-- src: drone_agent/schema.py --></li>
+<li><strong>Entity memory with object permanence.</strong> Detections are matched to entities by attributes, recency and zone;
+  people are matched by continuity first because clothing colour drifts frame to frame. A vehicle that vanishes
+  at a garage doorway is presumed inside from its last-seen time.<!-- src: drone_agent/entities.py --></li>
+<li><strong>Scene memory.</strong> Planters, barrels and a box by the wall are fixtures from a per-site inventory plus the first
+  patrol frames; only non-fixture objects that persist for 3 s can raise an unattended-object alert.<!-- src: drone_agent/scene.py, drone_agent/sites/garage_yard.json --></li>
+<li><strong>Knowing what it can see.</strong> Absence is only inferred for zones in the camera's view, so a close-up of one
+  doorway cannot mark the rest of the yard as empty. Identical consecutive frame hashes mean a frozen feed: entity
+  updates pause and a safety alert fires.<!-- src: drone_agent/pipeline.py --></li>
+<li><strong>Tool-calling Q&amp;A over an index, not a long prompt.</strong> The agent pulls only the slice it needs, and checks such
+  as "did this event happen?" live in the tools, not the prompt (section 8).<!-- src: drone_agent/agent.py --></li>
+<li><strong>Precompute and cache.</strong> Captions, recommendations and summaries are computed offline, so the deployed app
+  makes zero model calls at boot. A daily cap of 40 counts one per chat question (each question makes 2 or 3
+  model calls) and one per live recommendation or summary on custom feeds.<!-- src: drone_agent/config.py, docs/evidence/scenario_outputs.md (0 live calls) --></li>
+</ul>
+<div class="figs"><img alt="Architecture" src="diagrams/architecture.png"><img alt="Per-frame decision flow" src="diagrams/alert_flow.png"></div>
+<p><em>Figure 1 (left): components. Figure 2 (right): what happens to each frame.</em><!-- src: docs/diagrams/architecture.mmd, docs/diagrams/alert_flow.mmd --></p>
+<p><strong>Index.</strong> SQLite with an FTS5 full-text table.<!-- src: drone_agent/index.py --></p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Holds</th>
+<th>Example query it serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frames</td>
+<td>time, zone, telemetry, caption, source, camera mode, door states</td>
+<td>"what happened between 00:00 and 01:00"</td>
+</tr>
+<tr>
+<td>detections</td>
+<td>one row per object per frame, linked to an entity</td>
+<td>"show all vehicle events" (collapsed into spans)</td>
+</tr>
+<tr>
+<td>entities</td>
+<td>tracked vehicles and people, visits, presumed stays, fixture flag</td>
+<td>"how long was the sedan inside"</td>
+</tr>
+<tr>
+<td>alerts, logs</td>
+<td>rule outputs with recommendations; event log</td>
+<td>"any drone safety issues", "was there a feed freeze"</td>
+</tr>
+<tr>
+<td>frames_fts</td>
+<td>captions and labels, BM25 ranked</td>
+<td>free-text search ("bag", "keypad")</td>
+</tr>
+</tbody>
+</table>
+<p>The agent has 8 tools over these tables, including <code>get_current_state</code>, which reports door states and entity
+status as of a time together with each observation's age.<!-- src: drone_agent/agent.py OPENAI_TOOLS --></p>
+<h2>4. Data and assumptions: what is real and what is simulated</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Real or simulated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Video clip: 3840x2160, 34.117417 s, 23.976 fps, a static top-down shot of a yard, then a zoom onto the open left doorway<!-- src: docs/evidence/clip_probe.txt, PROCESS.md #2, #3 --></td>
+<td><strong>Real.</strong> Source: Pexels, [CLIP URL], by [CREATOR], Pexels licence [VERIFY]</td>
+</tr>
+<tr>
+<td>Frame captions and detections for that clip</td>
+<td><strong>Real model output</strong> (gpt-5.4-mini on real frames), frozen per prompt version<!-- src: data/eval/runs/*/raw_vlm.json --></td>
+</tr>
+<tr>
+<td>Clock time of the clip (14:00)</td>
+<td><strong>Assigned.</strong> The capture time is unknown.<!-- src: drone_agent/replays.py --></td>
+</tr>
+<tr>
+<td>All telemetry (position, battery, wind, GPS, camera view), including during the real clip</td>
+<td><strong>Simulated</strong><!-- src: drone_agent/telemetry.py, docs/evidence/run_descriptions.md --></td>
+</tr>
+<tr>
+<td>The 24-hour day: 49 simulated text frames (including the 18:30 "sedan exits the left garage" frame) plus the 34 real frames at 14:00<!-- src: docs/evidence/run_descriptions.md --></td>
+<td><strong>Simulated</strong> except the 34 real frames</td>
+</tr>
+<tr>
+<td>02:00 replays; frozen feed (one frame repeated for 10 s)</td>
+<td><strong>Real frames, modified</strong> (re-timed or repeated); every such frame is marked "modified"</td>
+</tr>
+<tr>
+<td>Six scripted scenarios (loiterer, fence breach, drone safety, and others)</td>
+<td><strong>Simulated</strong> text frames with expected alerts written in advance<!-- src: drone_agent/scenarios.py --></td>
+</tr>
+</tbody>
+</table>
+<p>Assumptions: the site has two roll-up garage doors described in a site file; the fixture inventory comes from my
+list and from viewing frames of the same clip (no physical survey); the known-vehicles allowlist contains the light
+blue sedan as a demo assumption and matches on body type and colour, because the system cannot read plates.<!-- src: drone_agent/sites/garage_yard.json --></p>
+<p>The MVP was built on 2026-12-07 in an earlier session that PROCESS.md does not cover; my first prompt and plan
+are in <code>docs/process/01_first_prompt.md</code>.<!-- src: docs/process/01_first_prompt.md, README.md --></p>
+<p>[MY NOTE: what you thought before prompting, in your own words (the planning notes are summarised in 01_first_prompt.md)]</p>
+<h2>5. Tool choices and why</h2>
+<ul>
+<li><strong>Vision and language model: <code>gpt-5.4-mini-2026-03-17</code>.</strong> I first planned on Anthropic models, then switched to
+  OpenAI for budget. I had the agent read the exact model ID from the models endpoint rather than guess it, and
+  pinned the dated snapshot so cached results stay tied to one model.<!-- src: PROCESS.md #7, drone_agent/config.py --></li>
+<li><strong>Structured output with a strict JSON schema and enums</strong> (colours, body types, actions, door states, landmark
+  positions), so downstream code receives values it understands; make and model are dropped below 0.8 confidence.<!-- src: drone_agent/video.py, drone_agent/config.py --></li>
+<li><strong>A general vision model instead of a detector.</strong> I used a general vision model because it returns colour,
+  action and door state in one call. I did not compare it with a detector.</li>
+<li><strong>SQLite with FTS5</strong>: no separate service, ships inside the container, and the queries are plain SQL; the same
+  schema maps to Postgres for larger deployments (not tested).<!-- src: drone_agent/index.py --></li>
+<li><strong>Chat Completions with function calling</strong>, tool loop with reasoning turned off, because this model rejects
+  function tools combined with reasoning on that endpoint. I did not try the Responses API.<!-- src: PROCESS.md #18 --></li>
+<li><strong>FastAPI and a plain JavaScript dashboard, Docker on Hugging Face Spaces.</strong><!-- src: Dockerfile, README.md --></li>
+</ul>
+<h2>6. Testing and evaluation</h2>
+<p><strong>Hand labels.</strong> I labelled all 34 sampled frames myself (car present, car location, person present, each door's
+state). The prompt was frozen before I labelled, and labels were never prefilled from model output.<!-- src: data/eval/LABELS.md, PROCESS.md #8, #12 --></p>
+<p><strong>Three perception runs</strong>, replayed through the same pipeline: v1 (first prompt), v2 (scene-aware prompt) and v2
+with the previous frame's summary passed in.<!-- src: data/eval/results_real.md --></p>
+<table>
+<thead>
+<tr>
+<th>Metric (34 frames)</th>
+<th>v1</th>
+<th>v2</th>
+<th>v2 + context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>car_present</td>
+<td>33/34</td>
+<td>34/34</td>
+<td>34/34</td>
+</tr>
+<tr>
+<td>car_location</td>
+<td>not in v1 schema</td>
+<td>34/34</td>
+<td>34/34</td>
+</tr>
+<tr>
+<td>person_present</td>
+<td>33/34</td>
+<td>33/34</td>
+<td>34/34</td>
+</tr>
+<tr>
+<td>left_door_state</td>
+<td>not in v1 schema</td>
+<td>29/34</td>
+<td>31/34</td>
+</tr>
+<tr>
+<td>right_door_state</td>
+<td>not in v1 schema</td>
+<td>32/34</td>
+<td>32/34</td>
+</tr>
+<tr>
+<td>person entities, before / after pipeline fixes (correct: 1; on this clip, with fixes designed on this clip)</td>
+<td>3 / 1</td>
+<td>3 / 1</td>
+<td>2 / 1</td>
+</tr>
+<tr>
+<td>fixture false alarms, before / after</td>
+<td>1 / 0</td>
+<td>0 / 0</td>
+<td>1 / 0</td>
+</tr>
+<tr>
+<td>missing-fixture false logs, before / after</td>
+<td>5 / 5</td>
+<td>5 / 2</td>
+<td>1 / 0</td>
+</tr>
+</tbody>
+</table>
+<!-- src: data/eval/results_real.md tables 1 to 3 -->
+
+<p>How to read this honestly:</p>
+<ul>
+<li><strong>Before and after.</strong> The pipeline fixes (person continuity, fixtures valid in the zoom view) were made after
+  seeing the first evaluation, on the same clip, so I report both. The prompt did not change.<!-- src: PROCESS.md #14, #15 --></li>
+<li><strong>Label change.</strong> I changed these labels after seeing the first evaluation: frames 29 to 34, right door, from
+  "unknown" to "closed". That alone moved right_door from 30/34 to 32/34, and the effect is shown separately in
+  results_real.md.<!-- src: data/eval/results_real.md tables 2 and 3 --></li>
+<li><strong>No held-out set.</strong> The prompt, site file and fixture list were developed on the clip I evaluate on.</li>
+<li><strong>Small differences are not meaningful.</strong> v2 with context beats v2 by 1 to 2 frames out of 34; that is not a
+  statistically meaningful difference on one clip.</li>
+<li><strong>Remaining errors.</strong> Both v2 runs see each left-door change 1 to 2 frames late (frames 12, 13 and 15); v2
+  without context also misses left-door frames 23 and 26. The two right-door misses are frames 33 and 34. In
+  frames 32 to 34 the right door is partly visible as a thin strip at the right edge. My labels say "closed"
+  because LABELS.md says "unknown when out of frame" and the door is not fully out of frame; the model answered
+  "unknown" because only a sliver is visible. LABELS.md's own example (the right door during the zoom) points
+  the other way, so the label rule is ambiguous for this case.<!-- src: data/eval/eval_after_fixes/wrong_frames.txt, data/eval/LABELS.md --></li>
+</ul>
+<p><strong>Simulated alert scenarios.</strong> Six scripted scenarios with expected alerts: 14 true positives, 1 false positive,
+0 misses (precision 0.933, recall 1.0). The false positive is <code>REPEAT_VEHICLE</code> at 16:00 in a scenario built to show
+a known limitation: a third white sedan arrives and attribute matching merges it with an earlier one.<!-- src: docs/evidence/sim_eval.json, drone_agent/scenarios.py --></p>
+<p><strong>Automated tests.</strong> 39 behaviour tests, no API key needed, including truck logged correctly, alert at midnight,
+the full day's four expected alerts, the 18:30 cross-link, object permanence, allowlist replay, frozen feed raised
+and cleared (detection only catches byte-identical frames), and a check that the frozen prompt has not changed.<!-- src: docs/evidence/pytest_output.txt, tests/ --></p>
+<p><strong>Questions the agent had not seen.</strong> After fixing the agent's tools on 8 test questions, I asked 3 new ones. Two
+were correct; one ("What did the drone do when the feed froze?" on a day with no freeze) made one up by merging it
+with a GPS loss. Section 8 covers the fix.<!-- src: docs/evidence/qa_transcript.md Run B, PROCESS.md #21 --></p>
+<h2>7. Results</h2>
+<p><strong>Real clip, as logged by the pipeline</strong> (dashboard default run; excerpt, full log in the evidence file):<!-- src: docs/evidence/scenario_outputs.md --></p>
+<pre><code>14:00:00 Light blue sedan first seen at garage yard, 14:00 (already present when the video started);
+         known vehicle on the allowlist, so logged with no alert.
+14:00:05 Person spotted at garage yard, 14:00:05, getting out of a vehicle.
+14:00:14 Left garage door changed from closed to partially open, 14:00:13.
+14:00:16 Left garage door changed from partially open to open, 14:00:15.
+14:00:25 Light blue sedan entering the left garage, 14:00:25.
+14:00:27 Light blue sedan out of view, presumed inside left garage (last seen 14:00:26 at left garage doorway); [...]
+</code></pre>
+<p><strong>AI summary of the clip</strong> (built from the event log and final entity states, not from captions):
+"A person got out of the allowlisted light blue sedan and opened the left garage door; the sedan then entered and is
+presumed inside the left garage, and no alert was raised."<!-- src: docs/evidence/scenario_outputs.md --></p>
+<p><strong>Context across the day.</strong> In the simulated day, a simulated text frame at 18:30 reads "Light blue sedan exiting
+the left garage". Entity memory links it to the car from the real clip: "same vehicle last seen 14:00:26, presumed
+inside left garage for 4 h 29 min", and the entity record stores the stay as 269.6 minutes.<!-- src: docs/evidence/scenario_outputs.md, tests/test_real_and_day.py --></p>
+<p><strong>Alerts with recommendations</strong> (simulated day):<!-- src: docs/evidence/scenario_outputs.md --></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Alert (rule decides)</th>
+<th>Recommendation (LLM writes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:04</td>
+<td>LOITERING, high: "Person loitering at main gate, 00:04 (3 min)."</td>
+<td>"Dispatch a guard to the main gate now and keep the drone on station overhead. The person has remained there for 3 minutes after hours and is looking at the keypad, so immediate visual verification and deterrence are warranted."</td>
+</tr>
+<tr>
+<td>21:40</td>
+<td>GPS_LOSS, critical</td>
+<td>"Command the drone to hold position now, and if GPS does not recover within 30 seconds, return it to dock; GPS loss near the north perimeter creates an immediate safety risk."</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Same frames, different context.</strong> Replaying the identical real frames (identical vision output, checked by hash)
+at 14:00 with the sedan on the allowlist gives no alerts; re-timed to 02:00 with the allowlist off gives
+AFTER_HOURS_VEHICLE and AFTER_HOURS_PERSON; a control at 02:00 with the allowlist on keeps only the person alert.
+<strong>Frozen feed:</strong> "Feed frozen since 14:00:25 (3 s of identical frames): observations unreliable." followed by
+"Feed recovered at 14:00:36 after 10 s frozen".<!-- src: docs/evidence/scenario_outputs.md --></p>
+<p><strong>Q&amp;A</strong> (live, full simulated day):<!-- src: docs/evidence/qa_transcript.md --></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer (verbatim, abridged only where marked)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Were there any safety issues with the drone today?</td>
+<td>"Yes. Two safety issues were recorded today: at 10:08 the drone battery was low at 24% near perimeter_east, and at 21:40 there was a critical GPS loss near the north perimeter fence."</td>
+</tr>
+<tr>
+<td>When did the red pickup truck arrive at the main gate? (it never did)</td>
+<td>"No red pickup truck was recorded in this run, so there was no arrival time at the main gate."</td>
+</tr>
+</tbody>
+</table>
+<h2>8. What went wrong and what I changed</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>How it was found</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>My description of the clip was wrong (car already parked, left door not right, camera moves)</td>
+<td>The agent compared frames to my spec before any model call<!-- src: PROCESS.md #2 --></td>
+<td>Facts corrected everywhere before Phase 2</td>
+</tr>
+<tr>
+<td>The model labelled every planter and barrel "unattended"; the old rule would have inferred an alert from that</td>
+<td>3-frame smoke test<!-- src: PROCESS.md #9, #10 --></td>
+<td>Deterministic fixture baseline and 3 s persistence in code, not prompt wording</td>
+</tr>
+<tr>
+<td>One person split into 3 entities by clothing-colour drift</td>
+<td>First evaluation<!-- src: PROCESS.md #14 --></td>
+<td>Person matching by continuity first; result 1 entity in all runs</td>
+</tr>
+<tr>
+<td>Live agent failed on every question</td>
+<td>First live run; a fake-client test could not catch a vendor API incompatibility<!-- src: PROCESS.md #18 --></td>
+<td>Tool loop with reasoning off; "offline mode" shown in the UI when the fallback answers</td>
+</tr>
+<tr>
+<td>Summary said the car "ended inside the garage" after it had left</td>
+<td>Reading the regenerated summary<!-- src: PROCESS.md #19 --></td>
+<td>Explicit end state per entity in the summary input</td>
+</tr>
+<tr>
+<td>Agent invented a freeze that never happened</td>
+<td>Questions it had not seen<!-- src: PROCESS.md #21 --></td>
+<td>A prompt rule did not fix it; moving the check into the tools ("No FEED_FROZEN alerts in this run.") did</td>
+</tr>
+<tr>
+<td>Deployed page made correct output look like false alarms</td>
+<td>Reviewing the live page as a reviewer would<!-- src: PROCESS.md #22 --></td>
+<td>Fixtures shown as grey background chips; vehicles and people first</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Scaling (measured numbers first, then proposals)</h2>
+<p>Measured on the real clip:<!-- src: data/eval/runs/*/meta.json, docs/evidence/run_v2ctx.log, docs/evidence/precompute.out, docs/evidence/qa_transcript.md --></p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VLM calls per frame</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Input tokens per frame, v1 prompt</td>
+<td>72,930 / 34 = 2,145</td>
+</tr>
+<tr>
+<td>Input tokens per frame, v2 prompt</td>
+<td>97,886 / 34 = 2,879</td>
+</tr>
+<tr>
+<td>Output tokens, v2 run (34 frames)</td>
+<td>18,321</td>
+</tr>
+<tr>
+<td>v2 + context run: new calls, input, output</td>
+<td>33, 97,552, 16,920 (frame 1 shared with v2)</td>
+</tr>
+<tr>
+<td>Recommendations and summaries for all 12 dashboard runs (first fill)</td>
+<td>34 calls, 10,840 input, 2,492 output tokens</td>
+</tr>
+<tr>
+<td>Q&amp;A agent, per question (8 questions, Run A)</td>
+<td>2 or 3 model calls, 2,211 to 5,373 input tokens</td>
+</tr>
+</tbody>
+</table>
+<p>Cost is not stated in dollars. To compute it: cost = input tokens × [PRICE PER INPUT TOKEN] + output tokens ×
+[PRICE PER OUTPUT TOKEN]. As arithmetic on the measured v2 rate (not a measurement), a 1 fps feed running 24 hours
+is 86,400 frames, so 86,400 × 2,879 = 248,745,600 input tokens per drone per day if every frame were sent.</p>
+<p>The previous-frame context mode must run frames in order (each call needs the last output), so it cannot be
+parallelised; the no-context mode can.<!-- src: drone_agent/video.py describe_all --> I did not measure wall-clock
+time for either. [VERIFY if you want a timing number: none is recorded]</p>
+<p>Proposals (not built or measured): call the VLM only when a cheap change detector fires; keep Q&amp;A on tools so
+prompt size stays flat; move the index to Postgres partitioned by site and day, with per-drone workers.</p>
+<h2>10. AI tool usage</h2>
+<p>I built this with Claude Code in the terminal. Separately, I used a Claude chat for planning and for reviewing each
+of the agent's reports before deciding the next step. Several decisions, including dropping a video-only scoping in
+favour of rules that never branch on frame source, defining <code>fixture_census</code> as a property of the observation, and
+moving the premise check into the tools, were reached in that discussion. PROCESS.md records 22 moments with who
+did what; these are the ones I would point to:<!-- src: PROCESS.md --></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Moment</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A six-phase plan with a mandatory stop after each phase</td>
+<td>My plan<!-- src: PROCESS.md #1 --></td>
+</tr>
+<tr>
+<td>2</td>
+<td>The agent caught three errors in my description of the clip before any model call</td>
+<td>Agent's catch, my confirmation<!-- src: PROCESS.md #2 --></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Model ID read from the API, not guessed; dated snapshot pinned</td>
+<td>My rule; the agent chose the snapshot<!-- src: PROCESS.md #7 --></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Fixture false alarms solved in code, not by prompt wording; then no rule may branch on frame source</td>
+<td>Agent's finding; decision reached in the planning chat<!-- src: PROCESS.md #10 --></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Prompt frozen before I labelled, with the no-held-out-set bias stated</td>
+<td>My decision<!-- src: PROCESS.md #12 --></td>
+</tr>
+<tr>
+<td>13</td>
+<td>The agent caught and corrected its own invented "site walk-through" claim</td>
+<td>Agent<!-- src: PROCESS.md #13 --></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Before and after reported; the agent noticed my label edit and separated its effect</td>
+<td>My decision, agent's catch<!-- src: PROCESS.md #15 --></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Premise check moved from the prompt into the tools after unseen questions exposed a fabrication</td>
+<td>Reached in the planning chat; agent implemented<!-- src: PROCESS.md #21 --></td>
+</tr>
+</tbody>
+</table>
+<p>[MY NOTE: your own understanding of decision 10 (why rules must not branch on source)]</p>
+<p>[MY NOTE: your own understanding of the fixture_census framing (PROCESS.md #16)]</p>
+<p>[MY NOTE: your own understanding of decision 21 (why the check belongs in the tool)]</p>
+<h2>11. New tools I learned</h2>
+<p>[MY NOTE: which tools were new to you and how you learned them]</p>
+<h2>12. Limitations and next steps</h2>
+<p>Limitations:</p>
+<ul>
+<li>One real clip with one vehicle and one person. Accuracy numbers describe this clip only.</li>
+<li>Prompt, site file and fixture inventory were developed on the evaluation clip; no held-out set.</li>
+<li>Pipeline fixes were made after seeing the first evaluation; I report before and after.</li>
+<li>Door changes are seen 1 to 2 frames late; "unknown" door states are expected when a door is out of frame.</li>
+<li>Look-alike vehicles can be merged by attribute matching (the one simulated false positive); the allowlist matches
+  body type and colour and cannot read plates.</li>
+<li>Telemetry is simulated throughout; the clip's capture time is unknown.</li>
+<li>The agent still rounds one duration (269.6 min reported as 270) despite an exact-times rule.<!-- src: docs/evidence/qa_transcript.md Run B Q3 --></li>
+</ul>
+<p>[MY NOTE: what you would do with two more weeks]</p>
+</body></html>
