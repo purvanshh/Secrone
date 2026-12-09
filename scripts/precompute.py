@@ -20,3 +20,5 @@ for r in idx.runs():
     print(f"{r['run_id']:22s} summary[{r['summary_source']}]: {r['summary']}")
     for a in idx.alerts(r["run_id"]):
         print(f"   {a['rule_id']:20s} [{a['recommendation_source']}] {a['recommendation']}")
+t = llm.usage_totals
+print(f"\nlive LLM calls: {t['calls']}, input tokens: {t['input_tokens']}, output tokens: {t['output_tokens']}")

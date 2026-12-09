@@ -47,7 +47,7 @@ def test_negation_does_not_hide_other_objects():
 # ---------------------------------------------------------------- logging + index
 def test_truck_logged_correctly():
     p, idx = run_script("12:00 | garage | Blue Ford F150 parked at the garage")
-    assert any(l.message == "Blue Ford F150 spotted at garage, 12:00." for l in p.logs)
+    assert any(l.message == "Blue Ford F150 spotted at garage yard, 12:00." for l in p.logs)
     rows = idx.detections("t", obj_type="vehicle", subtype="truck")
     assert len(rows) == 1 and rows[0]["zone"] == "garage" and rows[0]["ts"].endswith("12:00:00")
 

@@ -1,6 +1,8 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const hm = (iso) => (iso || "").slice(11, 16);
+const hms = (iso) => ((iso || "").slice(17, 19) === "00" ? hm(iso) : (iso || "").slice(11, 19));
+const SOURCE_LABEL = { video: "Real video", sim: "Simulated", custom: "Custom" };
 const api = async (path, opts) => {
   const r = await fetch(path, opts);
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
@@ -57,7 +59,8 @@ async function selectRun(runId) {
 
 function renderSummary(run, alerts) {
   const s = run.stats || {};
-  $("#runSource").textContent = { video: "Real video · VLM captions", sim: "Simulated feed · scripted scenario", custom: "Custom feed" }[run.source] || run.source;
+  $("#runSource").textContent = { video: "Real video · VLM captions", sim: "Simulated feed · scripted scenario", custom: "Custom feed",
+     mixed: "Mixed feed · simulated day + real video window" }[run.source] || run.source;
   $("#runName").textContent = run.name;
   $("#runDesc").textContent = run.description || "";
   $("#summaryText").textContent = run.summary || "";
@@ -92,8 +95,8 @@ function frameHTML(f) {
     `<span class="chip ${d.obj_type}">${esc(d.label)}${d.action ? " · " + esc(d.action) : ""} <span class="eid">${d.entity_id || ""}</span></span>`).join("");
   const zl = state.zones[f.zone]?.label || f.zone;
   return `<div class="frame ${state.alertFrames.has(f.frame_id) ? "has-alert" : ""}" id="frame-${f.frame_id}">
-    <div class="t">${hm(f.ts)}<small>#${f.frame_id}</small></div>
-    <div><div class="cap"><span class="zone">${esc(zl)}</span>${esc(f.caption)}</div><div class="chips">${chips}</div>
+    <div class="t">${hms(f.ts)}<small>#${f.frame_id}</small><span class="srcbadge ${esc(f.source || "")}">${esc(SOURCE_LABEL[f.source] || f.source || "")}</span>${f.synthetic_note ? `<span class="srcbadge note" title="${esc(f.synthetic_note)}">modified</span>` : ""}</div>
+    <div><div class="cap"><span class="zone">${esc(zl)}</span>${esc(f.caption)}</div>${f.synthetic_note ? `<div class="small muted">⚠ ${esc(f.synthetic_note)}</div>` : ""}<div class="chips">${chips}</div>
       ${f.image_path ? `<img loading="lazy" src="/${esc(f.image_path)}" alt="frame ${f.frame_id}">` : ""}</div>
     <div class="tele"><span class="${t <= 15 ? "bad" : t <= 25 ? "warn" : ""}">🔋${Math.round(t)}%</span><br>
       <span class="${w >= 14 ? "bad" : w >= 10 ? "warn" : ""}">💨${w.toFixed(1)} m/s</span><br>
@@ -191,7 +194,9 @@ function renderChat() {
 function msgHTML(m) {
   if (m.role === "user") return `<div class="msg-u">${esc(m.content)}</div>`;
   const tools = (m.tool_calls || []).map((t) => `<span>${esc(t.tool)}(${esc(Object.values(t.input || {}).filter(Boolean).join(", "))})</span>`).join("");
-  return `<div class="msg-a">${esc(m.content)}${tools ? `<div class="tools">${tools}</div>` : ""}</div>`;
+  const offline = m.mode === "fallback"
+    ? `<div class="offline">Offline mode: answered by the keyword router (${esc(m.fallback_reason || "no LLM")}). Answers are simpler than the LLM agent's.</div>` : "";
+  return `<div class="msg-a">${offline}${esc(m.content)}${tools ? `<div class="tools">${tools}</div>` : ""}</div>`;
 }
 async function askAgent(q) {
   const runId = state.runId;
@@ -202,7 +207,7 @@ async function askAgent(q) {
   renderChat();
   try {
     const r = await api(`/api/runs/${runId}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history }) });
-    log[log.length - 1] = { role: "assistant", content: r.answer, tool_calls: r.tool_calls };
+    log[log.length - 1] = { role: "assistant", content: r.answer, tool_calls: r.tool_calls, mode: r.mode, fallback_reason: r.fallback_reason };
   } catch (err) {
     log[log.length - 1] = { role: "assistant", content: `Error: ${err.message}` };
   }
