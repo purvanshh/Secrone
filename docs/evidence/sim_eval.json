@@ -1,0 +1,67 @@
+{
+  "per_scenario": [
+    {
+      "scenario": "day_patrol",
+      "tp": [
+        "REPEAT_VEHICLE@14:30"
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "scenario": "midnight_loiter",
+      "tp": [
+        "AFTER_HOURS_PERSON@00:01",
+        "LOITERING@00:04"
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "scenario": "perimeter_breach",
+      "tp": [
+        "PERIMETER_BREACH@02:10",
+        "UNATTENDED_OBJECT@02:15"
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "scenario": "drone_safety",
+      "tp": [
+        "BATTERY_LOW@15:10",
+        "WIND_HIGH@15:12",
+        "GPS_LOSS@15:14",
+        "BATTERY_CRITICAL@15:16"
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "scenario": "after_hours_vehicle",
+      "tp": [
+        "AFTER_HOURS_VEHICLE@23:15",
+        "AFTER_HOURS_PERSON@23:17",
+        "AFTER_HOURS_PERSON@23:50",
+        "GROUP_AFTER_HOURS@23:50",
+        "LOITERING@23:53"
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "scenario": "lookalike_vehicles",
+      "tp": [],
+      "fp": [
+        "REPEAT_VEHICLE@16:00"
+      ],
+      "fn": []
+    }
+  ],
+  "tp": 14,
+  "fp": 1,
+  "fn": 0,
+  "precision": 0.933,
+  "recall": 1.0,
+  "computed_at": "2026-12-09T10:51:07"
+}
